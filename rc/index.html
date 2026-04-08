@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Reading Comprehension — CSAT Master</title>
+  <meta name="description" content="Reading Comprehension for CSAT UPSC: passage-based questions, main idea, inference, tone analysis with strategies and PYQs."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner"><a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a><div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Reading Comprehension</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div><div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div class="topic-badge" style="background:rgba(239,68,68,.12);color:var(--danger)">📖 Reading Comprehension</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Reading <span class="text-gradient">Comprehension</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:600px;margin-bottom:20px">UPSC CSAT passages cover economy, science, social issues, governance, and philosophy. Master the SQ3R strategy for maximum speed and accuracy.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-red" style="background:rgba(239,68,68,.12);color:var(--danger)">📖 RC Section</span><span class="badge badge-green">⭐ Passage Included</span><span class="badge badge-amber">📝 5 Question Types</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#strategy" class="sidebar-link active"><span class="dot"></span>Reading Strategy</a>
+    <a href="#types" class="sidebar-link"><span class="dot"></span>Question Types</a>
+    <a href="#traps" class="sidebar-link"><span class="dot"></span>Common Traps</a>
+    <a href="#passage1" class="sidebar-link"><span class="dot"></span>Passage 1 (Practice)</a>
+    <a href="#passage2" class="sidebar-link"><span class="dot"></span>Passage 2 (Economy)</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem;background:var(--danger)" onclick="ProgressTracker.markComplete('reading-comprehension')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <a href="../analytical/data-sufficiency.html" class="sidebar-link"><span class="dot"></span>← Data Sufficiency</a>
+    <a href="../decision/index.html" class="sidebar-link"><span class="dot"></span>Next: Decision Making →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="strategy">
+      <div class="content-block-title"><div class="content-block-icon" style="background:rgba(239,68,68,.15);color:var(--danger)">📖</div>The SQ3R Reading Strategy</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px">CSAT RC passages are typically 200–350 words. You get 3–4 questions per passage. The <strong>SQ3R method</strong> is designed for this exam format:</p>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center">
+        <div style="background:rgba(79,110,247,.1);border-radius:var(--radius-md);padding:14px;border:1px solid rgba(79,110,247,.2)"><div style="font-size:1.5rem;font-weight:900;color:var(--blue)">S</div><div style="font-size:.75rem;font-weight:700;margin-top:4px">Survey</div><div style="font-size:.72rem;color:var(--text-muted);margin-top:4px">Scan title, 1st & last para</div></div>
+        <div style="background:rgba(124,58,237,.1);border-radius:var(--radius-md);padding:14px;border:1px solid rgba(124,58,237,.2)"><div style="font-size:1.5rem;font-weight:900;color:var(--violet)">Q</div><div style="font-size:.75rem;font-weight:700;margin-top:4px">Question</div><div style="font-size:.72rem;color:var(--text-muted);margin-top:4px">Read all Qs first</div></div>
+        <div style="background:rgba(16,185,129,.1);border-radius:var(--radius-md);padding:14px;border:1px solid rgba(16,185,129,.2)"><div style="font-size:1.5rem;font-weight:900;color:var(--success)">R₁</div><div style="font-size:.75rem;font-weight:700;margin-top:4px">Read</div><div style="font-size:.72rem;color:var(--text-muted);margin-top:4px">Read full passage</div></div>
+        <div style="background:rgba(245,158,11,.1);border-radius:var(--radius-md);padding:14px;border:1px solid rgba(245,158,11,.2)"><div style="font-size:1.5rem;font-weight:900;color:var(--warning)">R₂</div><div style="font-size:.75rem;font-weight:700;margin-top:4px">Recall</div><div style="font-size:.72rem;color:var(--text-muted);margin-top:4px">Note key ideas</div></div>
+        <div style="background:rgba(239,68,68,.1);border-radius:var(--radius-md);padding:14px;border:1px solid rgba(239,68,68,.2)"><div style="font-size:1.5rem;font-weight:900;color:var(--danger)">R₃</div><div style="font-size:.75rem;font-weight:700;margin-top:4px">Review</div><div style="font-size:.72rem;color:var(--text-muted);margin-top:4px">Match Qs to passage</div></div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="types">
+      <div class="content-block-title"><div class="content-block-icon" style="background:rgba(239,68,68,.15);color:var(--danger)">📋</div>5 Question Types & How to Tackle</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:4px">1️⃣ Central Idea / Main Purpose</div>
+          <div style="font-size:.875rem;color:var(--text-secondary)">Look for what the ENTIRE passage is about, not just one paragraph. Eliminate options that are too broad or too narrow.</div>
+        </div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:4px">2️⃣ Explicit Information (Stated Fact)</div>
+          <div style="font-size:.875rem;color:var(--text-secondary)">The answer is directly in the passage. Use keywords from the question to locate the relevant line. Don't infer.</div>
+        </div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:4px">3️⃣ Inference / Implied Meaning</div>
+          <div style="font-size:.875rem;color:var(--text-secondary)">Not stated directly — must be logically concluded. Eliminate extremes (always/never/all). Pick the most moderate, passage-supported option.</div>
+        </div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:4px">4️⃣ Tone / Attitude</div>
+          <div style="font-size:.875rem;color:var(--text-secondary)">Words like "critical", "appreciative", "objective", "sarcastic". Check the connotation of adjectives and verbs used by the author.</div>
+        </div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:4px">5️⃣ Vocabulary in Context (Word Meaning)</div>
+          <div style="font-size:.875rem;color:var(--text-secondary)">Substitute each option into the passage in place of the word. The one that preserves meaning is correct.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="traps">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">⚠️</div>Common Traps to Avoid</div>
+      <div class="trick-box" style="margin-bottom:10px"><strong>❌ Attractive but Out-of-scope:</strong> Sounds right from general knowledge but NOT supported by the passage. Always base your answer on what the passage says.</div>
+      <div class="trick-box" style="margin-bottom:10px"><strong>❌ Extreme language:</strong> Options with "always", "never", "completely", "all" are usually wrong unless the passage uses those same extreme words.</div>
+      <div class="trick-box"><strong>❌ Half-right options:</strong> First part matches the passage but second part contradicts it. Read both parts of every option carefully.</div>
+    </div>
+
+    <div class="content-block fade-up" id="passage1">
+      <div class="content-block-title"><div class="content-block-icon" style="background:rgba(239,68,68,.15);color:var(--danger)">📄</div>Passage 1 — Ecology (Practice)</div>
+      <div style="background:var(--grad-subtle);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);margin-bottom:16px">
+        <p style="font-size:.92rem;line-height:1.9;color:var(--text-secondary)">Biodiversity loss is one of the most pressing environmental crises of our time. Unlike climate change, which is reversible over long timescales, extinction is permanent. The sixth mass extinction is happening now, driven primarily by habitat destruction, pollution, overexploitation, and invasive species. Studies suggest that species are disappearing at rates 100 to 1,000 times faster than the natural background rate. The consequences ripple through food webs and ecosystem services that humanity depends upon — from pollination and water purification to climate regulation. Yet conservation efforts remain underfunded, politically fragmented, and often disconnected from the economic systems that drive biodiversity loss in the first place.</p>
+      </div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>What is the primary message of the passage?<button class="bookmark-btn" data-bm="rc-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Climate change is reversible, biodiversity loss is not</button><button class="pq-opt" data-opt="B">B) Biodiversity loss is a critical crisis with broader consequences, yet poorly addressed</button><button class="pq-opt" data-opt="C">C) Species are disappearing due to human activity alone</button><button class="pq-opt" data-opt="D">D) Conservation needs more political will</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B)</strong> — This captures the complete argument: the crisis is serious, consequences are wide, and response is inadequate. A) is just one detail. C) is too narrow. D) is too narrow.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>According to the passage, what makes extinction uniquely dangerous compared to climate change?<button class="bookmark-btn" data-bm="rc-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) It happens faster</button><button class="pq-opt" data-opt="B">B) It is irreversible</button><button class="pq-opt" data-opt="C">C) It is caused by pollution</button><button class="pq-opt" data-opt="D">D) It affects food webs more</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) It is irreversible</strong> — Directly stated: "extinction is permanent". Climate change is "reversible over long timescales".</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>The tone of the passage can best be described as:<button class="bookmark-btn" data-bm="rc-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Optimistic</button><button class="pq-opt" data-opt="B">B) Neutral and descriptive</button><button class="pq-opt" data-opt="C">C) Concerned and critical</button><button class="pq-opt" data-opt="D">D) Alarmist and exaggerated</button></div>
+          <div class="pq-answer" data-correct="C"><strong>C) Concerned and critical</strong> — The author uses words like "pressing crisis", "underfunded", "disconnected" — showing concern and criticism of current response.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="passage2">
+      <div class="content-block-title"><div class="content-block-icon" style="background:rgba(239,68,68,.15);color:var(--danger)">📄</div>Passage 2 — Economy (UPSC-style)</div>
+      <div style="background:var(--grad-subtle);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);margin-bottom:16px">
+        <p style="font-size:.92rem;line-height:1.9;color:var(--text-secondary)">India's demographic dividend presents both an opportunity and a challenge. With over 65% of the population below 35 years, India has the world's largest young workforce. However, this dividend can only be realized if the economy generates sufficient employment. Currently, the formal sector absorbs less than 10% of new entrants into the labour market each year; the rest are absorbed into informal, often precarious work. Skilling initiatives launched under national programmes have trained millions, yet a persistent mismatch between skills imparted and industry requirements undermines their impact. Without structural reforms in education and labour markets, the demographic window will close without delivering its promised prosperity.</p>
+      </div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>Which of the following can be inferred from the passage?<button class="bookmark-btn" data-bm="rc-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) India's young population guarantees economic growth</button><button class="pq-opt" data-opt="B">B) Skilling programmes have been entirely ineffective</button><button class="pq-opt" data-opt="C">C) Demographic dividend is conditional on structural reforms</button><button class="pq-opt" data-opt="D">D) India has more young people than any other country</button></div>
+          <div class="pq-answer" data-correct="C"><strong>C)</strong> — The passage clearly states reforms in education and labour are needed, or the window closes. A) is contradicted (it's conditional). B) is extreme — passage says impact is "undermined", not "entirely ineffective". D) is not stated.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>What does "demographic dividend" imply in the context of this passage?<button class="bookmark-btn" data-bm="rc-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) A high birth rate</button><button class="pq-opt" data-opt="B">B) Economic benefit from a large working-age population</button><button class="pq-opt" data-opt="C">C) Benefits paid to citizens by the government</button><button class="pq-opt" data-opt="D">D) India's advantage in the global market</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B)</strong> — Context: 65% below 35 years = large young workforce → economic opportunity. The word "dividend" here implies a return/benefit from this demographic composition.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="../analytical/data-sufficiency.html" class="btn-secondary">← Data Sufficiency</a>
+      <a href="../decision/index.html" class="btn-primary">Next: Decision Making →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

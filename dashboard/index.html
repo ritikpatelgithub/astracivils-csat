@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>My Dashboard — CSAT Master</title>
+  <meta name="description" content="CSAT learning dashboard: track progress, view quiz scores, manage bookmarks, and identify weak areas."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+  <style>
+    .progress-ring { transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: var(--surface-2); stroke-width: 8; }
+    .ring-fill { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1); }
+    .streak-day { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; flex-direction: column; }
+    .streak-active { background: var(--grad-primary); color: white; }
+    .streak-inactive { background: var(--surface-2); color: var(--text-muted); border: 1.5px dashed var(--border); }
+    .score-bar { height: 8px; border-radius: var(--radius-full); background: var(--surface-2); overflow: hidden; margin-top: 6px; }
+    .score-bar-fill { height: 100%; border-radius: var(--radius-full); background: var(--grad-primary); transition: width 1s ease; }
+    .weak-tag { background: rgba(239,68,68,.1); color: var(--danger); border: 1px solid rgba(239,68,68,.25); padding: 4px 10px; border-radius: var(--radius-full); font-size: .78rem; font-weight: 600; }
+    .strong-tag { background: rgba(16,185,129,.1); color: var(--success); border: 1px solid rgba(16,185,129,.25); padding: 4px 10px; border-radius: var(--radius-full); font-size: .78rem; font-weight: 600; }
+    .bm-card { background: var(--surface-2); border-radius: var(--radius-md); padding: 12px 16px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .tab-btn { padding: 8px 20px; border-radius: var(--radius-full); font-weight: 600; font-size: .88rem; border: 1.5px solid var(--border); cursor: pointer; transition: all .2s; background: var(--surface-2); color: var(--text-secondary); }
+    .tab-btn.active { background: var(--grad-primary); color: white; border-color: transparent; }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a>
+  <div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="../quant/index.html" class="nav-link">Quantitative</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="index.html" class="nav-link active">Dashboard</a></div>
+  <div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div style="background:var(--grad-primary);padding:48px 0 32px">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0">👤</div>
+      <div>
+        <h1 style="color:white;font-size:1.4rem;font-weight:800;margin-bottom:4px">My CSAT Dashboard</h1>
+        <p style="color:rgba(255,255,255,.75);font-size:.9rem">Track your progress, scores, and bookmarks</p>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap">
+        <a href="../quiz/index.html" class="btn-secondary" style="background:white;color:var(--blue);font-weight:700">📝 Take Quiz</a>
+        <button onclick="resetAll()" class="btn-secondary" style="background:rgba(255,255,255,.15);color:white;border-color:rgba(255,255,255,.3);font-size:.82rem">🗑 Reset Data</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="padding-top:32px">
+
+  <!-- Top KPI cards -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-bottom:40px">
+    <div class="glass-card" style="padding:20px;text-align:center">
+      <div style="font-size:2.4rem;font-weight:900;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent" id="kpi-completed">0</div>
+      <div style="font-size:.82rem;color:var(--text-muted);margin-top:4px">Topics Completed</div>
+      <div style="font-size:.75rem;color:var(--text-muted);margin-top:2px">out of 16 total</div>
+    </div>
+    <div class="glass-card" style="padding:20px;text-align:center">
+      <div style="font-size:2.4rem;font-weight:900;color:var(--success)" id="kpi-quizzes">0</div>
+      <div style="font-size:.82rem;color:var(--text-muted);margin-top:4px">Quizzes Taken</div>
+    </div>
+    <div class="glass-card" style="padding:20px;text-align:center">
+      <div style="font-size:2.4rem;font-weight:900;color:var(--violet)" id="kpi-avg">—</div>
+      <div style="font-size:.82rem;color:var(--text-muted);margin-top:4px">Average Score %</div>
+    </div>
+    <div class="glass-card" style="padding:20px;text-align:center">
+      <div style="font-size:2.4rem;font-weight:900;color:var(--warning)" id="kpi-bookmarks">0</div>
+      <div style="font-size:.82rem;color:var(--text-muted);margin-top:4px">Bookmarks</div>
+    </div>
+    <div class="glass-card" style="padding:20px;text-align:center">
+      <div style="font-size:2.4rem;font-weight:900;color:var(--blue)" id="kpi-streak">0🔥</div>
+      <div style="font-size:.82rem;color:var(--text-muted);margin-top:4px">Day Streak</div>
+    </div>
+  </div>
+
+  <!-- Main grid -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px">
+
+    <!-- Overall Progress Ring -->
+    <div class="glass-card" style="padding:28px">
+      <h3 style="font-weight:700;margin-bottom:20px;font-size:1rem">📊 Overall Completion</h3>
+      <div style="display:flex;align-items:center;gap:24px">
+        <div style="position:relative;width:120px;height:120px;flex-shrink:0">
+          <svg width="120" height="120" class="progress-ring">
+            <circle class="ring-bg" cx="60" cy="60" r="46"/>
+            <circle class="ring-fill" id="overallRing" cx="60" cy="60" r="46"
+              stroke="url(#grad1)" stroke-dasharray="289" stroke-dashoffset="289"/>
+            <defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4F6EF7"/><stop offset="100%" stop-color="#7C3AED"/>
+            </linearGradient></defs>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div id="overallPct" style="font-size:1.5rem;font-weight:900;color:var(--blue)">0%</div>
+            <div style="font-size:.65rem;color:var(--text-muted)">Complete</div>
+          </div>
+        </div>
+        <div style="flex:1">
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px"><span>Quantitative</span><span id="quantPct" style="font-weight:700;color:var(--blue)">0/8</span></div>
+            <div class="score-bar"><div class="score-bar-fill" id="quantBar" style="width:0%"></div></div>
+          </div>
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px"><span>Reasoning</span><span id="reasoningPct" style="font-weight:700;color:var(--violet)">0/5</span></div>
+            <div class="score-bar"><div class="score-bar-fill" id="reasoningBar" style="width:0%;background:var(--grad-secondary)"></div></div>
+          </div>
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px"><span>Analytical</span><span id="analyticalPct" style="font-weight:700;color:var(--success)">0/3</span></div>
+            <div class="score-bar"><div class="score-bar-fill" id="analyticalBar" style="width:0%;background:linear-gradient(135deg,#10B981,#059669)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weekly Streak -->
+    <div class="glass-card" style="padding:28px">
+      <h3 style="font-weight:700;margin-bottom:20px;font-size:1rem">🔥 Study Streak</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px" id="streakGrid"></div>
+      <div style="background:var(--grad-subtle);border-radius:var(--radius-md);padding:14px;font-size:.85rem;color:var(--text-secondary)">
+        <strong style="color:var(--text-primary)">Keep Going!</strong> Visit daily and complete topics or quizzes to build your streak. Consistency beats intensity.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Quiz Performance -->
+  <div class="glass-card" style="padding:28px;margin-bottom:28px">
+    <h3 style="font-weight:700;margin-bottom:20px;font-size:1rem">📈 Quiz Performance by Topic</h3>
+    <div id="quizPerformanceList" style="display:flex;flex-direction:column;gap:10px">
+      <div style="color:var(--text-muted);font-size:.9rem;text-align:center;padding:20px">No quiz data yet. <a href="../quiz/index.html" style="color:var(--blue)">Start your first quiz →</a></div>
+    </div>
+  </div>
+
+  <!-- Tabs: Weak Areas + Bookmarks -->
+  <div class="glass-card" style="padding:28px;margin-bottom:32px">
+    <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+      <button class="tab-btn active" id="tabWeak" onclick="switchTab('weak')">🎯 Weak Areas</button>
+      <button class="tab-btn" id="tabStrong" onclick="switchTab('strong')">💪 Strong Areas</button>
+      <button class="tab-btn" id="tabBookmarks" onclick="switchTab('bookmarks')">🔖 Bookmarks</button>
+    </div>
+
+    <div id="tabContentWeak">
+      <p style="color:var(--text-secondary);font-size:.88rem;margin-bottom:16px">Topics where your score is below 60% — focus here for maximum improvement.</p>
+      <div id="weakList" style="display:flex;flex-wrap:wrap;gap:8px">
+        <span class="weak-tag">Take quizzes to identify weak areas</span>
+      </div>
+    </div>
+
+    <div id="tabContentStrong" style="display:none">
+      <p style="color:var(--text-secondary);font-size:.88rem;margin-bottom:16px">Topics where your score is 80% or above — your strengths.</p>
+      <div id="strongList" style="display:flex;flex-wrap:wrap;gap:8px">
+        <span class="strong-tag">Complete quizzes to see strengths</span>
+      </div>
+    </div>
+
+    <div id="tabContentBookmarks" style="display:none">
+      <p style="color:var(--text-secondary);font-size:.88rem;margin-bottom:16px">Questions you've bookmarked for review.</p>
+      <div id="bookmarksList">
+        <div style="color:var(--text-muted);text-align:center;padding:20px;font-size:.9rem">No bookmarks yet. Click the 🔖 on any question to bookmark it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Study Plan -->
+  <div class="glass-card" style="padding:28px;margin-bottom:32px">
+    <h3 style="font-weight:700;margin-bottom:4px;font-size:1rem">📅 Recommended Study Plan</h3>
+    <p style="color:var(--text-muted);font-size:.83rem;margin-bottom:20px">For a 30-day CSAT preparation sprint</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border-left:4px solid var(--blue)">
+        <div style="font-weight:700;font-size:.88rem;margin-bottom:6px">Week 1: Foundation</div>
+        <div style="font-size:.82rem;color:var(--text-secondary);line-height:1.7">Number System, %, Ratio, Profit & Loss, Coding, Blood Relations</div>
+      </div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border-left:4px solid var(--violet)">
+        <div style="font-weight:700;font-size:.88rem;margin-bottom:6px">Week 2: Core Topics</div>
+        <div style="font-size:.82rem;color:var(--text-secondary);line-height:1.7">Time & Work, Speed, Interest, Direction, Syllogism, Puzzles</div>
+      </div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border-left:4px solid var(--success)">
+        <div style="font-weight:700;font-size:.88rem;margin-bottom:6px">Week 3: Advanced</div>
+        <div style="font-size:.82rem;color:var(--text-secondary);line-height:1.7">Data Interpretation, Data Sufficiency, Reading Comprehension, Decision Making</div>
+      </div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border-left:4px solid var(--warning)">
+        <div style="font-weight:700;font-size:.88rem;margin-bottom:6px">Week 4: Revision & Mock</div>
+        <div style="font-size:.82rem;color:var(--text-secondary);line-height:1.7">Weak area revision, 2× mock tests daily, PYQ analysis</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PYQ Trend -->
+  <div class="glass-card" style="padding:28px;margin-bottom:32px">
+    <h3 style="font-weight:700;margin-bottom:20px;font-size:1rem">⭐ PYQ Topic-Wise Weight (2019–2023)</h3>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:4px"><span>📖 Reading Comprehension</span><span style="font-weight:700;color:var(--blue)">~25 Qs</span></div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:83%"></div></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:4px"><span>📊 Data Interpretation & Charts</span><span style="font-weight:700;color:var(--blue)">~20 Qs</span></div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:67%"></div></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:4px"><span>🔢 Quantitative Aptitude</span><span style="font-weight:700;color:var(--violet)">~15 Qs</span></div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:50%;background:var(--grad-secondary)"></div></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:4px"><span>🧠 Logical Reasoning</span><span style="font-weight:700;color:var(--violet)">~12 Qs</span></div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:40%;background:var(--grad-secondary)"></div></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:4px"><span>⚖️ Decision Making</span><span style="font-weight:700;color:var(--success)">~8 Qs</span></div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:27%;background:linear-gradient(135deg,#10B981,#059669)"></div></div>
+      </div>
+    </div>
+    <p style="font-size:.78rem;color:var(--text-muted);margin-top:12px">*Approximate question count based on UPSC CSAT 2019–2023 analysis. Total = 80 questions in 2 hours.</p>
+  </div>
+
+</div>
+
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+
+<script>
+const TOPIC_MAP = {
+  'number-system':'Number System','percentage':'Percentage','ratio-proportion':'Ratio & Proportion',
+  'profit-loss':'Profit & Loss','time-work':'Time & Work','time-speed-distance':'Time, Speed & Distance',
+  'interest':'Interest','averages':'Averages','coding-decoding':'Coding-Decoding',
+  'blood-relations':'Blood Relations','direction-sense':'Direction Sense','syllogism':'Syllogism',
+  'puzzles':'Puzzles','data-interpretation':'Data Interpretation','data-sufficiency':'Data Sufficiency',
+  'reading-comprehension':'Reading Comprehension','decision-making':'Decision Making'
+};
+const QUIZ_SIZES = {
+  'number-system':5,'percentage':5,'ratio-proportion':5,'profit-loss':5,'time-work':5,
+  'tsd':5,'interest':5,'averages':5,'coding-decoding':5,'blood-relations':5,
+  'direction-sense':5,'syllogism':5,'data-interpretation':5,'decision-making':5
+};
+const QUANT_TOPICS = ['number-system','percentage','ratio-proportion','profit-loss','time-work','tsd','interest','averages'];
+const REASONING_TOPICS = ['coding-decoding','blood-relations','direction-sense','syllogism','puzzles'];
+const ANALYTICAL_TOPICS = ['data-interpretation','data-sufficiency','reading-comprehension'];
+
+function loadDashboard() {
+  // KPIs
+  const completed = JSON.parse(localStorage.getItem('csat_completed') || '[]');
+  const scores = JSON.parse(localStorage.getItem('csat_scores') || '{}');
+  const bookmarks = JSON.parse(localStorage.getItem('csat_bookmarks') || '[]');
+  
+  document.getElementById('kpi-completed').textContent = completed.length;
+  document.getElementById('kpi-quizzes').textContent = Object.keys(scores).length;
+  document.getElementById('kpi-bookmarks').textContent = bookmarks.length;
+  
+  const scoreVals = Object.entries(scores).map(([k,v]) => ({key:k, pct: QUIZ_SIZES[k] ? Math.round(v/QUIZ_SIZES[k]*100) : 0, score:v, total: QUIZ_SIZES[k]||5}));
+  if (scoreVals.length) {
+    const avg = Math.round(scoreVals.reduce((a,b)=>a+b.pct,0)/scoreVals.length);
+    document.getElementById('kpi-avg').textContent = avg + '%';
+  }
+  
+  // Streak
+  const streak = parseInt(localStorage.getItem('csat_streak') || '2');
+  document.getElementById('kpi-streak').textContent = streak + '🔥';
+  const days = ['M','T','W','T','F','S','S'];
+  const grid = document.getElementById('streakGrid');
+  days.forEach((d, i) => {
+    const el = document.createElement('div');
+    el.className = 'streak-day ' + (i < streak ? 'streak-active' : 'streak-inactive');
+    el.innerHTML = `<span>${d}</span>`;
+    grid.appendChild(el);
+  });
+  
+  // Update visit streak
+  const today = new Date().toDateString();
+  const lastVisit = localStorage.getItem('csat_lastvisit');
+  if (lastVisit !== today) {
+    localStorage.setItem('csat_lastvisit', today);
+    const newStreak = Math.min((parseInt(localStorage.getItem('csat_streak') || '0') + 1), 7);
+    localStorage.setItem('csat_streak', newStreak);
+  }
+  
+  // Section progress
+  const qDone = QUANT_TOPICS.filter(t => completed.includes(t)).length;
+  const rDone = REASONING_TOPICS.filter(t => completed.includes(t)).length;
+  const aDone = ANALYTICAL_TOPICS.filter(t => completed.includes(t)).length;
+  const total = 16;
+  const totalDone = completed.length;
+  const overallPct = Math.round(totalDone/total*100);
+  
+  document.getElementById('quantPct').textContent = qDone + '/8';
+  document.getElementById('reasoningPct').textContent = rDone + '/5';
+  document.getElementById('analyticalPct').textContent = aDone + '/3';
+  document.getElementById('quantBar').style.width = (qDone/8*100) + '%';
+  document.getElementById('reasoningBar').style.width = (rDone/5*100) + '%';
+  document.getElementById('analyticalBar').style.width = (aDone/3*100) + '%';
+  document.getElementById('overallPct').textContent = overallPct + '%';
+  
+  // Animate ring
+  const circumference = 289;
+  setTimeout(() => {
+    document.getElementById('overallRing').style.strokeDashoffset = circumference * (1 - overallPct/100);
+  }, 300);
+  
+  // Quiz performance
+  const perfList = document.getElementById('quizPerformanceList');
+  if (scoreVals.length) {
+    perfList.innerHTML = '';
+    scoreVals.sort((a,b)=>b.pct-a.pct).forEach(({key, pct, score, total}) => {
+      const name = TOPIC_MAP[key] || key;
+      const color = pct >= 80 ? 'var(--success)' : pct >= 60 ? 'var(--warning)' : 'var(--danger)';
+      perfList.innerHTML += `
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:4px">
+            <span>${name}</span>
+            <strong style="color:${color}">${score}/${total} &nbsp;(${pct}%)</strong>
+          </div>
+          <div class="score-bar"><div class="score-bar-fill" style="width:${pct}%;background:${color}"></div></div>
+        </div>`;
+    });
+  }
+  
+  // Weak / Strong
+  const weak = scoreVals.filter(s=>s.pct<60).map(s=>TOPIC_MAP[s.key]||s.key);
+  const strong = scoreVals.filter(s=>s.pct>=80).map(s=>TOPIC_MAP[s.key]||s.key);
+  
+  const weakList = document.getElementById('weakList');
+  if (weak.length) {
+    weakList.innerHTML = weak.map(t=>`<span class="weak-tag">⚠️ ${t}</span>`).join('');
+  }
+  
+  const strongList = document.getElementById('strongList');
+  if (strong.length) {
+    strongList.innerHTML = strong.map(t=>`<span class="strong-tag">✅ ${t}</span>`).join('');
+  }
+  
+  // Bookmarks
+  const bmList = document.getElementById('bookmarksList');
+  if (bookmarks.length) {
+    bmList.innerHTML = bookmarks.map(bm => `
+      <div class="bm-card">
+        <div>
+          <div style="font-size:.88rem;font-weight:600">🔖 Question ID: ${bm}</div>
+          <div style="font-size:.78rem;color:var(--text-muted);margin-top:3px">Bookmarked for review</div>
+        </div>
+        <button onclick="removeBookmark('${bm}')" style="background:rgba(239,68,68,.1);color:var(--danger);border:1px solid rgba(239,68,68,.25);padding:4px 10px;border-radius:var(--radius-sm);font-size:.78rem;cursor:pointer">Remove</button>
+      </div>`).join('');
+  }
+}
+
+function switchTab(tab) {
+  ['weak','strong','bookmarks'].forEach(t => {
+    document.getElementById('tabContent' + t.charAt(0).toUpperCase() + t.slice(1)).style.display = t === tab ? 'block' : 'none';
+    document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
+  });
+}
+
+function removeBookmark(id) {
+  let bm = JSON.parse(localStorage.getItem('csat_bookmarks') || '[]');
+  bm = bm.filter(b => b !== id);
+  localStorage.setItem('csat_bookmarks', JSON.stringify(bm));
+  loadDashboard();
+}
+
+function resetAll() {
+  if (confirm('Reset ALL progress, scores, and bookmarks? This cannot be undone.')) {
+    localStorage.removeItem('csat_completed');
+    localStorage.removeItem('csat_scores');
+    localStorage.removeItem('csat_bookmarks');
+    localStorage.removeItem('csat_streak');
+    location.reload();
+  }
+}
+
+loadDashboard();
+
+// GSAP animations
+if (typeof gsap !== 'undefined') {
+  gsap.from('.glass-card', { opacity:0, y:30, duration:.7, stagger:.1, ease:'power2.out' });
+}
+</script>
+</body>
+</html>

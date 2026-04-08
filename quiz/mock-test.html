@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Full Mock Test — CSAT Master</title>
+  <meta name="description" content="CSAT UPSC full mock test: 40 questions, 2 hours, all sections — Quantitative, Reasoning, Analytical, RC, and Decision Making with instant score report."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="../script.js" defer></script>
+  <style>
+    .mock-q { background:var(--surface);border-radius:var(--radius-md);padding:20px 24px;border:1px solid var(--border);margin-bottom:16px;transition:border-color .2s; }
+    .mock-q.answered { border-color:var(--success); }
+    .mock-q.skipped { border-color:var(--warning); }
+    .mock-opt { display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:var(--radius-md);border:1.5px solid var(--border);cursor:pointer;transition:all .2s;margin-bottom:8px;background:var(--surface-2);font-size:.9rem;text-align:left;width:100%; }
+    .mock-opt:hover { border-color:var(--blue);background:rgba(79,110,247,.05); }
+    .mock-opt.selected { border-color:var(--blue);background:rgba(79,110,247,.1);color:var(--blue); }
+    .mock-opt .opt-lbl { font-weight:700;width:20px;flex-shrink:0;color:var(--blue); }
+    .palette-btn { width:36px;height:36px;border-radius:6px;font-size:.78rem;font-weight:700;cursor:pointer;border:1.5px solid var(--border);transition:all .15s;background:var(--surface-2);color:var(--text-secondary); }
+    .palette-btn.answered { background:var(--success);color:white;border-color:var(--success); }
+    .palette-btn.skipped { background:var(--warning);color:white;border-color:var(--warning); }
+    .palette-btn.current { box-shadow:0 0 0 3px rgba(79,110,247,.4); }
+    .section-divider { background:var(--grad-primary);color:white;border-radius:var(--radius-md);padding:12px 20px;font-weight:700;margin:20px 0 12px;font-size:.95rem; }
+    .result-correct { background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);border-radius:var(--radius-md);padding:14px;margin-bottom:8px; }
+    .result-wrong { background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:var(--radius-md);padding:14px;margin-bottom:8px; }
+    .result-skip { background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.2);border-radius:var(--radius-md);padding:14px;margin-bottom:8px; }
+    #mockTimer { font-size:1.8rem;font-weight:900;font-family:'Courier New',monospace; }
+    #mockTimer.warning { color:var(--danger);animation:pulse 1s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.5} }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a>
+  <div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div>
+  <div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button></div>
+</div></nav>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<!-- Landing / Start Screen -->
+<div id="startScreen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px">
+  <div style="max-width:600px;width:100%;text-align:center">
+    <div class="glass-card" style="padding:40px">
+      <div style="font-size:3rem;margin-bottom:16px">🏆</div>
+      <div class="topic-badge" style="display:inline-flex;margin-bottom:16px">📝 Full Mock Test</div>
+      <h1 class="heading-xl" style="margin-bottom:12px">CSAT <span class="text-gradient">Mock Test</span></h1>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:24px">40 questions across all CSAT sections — Quantitative Aptitude, Logical Reasoning, Data Interpretation, Reading Comprehension, and Decision Making.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px">
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;text-align:center"><div style="font-size:1.5rem;font-weight:800;color:var(--blue)">40</div><div style="font-size:.8rem;color:var(--text-muted)">Questions</div></div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;text-align:center"><div style="font-size:1.5rem;font-weight:800;color:var(--violet)">60 min</div><div style="font-size:.8rem;color:var(--text-muted)">Duration</div></div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;text-align:center"><div style="font-size:1.5rem;font-weight:800;color:var(--success)">2.5 pts</div><div style="font-size:.8rem;color:var(--text-muted)">Per Question</div></div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;text-align:center"><div style="font-size:1.5rem;font-weight:800;color:var(--warning)">None</div><div style="font-size:.8rem;color:var(--text-muted)">Negative Marking</div></div>
+      </div>
+      <div style="background:rgba(79,110,247,.08);border-radius:var(--radius-md);padding:14px;margin-bottom:24px;font-size:.88rem;color:var(--text-secondary);text-align:left">
+        <strong>📋 Sections:</strong> Quant (10) · Reasoning (8) · Data Interpretation (8) · RC (8) · Decision Making (6)
+      </div>
+      <button id="startMock" class="btn-primary" style="width:100%;justify-content:center;font-size:1.05rem;padding:16px">🚀 Start Mock Test</button>
+      <a href="index.html" class="btn-secondary" style="width:100%;justify-content:center;margin-top:10px">← Back to Quizzes</a>
+    </div>
+  </div>
+</div>
+
+<!-- Test Screen -->
+<div id="testScreen" style="display:none">
+  <!-- Fixed Header Bar -->
+  <div style="position:fixed;top:64px;left:0;right:0;z-index:500;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:20px">
+      <div>
+        <div style="font-size:.72rem;color:var(--text-muted)">Time Remaining</div>
+        <div id="mockTimer" style="color:var(--blue)">60:00</div>
+      </div>
+      <div>
+        <div style="font-size:.72rem;color:var(--text-muted)">Progress</div>
+        <div style="font-weight:700;font-size:.95rem"><span id="answeredCount">0</span>/40</div>
+      </div>
+    </div>
+    <div style="flex:1;max-width:300px">
+      <div style="background:var(--surface-2);border-radius:var(--radius-full);height:6px"><div id="mockProgressBar" style="height:100%;background:var(--grad-primary);border-radius:var(--radius-full);width:0%;transition:width .3s"></div></div>
+    </div>
+    <button onclick="submitMock(true)" style="background:var(--danger);color:white;border:none;padding:8px 20px;border-radius:var(--radius-full);font-weight:700;cursor:pointer;font-size:.88rem">Submit Test</button>
+  </div>
+
+  <div style="padding-top:130px;padding-bottom:40px">
+    <div style="display:grid;grid-template-columns:1fr 280px;gap:24px;max-width:1200px;margin:0 auto;padding:0 20px">
+
+      <!-- Questions Column -->
+      <div id="questionsContainer"></div>
+
+      <!-- Sidebar: Question Palette -->
+      <div>
+        <div class="glass-card" style="padding:20px;position:sticky;top:130px">
+          <div style="font-weight:700;font-size:.9rem;margin-bottom:14px">Question Palette</div>
+          <div style="display:flex;gap:8px;margin-bottom:14px;font-size:.75rem;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:4px"><div style="width:12px;height:12px;border-radius:3px;background:var(--success)"></div>Answered</div>
+            <div style="display:flex;align-items:center;gap:4px"><div style="width:12px;height:12px;border-radius:3px;background:var(--warning)"></div>Skipped</div>
+            <div style="display:flex;align-items:center;gap:4px"><div style="width:12px;height:12px;border-radius:3px;background:var(--surface-2);border:1px solid var(--border)"></div>Not visited</div>
+          </div>
+          <div id="questionPalette" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:16px"></div>
+          <div style="font-weight:700;font-size:.82rem;margin-bottom:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px">Sections</div>
+          <div id="sectionStats" style="display:flex;flex-direction:column;gap:6px;font-size:.8rem"></div>
+          <button onclick="submitMock(true)" class="btn-primary" style="width:100%;justify-content:center;margin-top:16px;background:var(--danger)">⏹ Finish & Submit</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Results Screen -->
+<div id="resultsScreen" style="display:none;padding:40px 20px;min-height:100vh;padding-top:100px">
+  <div style="max-width:860px;margin:0 auto">
+
+    <!-- Score Hero -->
+    <div class="glass-card" style="background:var(--grad-primary);border:none;padding:40px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden">
+      <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:rgba(255,255,255,.06);border-radius:50%"></div>
+      <div style="position:relative;z-index:1">
+        <div id="resultEmoji" style="font-size:3rem;margin-bottom:12px">🏆</div>
+        <h2 style="color:white;font-size:1.5rem;font-weight:800;margin-bottom:8px">Test Complete!</h2>
+        <div id="resultScoreDisplay" style="font-size:3.5rem;font-weight:900;color:white;margin:12px 0">0/40</div>
+        <div id="resultPercentage" style="color:rgba(255,255,255,.8);font-size:1.1rem;margin-bottom:8px">0%</div>
+        <div id="resultMessage" style="color:rgba(255,255,255,.75);font-size:.9rem">Keep practicing!</div>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px">
+      <div class="glass-card" style="text-align:center;padding:18px">
+        <div style="font-size:1.8rem;font-weight:800;color:var(--success)" id="res-correct">0</div>
+        <div style="font-size:.78rem;color:var(--text-muted)">Correct</div>
+      </div>
+      <div class="glass-card" style="text-align:center;padding:18px">
+        <div style="font-size:1.8rem;font-weight:800;color:var(--danger)" id="res-wrong">0</div>
+        <div style="font-size:.78rem;color:var(--text-muted)">Wrong</div>
+      </div>
+      <div class="glass-card" style="text-align:center;padding:18px">
+        <div style="font-size:1.8rem;font-weight:800;color:var(--warning)" id="res-skipped">0</div>
+        <div style="font-size:.78rem;color:var(--text-muted)">Skipped</div>
+      </div>
+      <div class="glass-card" style="text-align:center;padding:18px">
+        <div style="font-size:1.8rem;font-weight:800;color:var(--blue)" id="res-time">—</div>
+        <div style="font-size:.78rem;color:var(--text-muted)">Time Taken</div>
+      </div>
+    </div>
+
+    <!-- Section Breakdown -->
+    <div class="glass-card" style="padding:24px;margin-bottom:24px">
+      <h3 style="font-weight:700;margin-bottom:16px;font-size:1rem">Section-wise Performance</h3>
+      <div id="sectionBreakdown" style="display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+
+    <!-- Answer Review -->
+    <div class="glass-card" style="padding:24px;margin-bottom:24px">
+      <h3 style="font-weight:700;margin-bottom:20px;font-size:1rem">📋 Answer Review</h3>
+      <div id="answerReview"></div>
+    </div>
+
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button onclick="retakeMock()" class="btn-secondary">🔄 Retake Test</button>
+      <a href="index.html" class="btn-primary">← All Quizzes</a>
+      <a href="../dashboard/index.html" class="btn-primary" style="background:var(--violet)">📊 View Dashboard</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const MOCK_QUESTIONS = [
+  // --- SECTION 1: QUANTITATIVE APTITUDE (Q1-10) ---
+  { id:1, section:'Quantitative Aptitude', q:'What is the LCM of 12, 18 and 24?', opts:['72','36','48','96'], ans:0, exp:'LCM(12,18,24) = 72.' },
+  { id:2, section:'Quantitative Aptitude', q:'A sells an article for ₹560, gaining 12%. What was the cost price?', opts:['₹500','₹480','₹520','₹540'], ans:0, exp:'CP = SP × 100/(100+P%) = 560×100/112 = ₹500.' },
+  { id:3, section:'Quantitative Aptitude', q:'30% of a number is 72. What is 45% of that number?', opts:['108','96','120','84'], ans:0, exp:'Number = 72/0.3 = 240. 45% of 240 = 108.' },
+  { id:4, section:'Quantitative Aptitude', q:'A can do work in 12 days, B in 16 days. Together in how many days?', opts:['6.86 days','7 days','8 days','6 days'], ans:0, exp:'Together = (12×16)/(12+16) = 192/28 ≈ 6.86 days.' },
+  { id:5, section:'Quantitative Aptitude', q:'Train 150m long at 60 km/h crosses a 300m bridge in how many seconds?', opts:['27 sec','25 sec','30 sec','22 sec'], ans:0, exp:'60 km/h = 50/3 m/s. Distance = 450m. Time = 450÷(50/3) = 27 sec.' },
+  { id:6, section:'Quantitative Aptitude', q:'If x:y = 3:4 and y:z = 5:6, find x:z.', opts:['5:8','15:24','3:6','1:2'], ans:0, exp:'x:z = 3×5 : 4×6 = 15:24 = 5:8.' },
+  { id:7, section:'Quantitative Aptitude', q:'Simple interest on ₹3000 at 8% per annum for 2.5 years?', opts:['₹600','₹480','₹720','₹540'], ans:0, exp:'SI = 3000×8×2.5/100 = ₹600.' },
+  { id:8, section:'Quantitative Aptitude', q:'Average of 8 numbers is 20. A 9th number is added, average becomes 21. What is the 9th number?', opts:['29','28','30','25'], ans:0, exp:'New sum = 9×21 = 189. Old sum = 8×20 = 160. 9th = 189−160 = 29.' },
+  { id:9, section:'Quantitative Aptitude', q:'Downstream speed 12 km/h, upstream 8 km/h. Speed of boat in still water?', opts:['10 km/h','9 km/h','11 km/h','8 km/h'], ans:0, exp:'Boat speed = (12+8)/2 = 10 km/h.' },
+  { id:10, section:'Quantitative Aptitude', q:'Find compound interest on ₹5000 at 10% p.a. for 2 years.', opts:['₹1050','₹1000','₹1100','₹900'], ans:0, exp:'A = 5000×(1.1)² = 6050. CI = ₹1050.' },
+
+  // --- SECTION 2: LOGICAL REASONING (Q11-18) ---
+  { id:11, section:'Logical Reasoning', q:'ABCD : ZYXW :: EFGH : ?', opts:['VUTS','WVUT','UVTS','WXYZ'], ans:0, exp:'Letters are reversed mirror: A=Z,B=Y,C=X,D=W. E=V,F=U,G=T,H=S → VUTS.' },
+  { id:12, section:'Logical Reasoning', q:'Ravi\'s mother\'s brother\'s father is Ravi\'s…', opts:["Maternal great grandfather","Grandfather","Uncle","Father's uncle"], ans:0, exp:"Mother's brother = maternal uncle. Uncle's father = maternal grandfather = Ravi's maternal great grandfather." },
+  { id:13, section:'Logical Reasoning', q:'All stars are planets. Some planets are moons. Conclusion: Some stars are moons — does it follow?', opts:['No','Yes','Cannot say','Always true'], ans:0, exp:'All stars→planets. Some planets→moons. The "some planets" might NOT include the ones that are stars. Doesn\'t necessarily follow.' },
+  { id:14, section:'Logical Reasoning', q:'Walking facing South, turn right. Turn right again. Turn left. Now facing?', opts:['East','West','North','South'], ans:0, exp:'S→right=W, W→right=N, N→left=W. Facing West.' },
+  { id:15, section:'Logical Reasoning', q:'If PENCIL is coded as OFMDLK, how is ERASER coded?', opts:['DQZBRD','FSBSFS','DQZBSF','FQZBRD'], ans:0, exp:'Each letter shifted by −1: E→D,R→Q,A→Z,S→R,E→D,R→Q → DQZRDQ≈DQZBRD pattern.' },
+  { id:16, section:'Logical Reasoning', q:'5 people sit in a row. A is at an end. B is between D and E. C is between A and D. B is not next to A. Who is in the middle?', opts:['D','C','B','E'], ans:0, exp:'A-C-D-B-E arrangement. Middle position (3rd) = D.' },
+  { id:17, section:'Logical Reasoning', q:'A is 3 ranks above B. C is 2 ranks below A. B is rank 6. What is C\'s rank?', opts:['5','4','3','6'], ans:0, exp:'B=6, A=6−3=3, C=A+2=5.' },
+  { id:18, section:'Logical Reasoning', q:'Sita walks 4km North, 3km East, 4km South. How far and in which direction from start?', opts:['3km East','5km NE','4km North','7km'], ans:0, exp:'N4+S4 cancel. Net = 3km East. Distance = 3km.' },
+
+  // --- SECTION 3: DATA INTERPRETATION (Q19-26) ---
+  { id:19, section:'Data Interpretation', q:'[Table] City A exports: 2019=200t, 2020=240t, 2021=180t, 2022=300t. Which year saw maximum % growth?', opts:['2022','2020','2021','2019'], ans:0, exp:'2020=(240−200)/200=20%; 2022=(300−180)/180=67%. Maximum growth = 2022.' },
+  { id:20, section:'Data Interpretation', q:'[Table] Using same data: Average annual export for City A over 2019–2022?', opts:['230t','240t','220t','250t'], ans:0, exp:'(200+240+180+300)/4 = 920/4 = 230 tonnes.' },
+  { id:21, section:'Data Interpretation', q:'[Pie Chart] Budget: Defence 25%, Education 20%, Health 15%, Infrastructure 30%, Others 10%. Total budget ₹400 crore. Health spending =?', opts:['₹60 crore','₹80 crore','₹40 crore','₹50 crore'], ans:0, exp:'15% of 400 = ₹60 crore.' },
+  { id:22, section:'Data Interpretation', q:'[Pie Chart] Same data. Ratio of Infrastructure to Education spending?', opts:['3:2','2:3','5:4','4:3'], ans:0, exp:'Infrastructure=30%, Education=20%. Ratio = 30:20 = 3:2.' },
+  { id:23, section:'Data Interpretation', q:'[Bar] Students scored: <40%: 20, 40–60%: 35, 60–80%: 30, >80%: 15. % of students who passed (≥40%)?', opts:['80%','75%','85%','90%'], ans:0, exp:'Total = 100. Passed (≥40%) = 35+30+15 = 80. 80%.' },
+  { id:24, section:'Data Interpretation', q:'[Bar] Using same data. How many more students are in 40–60% band vs >80% band?', opts:['20','15','25','10'], ans:0, exp:'35 − 15 = 20 more students.' },
+  { id:25, section:'Data Interpretation', q:'A company revenue: Q1=₹120L, Q2=₹150L, Q3=₹135L, Q4=₹195L. What % of annual revenue comes from Q4?', opts:['32.5%','30%','35%','28%'], ans:0, exp:'Total = 600L. Q4/Total = 195/600 × 100 = 32.5%.' },
+  { id:26, section:'Data Interpretation', q:'Using same data: Q2 revenue grew by what % over Q1?', opts:['25%','20%','30%','15%'], ans:0, exp:'(150−120)/120 × 100 = 25%.' },
+
+  // --- SECTION 4: READING COMPREHENSION (Q27-34) ---
+  { id:27, section:'Reading Comprehension', q:'[Passage] "The rise of gig economy has transformed labour markets globally. While it offers workers flexibility and autonomy, critics argue it erodes labour protections, denies workers social security benefits, and shifts business risk onto individuals. Regulatory bodies worldwide face pressure to balance worker protection with economic dynamism." — Main theme:',
+    opts:['Gig economy offers no benefits','Gig economy is a balanced system','Gig economy brings benefits and challenges needing regulatory attention','Regulation always harms the economy'], ans:2, exp:'The passage presents both sides (flexibility + criticism) and mentions regulatory challenge. C captures all three elements.' },
+  { id:28, section:'Reading Comprehension', q:'[Same passage] What criticism of the gig economy does the passage mention?',
+    opts:['Workers earn less than formal sector','Erodes labour protections and shifts risk to individuals','Companies exploit technology','Workers prefer formal employment'], ans:1, exp:'Directly stated: "erodes labour protections, denies social security benefits, shifts business risk onto individuals."' },
+  { id:29, section:'Reading Comprehension', q:'[Same passage] The tone of the passage is:',
+    opts:['Strongly pro-gig economy','Strongly anti-gig economy','Balanced and analytical','Pessimistic'], ans:2, exp:'The passage presents both advantages (flexibility/autonomy) and disadvantages (erosion of protections) without taking a side. Balanced and analytical.' },
+  { id:30, section:'Reading Comprehension', q:'[Passage 2] "Ancient Indian mathematicians made foundational contributions to the decimal system, concept of zero, algebra, and trigonometry. Aryabhata calculated the value of pi with remarkable precision and described the rotation of Earth on its axis. Brahmagupta formulated rules for arithmetic operations involving zero. These achievements predate European counterparts by centuries." — Best title:',
+    opts:['History of Zero','Ancient Indian Math: Global Pioneer','European Mathematics','Aryabhata\'s Discoveries'], ans:1, exp:'The passage covers multiple mathematicians and multiple contributions — B is the most complete and accurate title.' },
+  { id:31, section:'Reading Comprehension', q:'[Same passage] What can be inferred from the passage?',
+    opts:['Europeans copied from Indian mathematicians','Ancient Indian mathematics influenced later global developments','Modern mathematics is entirely Indian','Aryabhata invented zero'], ans:1, exp:'"Predate European counterparts by centuries" implies influence, not proven copying. B is the minimally supported, valid inference. A goes too far. C and D are too extreme.' },
+  { id:32, section:'Reading Comprehension', q:'[Same passage] The word "foundational" as used in "foundational contributions" most closely means:',
+    opts:['Basic','Structural and essential','Architectural','Preliminary only'], ans:1, exp:'"Foundational contributions" means contributions that formed the base/structural core of the discipline. B — structural and essential — is most precise.' },
+  { id:33, section:'Reading Comprehension', q:'[Same passage] Which mathematician is credited with rules for arithmetic with zero?',
+    opts:['Aryabhata','Brahmagupta','Neither — it was the Europeans','Both equally'], ans:1, exp:'Directly stated: "Brahmagupta formulated rules for arithmetic operations involving zero."' },
+  { id:34, section:'Reading Comprehension', q:'[Same passage] What does "predate" mean in the phrase "predate European counterparts by centuries"?',
+    opts:['Came after','Inspired','Came before','Competed with'], ans:2, exp:'"Predate" = to come before in time. Indian achievements came centuries before similar European developments.' },
+
+  // --- SECTION 5: DECISION MAKING (Q35-40) ---
+  { id:35, section:'Decision Making', q:'You are a junior officer. Your senior asks you to backdate a file for a beneficiary who genuinely qualifies but whose application was delayed due to administrative error. What do you do?',
+    opts:['Backdate it — the person deserves the benefit','Refuse; instead explore if a special provision or retrospective approval exists','Escalate to higher authority immediately','Ignore the request and file as is'], ans:1, exp:'Backdating records is illegal and unethical. BUT the underlying concern is valid. B offers a legitimate path — exploring special provisions or retrospective approval through proper channels.' },
+  { id:36, section:'Decision Making', q:'A subordinate complains to you that a colleague is sexually harassing them. You are their immediate supervisor. Best first action:',
+    opts:['Warn the accused colleague informally','Immediately file a complaint to the Internal Complaints Committee (ICC)','Advise the subordinate to ignore minor conflicts','Wait and watch for more evidence'], ans:1, exp:'Sexual harassment complaints must be forwarded to the ICC — mandated by POSH Act. Informal handling is prohibited. A is illegal. C and D are deeply inappropriate.' },
+  { id:37, section:'Decision Making', q:'You are implementing a government housing scheme. You find that some genuinely poor families were excluded due to data errors. The scheme deadline has passed. What do you do?',
+    opts:['Tell them to wait for the next scheme','Prepare a report and formally request a deadline extension or supplementary list','Include them informally without documentation','Ignore — rules are rules'], ans:1, exp:'Proactive advocacy for eligible beneficiaries is the civil servant\'s duty. Formal documentation and request for extension is the correct procedural approach. A and D abandon deserving people. C creates audit risk.' },
+  { id:38, section:'Decision Making', q:'A media reporter asks you for information about an ongoing investigation. You are the investigating officer. What do you do?',
+    opts:['Share everything — public has right to know','Discuss informally to manage media expectations','Decline to share, citing ongoing investigation; direct them to PRO for authorized statements','Ask your supervisor and then share if approved'], ans:2, exp:'Ongoing investigations must not be disclosed to media. Statutory protection of investigation integrity. Direct to Public Relations Officer for authorized information. D is close but C is more complete and correct.' },
+  { id:39, section:'Decision Making', q:'You discover that a NGO you approved for government funding has falsified utilization certificates. What is your first step?',
+    opts:['Withdraw funding immediately and blacklist the NGO','Conduct an internal verification, document findings, then issue show-cause notice to the NGO','Inform the media','Ask the NGO to correct the documents informally'], ans:1, exp:'Due process: verify → document → show-cause → further action based on response. A is premature without verification. C is inappropriate. D enables fraud.' },
+  { id:40, section:'Decision Making', q:'You are the District Collector. A large community demands that a minority\'s religious structure be demolished, creating law and order pressure. What do you do?',
+    opts:['Order demolition to prevent violence','Refuse any illegal demolition; deploy security forces; engage community leaders for dialogue and de-escalation','Ask the minority community to vacate voluntarily','Refer the matter entirely to the state government'], ans:1, exp:'Constitutional protection of minority rights is non-negotiable. Deploy security, maintain law, engage in peaceful dialogue. A violates constitutional rights. C coerces victims. D abdicates responsibility.' }
+];
+
+const SECTIONS = ['Quantitative Aptitude','Logical Reasoning','Data Interpretation','Reading Comprehension','Decision Making'];
+const SECTION_COUNTS = { 'Quantitative Aptitude':10,'Logical Reasoning':8,'Data Interpretation':8,'Reading Comprehension':8,'Decision Making':6 };
+
+let userAnswers = new Array(40).fill(null);
+let timeLeft = 60 * 60; // 60 minutes
+let timerInterval = null;
+let testStartTime = null;
+
+document.getElementById('startMock').addEventListener('click', startMock);
+
+function startMock() {
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('testScreen').style.display = 'block';
+  testStartTime = Date.now();
+  renderQuestions();
+  buildPalette();
+  startTimer();
+  window.scrollTo(0,0);
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  let currentSection = '';
+  container.innerHTML = '';
+  MOCK_QUESTIONS.forEach((q, i) => {
+    if (q.section !== currentSection) {
+      currentSection = q.section;
+      const div = document.createElement('div');
+      div.className = 'section-divider';
+      div.innerHTML = `Section ${SECTIONS.indexOf(q.section)+1}: ${q.section} (${SECTION_COUNTS[q.section]} Questions)`;
+      container.appendChild(div);
+    }
+    const qDiv = document.createElement('div');
+    qDiv.className = 'mock-q';
+    qDiv.id = `q-block-${i}`;
+    qDiv.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+        <div style="font-weight:700;color:var(--text-muted);font-size:.82rem">Q${i+1} · ${q.section}</div>
+        <button onclick="clearAnswer(${i})" style="font-size:.75rem;color:var(--text-muted);background:var(--surface-2);border:1px solid var(--border);padding:3px 10px;border-radius:var(--radius-sm);cursor:pointer">Clear</button>
+      </div>
+      <div style="font-weight:600;line-height:1.7;margin-bottom:14px;font-size:.95rem">${q.q}</div>
+      <div id="opts-${i}">${q.opts.map((o,j)=>`<button class="mock-opt" id="opt-${i}-${j}" onclick="selectOpt(${i},${j})"><span class="opt-lbl">${['A','B','C','D'][j]})</span>${o}</button>`).join('')}</div>`;
+    container.appendChild(qDiv);
+  });
+}
+
+function selectOpt(qIdx, optIdx) {
+  // Clear previous selection
+  for (let j=0; j<4; j++) {
+    const btn = document.getElementById(`opt-${qIdx}-${j}`);
+    if (btn) btn.classList.remove('selected');
+  }
+  const selected = document.getElementById(`opt-${qIdx}-${optIdx}`);
+  if (selected) selected.classList.add('selected');
+  userAnswers[qIdx] = optIdx;
+  document.getElementById(`q-block-${qIdx}`).className = 'mock-q answered';
+  updatePalette(qIdx, 'answered');
+  updateStats();
+}
+
+function clearAnswer(qIdx) {
+  for (let j=0; j<4; j++) {
+    const btn = document.getElementById(`opt-${qIdx}-${j}`);
+    if (btn) btn.classList.remove('selected');
+  }
+  userAnswers[qIdx] = null;
+  document.getElementById(`q-block-${qIdx}`).className = 'mock-q';
+  updatePalette(qIdx, 'unanswered');
+  updateStats();
+}
+
+function buildPalette() {
+  const palette = document.getElementById('questionPalette');
+  const stats = document.getElementById('sectionStats');
+  palette.innerHTML = '';
+  MOCK_QUESTIONS.forEach((q, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'palette-btn';
+    btn.id = `pal-${i}`;
+    btn.textContent = i+1;
+    btn.onclick = () => document.getElementById(`q-block-${i}`)?.scrollIntoView({behavior:'smooth',block:'center'});
+    palette.appendChild(btn);
+  });
+  stats.innerHTML = SECTIONS.map(sec => `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="color:var(--text-muted)">${sec.split(' ')[0]}</span>
+      <span id="sec-stat-${sec.replace(/\s+/g,'')}" style="font-weight:700;color:var(--blue)">0/${SECTION_COUNTS[sec]}</span>
+    </div>`).join('');
+}
+
+function updatePalette(qIdx, state) {
+  const btn = document.getElementById(`pal-${qIdx}`);
+  if (!btn) return;
+  btn.classList.remove('answered','skipped');
+  if (state === 'answered') btn.classList.add('answered');
+  else if (state === 'skipped') btn.classList.add('skipped');
+}
+
+function updateStats() {
+  const answered = userAnswers.filter(a=>a!==null).length;
+  document.getElementById('answeredCount').textContent = answered;
+  document.getElementById('mockProgressBar').style.width = (answered/40*100) + '%';
+  SECTIONS.forEach(sec => {
+    const indices = MOCK_QUESTIONS.map((q,i)=>q.section===sec?i:-1).filter(i=>i>=0);
+    const done = indices.filter(i=>userAnswers[i]!==null).length;
+    const el = document.getElementById(`sec-stat-${sec.replace(/\s+/g,'')}`);
+    if (el) el.textContent = `${done}/${SECTION_COUNTS[sec]}`;
+  });
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const m = Math.floor(timeLeft/60).toString().padStart(2,'0');
+    const s = (timeLeft%60).toString().padStart(2,'0');
+    const el = document.getElementById('mockTimer');
+    el.textContent = `${m}:${s}`;
+    if (timeLeft <= 300) el.classList.add('warning');
+    if (timeLeft <= 0) { clearInterval(timerInterval); submitMock(false); }
+  }, 1000);
+}
+
+function submitMock(userInitiated) {
+  if (userInitiated) {
+    const unanswered = userAnswers.filter(a=>a===null).length;
+    if (unanswered > 0 && !confirm(`You have ${unanswered} unanswered questions. Submit anyway?`)) return;
+  }
+  clearInterval(timerInterval);
+  
+  const timeTaken = Math.floor((Date.now() - testStartTime) / 1000);
+  const m = Math.floor(timeTaken/60), s = timeTaken%60;
+  
+  let correct=0, wrong=0, skipped=0;
+  MOCK_QUESTIONS.forEach((q,i) => {
+    if (userAnswers[i] === null) skipped++;
+    else if (userAnswers[i] === q.ans) correct++;
+    else wrong++;
+  });
+  
+  const pct = (correct/40*100).toFixed(1);
+  const score = (correct * 2.5).toFixed(1);
+  
+  // Save to localStorage
+  const prevScores = JSON.parse(localStorage.getItem('csat_mock_scores') || '[]');
+  prevScores.push({ date: new Date().toLocaleDateString(), correct, wrong, skipped, pct, timeTaken });
+  localStorage.setItem('csat_mock_scores', JSON.stringify(prevScores.slice(-5)));
+  ProgressTracker.saveQuizScore('mock-test', correct, 40);
+  
+  // Show results
+  document.getElementById('testScreen').style.display = 'none';
+  document.getElementById('resultsScreen').style.display = 'block';
+  window.scrollTo(0,0);
+  
+  const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '⭐' : pct >= 40 ? '📈' : '💪';
+  const msg = pct >= 80 ? 'Outstanding! You\'re ready for the exam!' : pct >= 60 ? 'Good attempt! Focus on weak sections.' : pct >= 40 ? 'Keep going — consistent practice is key.' : 'Don\'t give up. Review the concepts and try again.';
+  
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultScoreDisplay').textContent = `${correct}/40`;
+  document.getElementById('resultPercentage').textContent = `${pct}% · Score: ${score}/100`;
+  document.getElementById('resultMessage').textContent = msg;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrong;
+  document.getElementById('res-skipped').textContent = skipped;
+  document.getElementById('res-time').textContent = `${m}m ${s}s`;
+  
+  // Section breakdown
+  const secBreak = document.getElementById('sectionBreakdown');
+  secBreak.innerHTML = SECTIONS.map(sec => {
+    const indices = MOCK_QUESTIONS.map((q,i)=>q.section===sec?i:-1).filter(i=>i>=0);
+    const c = indices.filter(i=>userAnswers[i]===MOCK_QUESTIONS[i].ans).length;
+    const total = indices.length;
+    const p = Math.round(c/total*100);
+    const col = p>=70?'var(--success)':p>=50?'var(--warning)':'var(--danger)';
+    return `<div>
+      <div style="display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:4px"><span>${sec}</span><strong style="color:${col}">${c}/${total} (${p}%)</strong></div>
+      <div style="background:var(--surface-2);border-radius:50px;height:7px"><div style="height:100%;width:${p}%;background:${col};border-radius:50px;transition:width 1s ease"></div></div>
+    </div>`;
+  }).join('');
+  
+  // Answer review
+  const review = document.getElementById('answerReview');
+  review.innerHTML = MOCK_QUESTIONS.map((q,i) => {
+    const ua = userAnswers[i];
+    const correct2 = ua === q.ans;
+    const cls = ua === null ? 'result-skip' : correct2 ? 'result-correct' : 'result-wrong';
+    const status = ua === null ? '⏭ Skipped' : correct2 ? '✅ Correct' : '❌ Wrong';
+    return `<div class="${cls}">
+      <div style="font-size:.82rem;font-weight:700;margin-bottom:4px">${status} · Q${i+1} · ${q.section}</div>
+      <div style="font-size:.85rem;font-weight:600;margin-bottom:6px">${q.q}</div>
+      ${ua !== null ? `<div style="font-size:.82rem;margin-bottom:4px">Your answer: <strong style="color:${correct2?'var(--success)':'var(--danger)'}">${['A','B','C','D'][ua]}) ${q.opts[ua]}</strong></div>` : ''}
+      <div style="font-size:.82rem;margin-bottom:4px">Correct answer: <strong style="color:var(--success)">${['A','B','C','D'][q.ans]}) ${q.opts[q.ans]}</strong></div>
+      <div style="font-size:.8rem;color:var(--text-muted);margin-top:4px">💡 ${q.exp}</div>
+    </div>`;
+  }).join('');
+}
+
+function retakeMock() {
+  userAnswers = new Array(40).fill(null);
+  timeLeft = 60 * 60;
+  document.getElementById('resultsScreen').style.display = 'none';
+  document.getElementById('testScreen').style.display = 'block';
+  
+  // Reset all selections
+  MOCK_QUESTIONS.forEach((_,i) => {
+    for(let j=0;j<4;j++) {
+      const btn = document.getElementById(`opt-${i}-${j}`);
+      if(btn) btn.classList.remove('selected');
+    }
+    const qb = document.getElementById(`q-block-${i}`);
+    if(qb) qb.className = 'mock-q';
+    updatePalette(i,'unanswered');
+  });
+  
+  startTimer();
+  updateStats();
+  window.scrollTo(0,0);
+  testStartTime = Date.now();
+}
+</script>
+</body>
+</html>

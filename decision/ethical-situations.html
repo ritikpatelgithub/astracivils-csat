@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Ethical Situations & Case Studies — CSAT Master</title>
+  <meta name="description" content="Ethical situations and decision-making case studies for CSAT UPSC with framework, dilemma analysis and 8 practice scenarios."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a>
+  <div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Decision Making</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div>
+  <div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span>›</span>
+      <a href="index.html" style="color:var(--text-muted);font-size:.875rem">Decision Making</a><span>›</span>
+      <span style="color:var(--warning);font-size:.875rem;font-weight:600">Ethical Situations</span>
+    </div>
+    <div class="topic-badge" style="background:rgba(245,158,11,.12);color:var(--warning)">⚖️ Decision Making</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Ethical <span class="text-gradient">Situations</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:600px;margin-bottom:20px">Complex ethical dilemmas faced by civil servants — loyalty vs. integrity, urgency vs. procedure, individual vs. public interest. Learn the framework to pick the right answer every time.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-amber">⚖️ Advanced DM</span><span class="badge badge-green">⭐ PYQ Style</span><span class="badge badge-amber">📝 8 Scenarios</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#dilemmas" class="sidebar-link active"><span class="dot"></span>Types of Dilemmas</a>
+    <a href="#framework" class="sidebar-link"><span class="dot"></span>Ethical Framework</a>
+    <a href="#hierarchy" class="sidebar-link"><span class="dot"></span>Priority Hierarchy</a>
+    <a href="#scenarios" class="sidebar-link"><span class="dot"></span>Practice Scenarios</a>
+    <a href="#tips" class="sidebar-link"><span class="dot"></span>Exam Tips</span></a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem" onclick="ProgressTracker.markComplete('ethical-situations')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Mock Test</a>
+    <div class="divider"></div>
+    <a href="index.html" class="sidebar-link"><span class="dot"></span>← Decision Making Overview</a>
+    <a href="../quiz/index.html" class="sidebar-link"><span class="dot"></span>Next: Full Mock Test →</a>
+  </aside>
+
+  <main>
+
+    <!-- Types of Dilemmas -->
+    <div class="content-block fade-up" id="dilemmas">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">⚖️</div>Types of Ethical Dilemmas in CSAT</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px">CSAT Decision Making tests you in scenarios where two valid values come into conflict. Understanding the five types helps you pattern-match quickly in the exam.</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="background:rgba(239,68,68,.06);border-radius:var(--radius-md);padding:14px;border:1px solid rgba(239,68,68,.2)">
+          <div style="font-weight:700;color:var(--danger);margin-bottom:6px;font-size:.9rem">1️⃣ Loyalty vs. Integrity</div>
+          <div style="font-size:.85rem;color:var(--text-secondary)">Your senior or friend is doing something wrong. Do you stay loyal or report it? <strong>Always: Integrity wins.</strong> But approach— informal counsel first, then escalation.</div>
+        </div>
+        <div style="background:rgba(245,158,11,.06);border-radius:var(--radius-md);padding:14px;border:1px solid rgba(245,158,11,.2)">
+          <div style="font-weight:700;color:var(--warning);margin-bottom:6px;font-size:.9rem">2️⃣ Urgency vs. Procedure</div>
+          <div style="font-size:.85rem;color:var(--text-secondary)">A crisis demands immediate action, but rules require approval. <strong>Rule:</strong> If life is at risk, act first, document, and seek approval retroactively. For non-emergency, always follow procedure.</div>
+        </div>
+        <div style="background:rgba(79,110,247,.06);border-radius:var(--radius-md);padding:14px;border:1px solid rgba(79,110,247,.2)">
+          <div style="font-weight:700;color:var(--blue);margin-bottom:6px;font-size:.9rem">3️⃣ Individual vs. Public Interest</div>
+          <div style="font-size:.85rem;color:var(--text-secondary)">A policy helps the community but harms one individual. <strong>Rule:</strong> Public interest prevails but individual rights must be minimally violated and compensated where possible.</div>
+        </div>
+        <div style="background:rgba(124,58,237,.06);border-radius:var(--radius-md);padding:14px;border:1px solid rgba(124,58,237,.2)">
+          <div style="font-weight:700;color:var(--violet);margin-bottom:6px;font-size:.9rem">4️⃣ Rule of Law vs. Compassion</div>
+          <div style="font-size:.85rem;color:var(--text-secondary)">A person broke a rule out of genuine need. <strong>Rule:</strong> Apply law but explore legal remedies and rehabilitation simultaneously. Do NOT bypass law entirely out of compassion.</div>
+        </div>
+        <div style="background:rgba(16,185,129,.06);border-radius:var(--radius-md);padding:14px;border:1px solid rgba(16,185,129,.2)">
+          <div style="font-weight:700;color:var(--success);margin-bottom:6px;font-size:.9rem">5️⃣ Authority vs. Conscience</div>
+          <div style="font-size:.85rem;color:var(--text-secondary)">Your superior gives an order you believe is unethical or illegal. <strong>Rule:</strong> Request written orders, raise objections through proper channels. Illegal orders must be refused and reported.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ethical Framework -->
+    <div class="content-block fade-up" id="framework">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🔑</div>The CSAT Ethical Decision Framework</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px">When facing a CSAT decision scenario, mentally run through this checklist to identify the best answer:</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:8px;font-size:.88rem;color:var(--blue)">✅ The IDEAL answer will…</div>
+          <ul style="font-size:.83rem;color:var(--text-secondary);padding-left:16px;line-height:2;list-style:disc">
+            <li>Follow the rule of law</li>
+            <li>Serve public/citizen interest</li>
+            <li>Be within your authority</li>
+            <li>Be proportionate to the problem</li>
+            <li>Be transparent and documented</li>
+            <li>Show empathy without compromising integrity</li>
+          </ul>
+        </div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:8px;font-size:.88rem;color:var(--danger)">❌ WRONG answers will…</div>
+          <ul style="font-size:.83rem;color:var(--text-secondary);padding-left:16px;line-height:2;list-style:disc">
+            <li>Ignore the problem entirely</li>
+            <li>Act outside your authority</li>
+            <li>Take extreme/irreversible action first</li>
+            <li>Accept bribery or corruption</li>
+            <li>Publicly shame colleagues</li>
+            <li>Bypass procedure unnecessarily</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Priority Hierarchy -->
+    <div class="content-block fade-up" id="hierarchy">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">📐</div>The Civil Servant Priority Hierarchy</div>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div style="background:var(--grad-primary);color:white;border-radius:var(--radius-md) var(--radius-md) 0 0;padding:14px 18px;font-weight:700;display:flex;align-items:center;gap:10px"><span>1st</span> Fundamental Rights & Human Life</div>
+        <div style="background:rgba(79,110,247,.15);padding:12px 18px;font-size:.88rem;color:var(--text-secondary);border-left:3px solid var(--blue);border-right:3px solid var(--blue)">When life or fundamental rights are threatened, immediate action is mandatory — even if procedures are bypassed — with retroactive documentation.</div>
+        <div style="background:rgba(124,58,237,.85);color:white;padding:14px 18px;font-weight:700;display:flex;align-items:center;gap:10px"><span>2nd</span> Constitutional &amp; Legal Obligations</div>
+        <div style="background:rgba(124,58,237,.08);padding:12px 18px;font-size:.88rem;color:var(--text-secondary);border-left:3px solid var(--violet);border-right:3px solid var(--violet)">Follow the law and constitutional provisions. No personal bias, political pressure, or compassion overrides legal duty.</div>
+        <div style="background:rgba(16,185,129,.75);color:white;padding:14px 18px;font-weight:700;display:flex;align-items:center;gap:10px"><span>3rd</span> Public Interest &amp; Welfare</div>
+        <div style="background:rgba(16,185,129,.08);padding:12px 18px;font-size:.88rem;color:var(--text-secondary);border-left:3px solid var(--success);border-right:3px solid var(--success)">Within legal limits, prioritise the greatest good for the greatest number. Individual suffering must be addressed, but not at cost to public welfare.</div>
+        <div style="background:rgba(245,158,11,.75);color:white;padding:14px 18px;font-weight:700;display:flex;align-items:center;gap:10px"><span>4th</span> Departmental Rules &amp; Procedure</div>
+        <div style="background:rgba(245,158,11,.08);padding:12px 18px;border-radius:0 0 var(--radius-md) var(--radius-md);font-size:.88rem;color:var(--text-secondary);border-left:3px solid var(--warning);border-right:3px solid var(--warning);border-bottom:3px solid var(--warning)">Follow office procedures and administrative protocols. However, procedural rigidity should not defeat the purpose of the rule.</div>
+      </div>
+    </div>
+
+    <!-- Practice Scenarios -->
+    <div class="content-block fade-up" id="scenarios">
+      <div class="content-block-title"><div class="content-block-icon icon-cyan">📝</div>Practice Scenarios — Ethical Situations<span class="badge badge-amber" style="margin-left:auto">8 Scenarios</span></div>
+      <div class="pq-list">
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>You are a forest officer. You discover that your department head's son is illegally occupying forest land. The department head has been very supportive of your career. What do you do?<button class="bookmark-btn" data-bm="es-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Ignore the violation out of gratitude</button>
+            <button class="pq-opt" data-opt="B">B) Confront the department head's son directly and ask him to vacate</button>
+            <button class="pq-opt" data-opt="C">C) Initiate formal eviction proceedings as per law, informing your department head</button>
+            <button class="pq-opt" data-opt="D">D) Transfer the file to another officer</button>
+          </div>
+          <div class="pq-answer" data-correct="C"><strong>C) Follow the law — initiate formal proceedings and inform the department head</strong><br/>Integrity demands law be applied equally. Informing the department head is transparent. A) is corruption by omission. B) bypasses procedure. D) avoids responsibility.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>A flood has hit a remote village. You are the SDM. You have relief supplies but need district collector's approval to distribute them. The collector is unreachable. People are starving. What do you do?<button class="bookmark-btn" data-bm="es-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Wait for approval — rules must be followed</button>
+            <button class="pq-opt" data-opt="B">B) Distribute immediately, document actions, and inform the collector as soon as possible</button>
+            <button class="pq-opt" data-opt="C">C) Hand over supplies to local NGO</button>
+            <button class="pq-opt" data-opt="D">D) Partially distribute and wait for approval for the rest</button>
+          </div>
+          <div class="pq-answer" data-correct="B"><strong>B) Act immediately to save lives, then document and report</strong><br/>Life-threatening urgency overrides procedural wait. The SDM has implied authority in emergencies. Documentation ensures accountability. A) risks lives. C) abdicates responsibility.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>While reviewing government contracts, you notice a vendor has won 5 contracts in a row despite not being the lowest bidder. Your supervisor signed all approvals. What is your best course of action?<button class="bookmark-btn" data-bm="es-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Ask your supervisor casually if there's a reason</button>
+            <button class="pq-opt" data-opt="B">B) Prepare a detailed internal note and forward it to the vigilance department</button>
+            <button class="pq-opt" data-opt="C">C) Forward the evidence directly to the media</button>
+            <button class="pq-opt" data-opt="D">D) Mention it to a trusted colleague and see if others know</button>
+          </div>
+          <div class="pq-answer" data-correct="B"><strong>B) Prepare documented note, send to vigilance</strong><br/>Internal vigilance is the correct first escalation. It's formal, documented, and within institutional channels. A) might alert a potentially corrupt supervisor. C) is premature and unprofessional. D) is gossip, not action.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>You are posted in a conflict zone. A community leader asks you to overlook a minor rule violation by his community in exchange for peace. Without his cooperation, relief efforts will be difficult. What do you do?<button class="bookmark-btn" data-bm="es-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Agree informally to maintain peace and continue relief efforts</button>
+            <button class="pq-opt" data-opt="B">B) Firmly decline any quid pro quo, but engage the leader through other dialogue mechanisms</button>
+            <button class="pq-opt" data-opt="C">C) Report the leader's demand to higher authorities immediately</button>
+            <button class="pq-opt" data-opt="D">D) Transfer out of the posting citing personal safety</button>
+          </div>
+          <div class="pq-answer" data-correct="B"><strong>B) Decline the quid pro quo, but maintain dialogue</strong><br/>No compromise on rule violations in exchange for cooperation — this creates precedent. But diplomacy and creative community engagement are expected of a civil servant. C is an option only if B fails.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>You discover that a family is occupying government land due to an administrative error from 20 years ago. They have built a life there. Current law requires eviction. What is the most appropriate action?<button class="bookmark-btn" data-bm="es-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Immediately evict as per law</button>
+            <button class="pq-opt" data-opt="B">B) Ignore the encroachment — it's too old to act upon</button>
+            <button class="pq-opt" data-opt="C">C) Seek legal opinion; explore regularisation or rehabilitation schemes before proceeding</button>
+            <button class="pq-opt" data-opt="D">D) Report it and let higher authorities decide</button>
+          </div>
+          <div class="pq-answer" data-correct="C"><strong>C) Seek legal options — regularisation or rehabilitation first</strong><br/>Long-standing administrative errors require sensitive handling. Explore if rehabilitation, resettlement, or regularisation applies before forced eviction. D is acceptable but C is more proactive and human.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">6</span>A citizen offers you a gift "out of gratitude" for efficient service delivery. There is no quid pro quo, and the gift is small. What should you do?<button class="bookmark-btn" data-bm="es-6" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Accept it — it's just goodwill, no harm done</button>
+            <button class="pq-opt" data-opt="B">B) Decline politely, explaining that you cannot accept gifts as a government servant</button>
+            <button class="pq-opt" data-opt="C">C) Accept but donate it to charity</button>
+            <button class="pq-opt" data-opt="D">D) Report the citizen to superior for attempting to bribe</button>
+          </div>
+          <div class="pq-answer" data-correct="B"><strong>B) Decline politely, citing rules</strong><br/>Government Servants Conduct Rules prohibit accepting gifts beyond a nominal threshold from persons with whom official dealings occur. The intent doesn't matter — acceptance creates perception of bias. D is disproportionate.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">7</span>Your junior officer submitted a report with incorrect data that led to a bad policy decision. The error was inadvertent. Your superior wants to take strong punitive action. What do you recommend?<button class="bookmark-btn" data-bm="es-7" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Support the punitive action — accountability must be enforced</button>
+            <button class="pq-opt" data-opt="B">B) Recommend proportionate disciplinary action along with mandatory training and error-prevention systems</button>
+            <button class="pq-opt" data-opt="C">C) Defend the junior — it was an honest mistake, no action needed</button>
+            <button class="pq-opt" data-opt="D">D) Let the superior decide without interfering</button>
+          </div>
+          <div class="pq-answer" data-correct="B"><strong>B) Proportionate action + systemic fix</strong><br/>Accountability requires consequences, but punitive excess for inadvertent errors damages morale. Recommend proportionate action AND address the systemic gap. A is too harsh. C avoids accountability. D abdicates responsibility.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">8</span>You are implementing a welfare scheme. You discover that 30% of beneficiaries are ineligible due to false documents submitted by them. Removing them will delay benefits for genuine ones. What do you do?<button class="bookmark-btn" data-bm="es-8" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Remove all ineligible beneficiaries immediately, then restart for genuine ones</button>
+            <button class="pq-opt" data-opt="B">B) Continue the scheme for now and address fraud separately later</button>
+            <button class="pq-opt" data-opt="C">C) Create a parallel verification process to remove fraudulent cases while continuing the scheme for verified genuine beneficiaries</button>
+            <button class="pq-opt" data-opt="D">D) Report the fraud to police and stop the scheme</button>
+          </div>
+          <div class="pq-answer" data-correct="C"><strong>C) Run verification in parallel — don't punish genuine beneficiaries</strong><br/>Administrative fraud must be addressed, but genuine beneficiaries should not suffer. Running parallel verification is the most balanced, proportionate response. A delays deserving people. D halts the scheme entirely, harming the most vulnerable.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Exam Tips -->
+    <div class="content-block fade-up" id="tips">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🎯</div>Exam Strategy for Decision Making Questions</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="trick-box"><strong>🚀 Time budget:</strong> ~90 seconds per decision making question. Don't overthink. Trust the hierarchy: Life > Law > Public Interest > Procedure.</div>
+        <div class="trick-box"><strong>🚀 Two "correct" options?</strong> Choose the one that is more proactive, more proportionate, or more systemic. Doing something is usually better than escalating upward indefinitely.</div>
+        <div class="trick-box"><strong>🚀 Personal interest:</strong> Any answer that benefits the officer personally is ALWAYS wrong in CSAT. Integrity = non-negotiable.</div>
+        <div class="trick-box"><strong>🚀 The "Middle Path":</strong> UPSC rewards balanced answers. Extreme options (fire everyone, do nothing, call media immediately) are almost always wrong.</div>
+        <div class="trick-box"><strong>🚀 Practice:</strong> Read 5–10 administrative dilemmas from ARC (Administrative Reforms Commission) reports and PIB case studies to develop intuition.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="index.html" class="btn-secondary">← Decision Making Overview</a>
+      <a href="../quiz/index.html" class="btn-primary">Take Full Mock Test →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

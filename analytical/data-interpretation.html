@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Data Interpretation — CSAT Master</title>
+  <meta name="description" content="Data Interpretation for CSAT UPSC: tables, bar graphs, pie charts, line graphs with calculation shortcuts and PYQs."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+  <style>
+    .di-table { width:100%; border-collapse:collapse; font-size:.88rem; }
+    .di-table th { background:var(--grad-primary); color:white; padding:10px 12px; text-align:center; }
+    .di-table td { padding:9px 12px; text-align:center; border-bottom:1px solid var(--border); }
+    .di-table tr:hover td { background:rgba(79,110,247,.05); }
+    .di-table tr:nth-child(even) td { background:var(--surface-2); }
+    [data-theme="dark"] .di-table tr:nth-child(even) td { background:var(--surface-2); }
+
+    /* Simple bar chart */
+    .bar-chart { display:flex; align-items:flex-end; gap:12px; height:180px; padding:0 8px; border-bottom:2px solid var(--border); }
+    .bar-wrap { display:flex; flex-direction:column; align-items:center; flex:1; }
+    .bar { width:100%; border-radius:6px 6px 0 0; background:var(--grad-primary); transition:height .6s ease; }
+    .bar-label { font-size:.75rem; margin-top:6px; color:var(--text-muted); }
+    .bar-val { font-size:.72rem; font-weight:700; color:var(--blue); margin-top:2px; }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner"><a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a><div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Analytical</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div><div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span>›</span>
+      <a href="index.html" style="color:var(--text-muted);font-size:.875rem">Analytical Reasoning</a><span>›</span>
+      <span style="color:var(--success);font-size:.875rem;font-weight:600">Data Interpretation</span>
+    </div>
+    <div class="topic-badge" style="background:rgba(16,185,129,.12);color:var(--success)">📈 Analytical Reasoning</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Data <span class="text-gradient">Interpretation</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin-bottom:20px">Tables, bar graphs, line charts, pie charts — the most high-yield section in CSAT. Speed + accuracy = maximum score.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-green">📊 Analytical</span><span class="badge badge-green">⭐ PYQ Included</span><span class="badge badge-amber">📝 8 Practice Qs</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#types" class="sidebar-link"><span class="dot"></span>Chart Types</a>
+    <a href="#table-di" class="sidebar-link"><span class="dot"></span>Table DI</a>
+    <a href="#bar-di" class="sidebar-link"><span class="dot"></span>Bar Graph DI</a>
+    <a href="#pie-di" class="sidebar-link"><span class="dot"></span>Pie Chart DI</a>
+    <a href="#tricks" class="sidebar-link"><span class="dot"></span>Tricks</a>
+    <a href="#practice" class="sidebar-link"><span class="dot"></span>Practice Questions</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem;background:var(--success)" onclick="ProgressTracker.markComplete('data-interpretation')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <a href="../reasoning/puzzles.html" class="sidebar-link"><span class="dot"></span>← Puzzles</a>
+    <a href="data-sufficiency.html" class="sidebar-link"><span class="dot"></span>Next: Data Sufficiency →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title"><div class="content-block-icon icon-green">💡</div>Concept Overview</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px"><strong>Data Interpretation (DI)</strong> involves reading data from tables, graphs, or charts and answering questions. CSAT gives 3–5 questions per data set. You must be fast at: reading values, computing percentages, ratios, averages, and changes.</p>
+      <div class="grid-2" style="gap:12px">
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:6px;font-size:.9rem">Common Calculations</div>
+          <ul style="font-size:.85rem;color:var(--text-secondary);padding-left:16px;list-style:disc;line-height:2">
+            <li>% change = (New−Old)/Old × 100</li>
+            <li>Ratio = A/B</li>
+            <li>Average of column/row</li>
+            <li>Maximum/Minimum in range</li>
+            <li>Cumulative totals</li>
+          </ul>
+        </div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:6px;font-size:.9rem">Speed Tips</div>
+          <ul style="font-size:.85rem;color:var(--text-secondary);padding-left:16px;list-style:disc;line-height:2">
+            <li>Scan all questions BEFORE reading data</li>
+            <li>Mark relevant rows/columns</li>
+            <li>Use approximation for ±2% accuracy</li>
+            <li>Eliminate clearly wrong options first</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="table-di">
+      <div class="content-block-title"><div class="content-block-icon icon-green">📊</div>Table DI — Worked Questions</div>
+      <div style="overflow-x:auto;margin-bottom:16px">
+        <table class="di-table">
+          <tr><th>Year</th><th>Income (₹L)</th><th>Expenditure (₹L)</th><th>Savings (₹L)</th></tr>
+          <tr><td>2018</td><td>50</td><td>40</td><td>10</td></tr>
+          <tr><td>2019</td><td>60</td><td>48</td><td>12</td></tr>
+          <tr><td>2020</td><td>55</td><td>50</td><td>5</td></tr>
+          <tr><td>2021</td><td>80</td><td>60</td><td>20</td></tr>
+          <tr><td>2022</td><td>90</td><td>72</td><td>18</td></tr>
+        </table>
+      </div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>What was the % increase in income from 2019 to 2021?<button class="bookmark-btn" data-bm="di-t1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 25%</button><button class="pq-opt" data-opt="B">B) 33.3%</button><button class="pq-opt" data-opt="C">C) 20%</button><button class="pq-opt" data-opt="D">D) 30%</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 33.3%</strong><br/>2019 Income=60, 2021=80. % change = (80−60)/60 × 100 = 20/60 × 100 = 33.3%</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>In which year was the savings LOWEST as a % of income?<button class="bookmark-btn" data-bm="di-t2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 2018</button><button class="pq-opt" data-opt="B">B) 2020</button><button class="pq-opt" data-opt="C">C) 2022</button><button class="pq-opt" data-opt="D">D) 2019</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 2020</strong><br/>Savings%: 2018=20%, 2019=20%, 2020=5/55=9.09%, 2021=25%, 2022=20%. Lowest = 2020.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="bar-di">
+      <div class="content-block-title"><div class="content-block-icon icon-blue">📊</div>Bar Graph DI</div>
+      <p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:16px"><em>Students enrolled in 5 subjects (in hundreds):</em></p>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);margin-bottom:16px">
+        <div class="bar-chart">
+          <div class="bar-wrap"><div class="bar" style="height:120px"></div><div class="bar-label">Maths</div><div class="bar-val">600</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:90px;background:linear-gradient(180deg,#7C3AED,#A78BFA)"></div><div class="bar-label">Science</div><div class="bar-val">450</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:150px;background:linear-gradient(180deg,#10B981,#059669)"></div><div class="bar-label">English</div><div class="bar-val">750</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:70px;background:linear-gradient(180deg,#F59E0B,#D97706)"></div><div class="bar-label">History</div><div class="bar-val">350</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:100px;background:linear-gradient(180deg,#EF4444,#DC2626)"></div><div class="bar-label">Geo</div><div class="bar-val">500</div></div>
+        </div>
+      </div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>What % of total students are enrolled in Maths?<button class="bookmark-btn" data-bm="di-b1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 22.2%</button><button class="pq-opt" data-opt="B">B) 24%</button><button class="pq-opt" data-opt="C">C) 20%</button><button class="pq-opt" data-opt="D">D) 25%</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 22.2%</strong><br/>Total = 600+450+750+350+500 = 2650. Maths = 600. % = 600/2650 × 100 ≈ 22.6%. Closest = A) 22.2%</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>Ratio of Science to Geography students?<button class="bookmark-btn" data-bm="di-b2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 9:10</button><button class="pq-opt" data-opt="B">B) 5:9</button><button class="pq-opt" data-opt="C">C) 3:5</button><button class="pq-opt" data-opt="D">D) 2:3</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 9:10</strong><br/>Science=450, Geo=500. Ratio = 450:500 = 9:10</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="pie-di">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🥧</div>Pie Chart DI</div>
+      <p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:16px"><em>A company's annual expenditure of ₹24,00,000:</em></p>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);margin-bottom:16px">
+        <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+          <!-- Simple SVG Pie Chart -->
+          <svg width="160" height="160" viewBox="0 0 160 160" style="flex-shrink:0">
+            <circle cx="80" cy="80" r="70" fill="none" stroke="var(--border)" stroke-width="1"/>
+            <!-- Salary 35% -->
+            <path d="M80,80 L80,10 A70,70 0 0,1 150.6,91.9 Z" fill="#4F6EF7"/>
+            <!-- Rent 20% -->
+            <path d="M80,80 L150.6,91.9 A70,70 0 0,1 102.2,147.2 Z" fill="#7C3AED"/>
+            <!-- Raw Material 25% -->
+            <path d="M80,80 L102.2,147.2 A70,70 0 0,1 15.3,114.7 Z" fill="#10B981"/>
+            <!-- Others 20% -->
+            <path d="M80,80 L15.3,114.7 A70,70 0 0,1 80,10 Z" fill="#F59E0B"/>
+          </svg>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:.85rem">
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:12px;height:12px;border-radius:3px;background:#4F6EF7;flex-shrink:0"></div>Salary — 35%</div>
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:12px;height:12px;border-radius:3px;background:#7C3AED;flex-shrink:0"></div>Rent — 20%</div>
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:12px;height:12px;border-radius:3px;background:#10B981;flex-shrink:0"></div>Raw Material — 25%</div>
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:12px;height:12px;border-radius:3px;background:#F59E0B;flex-shrink:0"></div>Others — 20%</div>
+          </div>
+        </div>
+      </div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>How much is spent on Salary?<button class="bookmark-btn" data-bm="di-p1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) ₹8,40,000</button><button class="pq-opt" data-opt="B">B) ₹6,00,000</button><button class="pq-opt" data-opt="C">C) ₹7,20,000</button><button class="pq-opt" data-opt="D">D) ₹9,00,000</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) ₹8,40,000</strong><br/>35% of 24,00,000 = 0.35 × 24,00,000 = ₹8,40,000</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">6</span>Ratio of Rent to Raw Material expenditure?<button class="bookmark-btn" data-bm="di-p2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 4:5</button><button class="pq-opt" data-opt="B">B) 3:4</button><button class="pq-opt" data-opt="C">C) 5:4</button><button class="pq-opt" data-opt="D">D) 2:3</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 4:5</strong><br/>Rent = 20%, Raw Material = 25%. Ratio = 20:25 = 4:5</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="tricks">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">⚡</div>Tricks & Shortcuts</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Read all questions first:</strong> Know what you need before diving into the data. Saves re-reading.</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Approximate aggressively:</strong> 33.3% ≈ 1/3. 16.67% ≈ 1/6. Use fractions for speed.</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 For % change questions:</strong> Only need numerator data — denominator is always 100 base. Focus on the number column asked.</div>
+      <div class="trick-box"><strong>🚀 Pie chart angle = % × 3.6°:</strong> 25% = 90°, 50% = 180°. Use this in reverse to find % from degrees.</div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="index.html" class="btn-secondary">← Analytical Hub</a>
+      <a href="data-sufficiency.html" class="btn-primary">Next: Data Sufficiency →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

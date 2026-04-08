@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Syllogism — CSAT Master</title>
+  <meta name="description" content="Syllogism for CSAT UPSC: Venn diagram method, valid conclusions from All/Some/No statements with practice questions."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner"><a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a><div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Reasoning</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div><div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span>›</span><a href="index.html" style="color:var(--text-muted);font-size:.875rem">Logical Reasoning</a><span>›</span><span style="color:var(--violet);font-size:.875rem;font-weight:600">Syllogism</span></div>
+    <div class="topic-badge" style="background:rgba(124,58,237,.12);color:var(--violet)">🎯 Logical Reasoning</div>
+    <h1 class="heading-xl" style="margin-bottom:12px"><span class="text-gradient">Syllogism</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin-bottom:20px">Venn diagrams, All/Some/No statements, valid conclusions — systematic approach makes every syllogism solvable in under 60 seconds.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-violet">🧠 Logical</span><span class="badge badge-green">⭐ PYQ Included</span><span class="badge badge-amber">📝 6 Practice Qs</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#rules" class="sidebar-link"><span class="dot"></span>Inference Rules</a>
+    <a href="#example" class="sidebar-link"><span class="dot"></span>Solved Example</a>
+    <a href="#tricks" class="sidebar-link"><span class="dot"></span>Tricks</a>
+    <a href="#practice" class="sidebar-link"><span class="dot"></span>Practice</a>
+    <a href="#pyq" class="sidebar-link"><span class="dot"></span>PYQ</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem;background:var(--violet)" onclick="ProgressTracker.markComplete('syllogism')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <a href="direction-sense.html" class="sidebar-link"><span class="dot"></span>← Direction Sense</a>
+    <a href="puzzles.html" class="sidebar-link"><span class="dot"></span>Next: Puzzles →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">💡</div>Concept Overview</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px">A <strong>syllogism</strong> involves deriving conclusions from two or more <strong>premises</strong> (statements). UPSC CSAT typically gives 2 premises and asks which conclusions (I and/or II) necessarily follow.<br/><br/>The <strong>Venn diagram method</strong> is the most reliable approach — draw circles representing sets, and determine if the given conclusion holds true in ALL possible Venn diagrams.</p>
+    </div>
+
+    <div class="content-block fade-up" id="rules">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">📐</div>The 4 Statement Types</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div style="background:rgba(79,110,247,.06);border-radius:var(--radius-md);padding:16px;border:1px solid rgba(79,110,247,.2)">
+          <div style="font-weight:700;color:var(--blue);margin-bottom:8px">A: ALL A are B</div>
+          <div style="font-size:.85rem;color:var(--text-secondary)">Circle A is fully inside circle B<br/>✅ Some A are B is TRUE<br/>✅ Some B are A is TRUE<br/>❌ All B are A might be false</div>
+        </div>
+        <div style="background:rgba(124,58,237,.06);border-radius:var(--radius-md);padding:16px;border:1px solid rgba(124,58,237,.2)">
+          <div style="font-weight:700;color:var(--violet);margin-bottom:8px">E: NO A is B</div>
+          <div style="font-size:.85rem;color:var(--text-secondary)">Circles A and B are separate<br/>✅ No B is A is TRUE<br/>✅ Some A are not B is TRUE<br/>❌ All A are B is FALSE</div>
+        </div>
+        <div style="background:rgba(16,185,129,.06);border-radius:var(--radius-md);padding:16px;border:1px solid rgba(16,185,129,.2)">
+          <div style="font-weight:700;color:var(--success);margin-bottom:8px">I: SOME A are B</div>
+          <div style="font-size:.85rem;color:var(--text-secondary)">Circles A and B partially overlap<br/>✅ Some B are A is TRUE<br/>❌ All A are B may be false<br/>❌ No A is B is FALSE</div>
+        </div>
+        <div style="background:rgba(239,68,68,.06);border-radius:var(--radius-md);padding:16px;border:1px solid rgba(239,68,68,.2)">
+          <div style="font-weight:700;color:var(--danger);margin-bottom:8px">O: SOME A are not B</div>
+          <div style="font-size:.85rem;color:var(--text-secondary)">Part of A lies outside B<br/>✅ Does NOT imply All A are B<br/>Does NOT convert simply</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;background:var(--surface-2);border-radius:var(--radius-md);padding:16px;font-size:.9rem">
+        <strong>Conversion Rules (for quick checking):</strong><br/>
+        A (All A→B) → I (Some B→A)<br/>
+        E (No A→B) → E (No B→A)<br/>
+        I (Some A→B) → I (Some B→A)<br/>
+        O (Some A not B) → <strong>cannot convert</strong>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="example">
+      <div class="content-block-title"><div class="content-block-icon icon-green">📋</div>Solved Example</div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border)">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>Statements: All cats are dogs. All dogs are animals.<br/>Conclusions: I. All cats are animals. II. Some animals are cats.</em></p>
+        <div class="step-box"><strong>Draw Venn:</strong> Animals (biggest) → Dogs (inside) → Cats (inside dogs)</div>
+        <div class="step-box"><strong>Conclusion I:</strong> All cats are animals → Since cats ⊂ dogs ⊂ animals → ✅ TRUE</div>
+        <div class="step-box"><strong>Conclusion II:</strong> Some animals are cats → Animals includes cats → ✅ TRUE</div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>Both conclusions follow. Answer: Both I and II</strong></div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="tricks">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">⚡</div>Tricks & Shortcuts</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 All A→B + All B→C = All A→C</strong> (Universal chain rule)</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 All A→B + No B→C = No A→C</strong></div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Some A→B + All B→C = Some A→C</strong></div>
+      <div class="trick-box"><strong>🚀 If conclusion has "Some... not" — it almost always follows when "No" is present in premises.</strong></div>
+    </div>
+
+    <div class="content-block fade-up" id="practice">
+      <div class="content-block-title"><div class="content-block-icon icon-cyan">📝</div>Practice Questions<span class="badge badge-violet" style="margin-left:auto">6 Questions</span></div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>All birds are animals. All animals are living. Conclusion: All birds are living.<button class="bookmark-btn" data-bm="sy-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) True</button><button class="pq-opt" data-opt="B">B) False</button><button class="pq-opt" data-opt="C">C) Uncertain</button><button class="pq-opt" data-opt="D">D) Partially true</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) True</strong><br/>All A→B, All B→C → All A→C. All birds→animals, All animals→living → All birds→living ✅</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>All roses are flowers. Some flowers are red. Does "Some roses are red" follow?<button class="bookmark-btn" data-bm="sy-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Yes</button><button class="pq-opt" data-opt="B">B) No</button><button class="pq-opt" data-opt="C">C) Maybe</button><button class="pq-opt" data-opt="D">D) Always true</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) No</strong><br/>All roses are flowers. Some flowers (not necessarily roses) are red. The red flowers could be entirely non-rose flowers. So "Some roses are red" does NOT necessarily follow.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>No man is perfect. All saints are perfect. Does "No saint is a man" follow?<button class="bookmark-btn" data-bm="sy-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Yes</button><button class="pq-opt" data-opt="B">B) No</button><button class="pq-opt" data-opt="C">C) Partially</button><button class="pq-opt" data-opt="D">D) Insufficient data</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) Yes</strong><br/>No man is perfect (men and perfect beings don't overlap). All saints are perfect (saints are within perfect beings). Therefore no saint is a man. ✅</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>Some books are pens. All pens are boxes. Conclusion I: Some books are boxes. II: Some boxes are books.<button class="bookmark-btn" data-bm="sy-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Only I</button><button class="pq-opt" data-opt="B">B) Only II</button><button class="pq-opt" data-opt="C">C) Both I and II</button><button class="pq-opt" data-opt="D">D) Neither</button></div>
+          <div class="pq-answer" data-correct="C"><strong>C) Both I and II</strong><br/>Some books are pens + All pens are boxes → Some books are boxes (I ✅). By conversion of I: Some boxes are books (II ✅).</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>All doctors are engineers. All engineers are scientists. Conclusion: Some scientists are not doctors — is this valid?<button class="bookmark-btn" data-bm="sy-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) May or may not be true</button><button class="pq-opt" data-opt="B">B) Always true</button><button class="pq-opt" data-opt="C">C) Always false</button><button class="pq-opt" data-opt="D">D) Definitely follows</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) May or may not be true</strong><br/>If all scientists are doctors (possible), then "some scientists are not doctors" would be false. If there are scientists who aren't engineers, it could be true. Not necessarily valid.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">6</span>All cats are black. Some black things are beautiful. Does "Some cats are beautiful" follow?<button class="bookmark-btn" data-bm="sy-6" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Yes, necessarily</button><button class="pq-opt" data-opt="B">B) No</button><button class="pq-opt" data-opt="C">C) Cannot be determined</button><button class="pq-opt" data-opt="D">D) Partially</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) No</strong><br/>The beautiful black things could be non-cats. There's no guarantee cats are among the beautiful ones.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="pyq">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🏛️</div>Previous Year Question</div>
+      <div class="pyq-box">
+        <span class="badge badge-amber">UPSC CSAT 2023</span>
+        <p style="font-weight:600;margin:12px 0">❓ Statements: Some teachers are researchers. All researchers are professors. Conclusions: I. Some teachers are professors. II. All professors are researchers.</p>
+        <div class="pq-options"><button class="pq-opt" data-opt="A">A) Only I follows</button><button class="pq-opt" data-opt="B">B) Only II follows</button><button class="pq-opt" data-opt="C">C) Both follow</button><button class="pq-opt" data-opt="D">D) Neither follows</button></div>
+        <div class="pq-answer" data-correct="A" style="display:block;margin-top:12px"><strong>A) Only I follows</strong><br/>Some teachers are researchers + All researchers are professors → Some teachers are professors (I ✅). All professors are researchers (II) — NOT necessarily true (professors could include non-researchers too). ❌</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="direction-sense.html" class="btn-secondary">← Direction Sense</a>
+      <a href="puzzles.html" class="btn-primary">Next: Puzzles →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

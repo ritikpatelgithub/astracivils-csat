@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Time, Speed & Distance — CSAT Master</title>
+  <meta name="description" content="Time Speed Distance for CSAT: trains, boats, streams, relative speed, with shortcuts and PYQs."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a>
+  <div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Quantitative</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div>
+  <div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span style="color:var(--text-muted)">›</span><a href="index.html" style="color:var(--text-muted);font-size:.875rem">Quantitative</a><span style="color:var(--text-muted)">›</span><span style="color:var(--blue);font-size:.875rem;font-weight:600">Time, Speed & Distance</span></div>
+    <div class="topic-badge">🚀 Quantitative Aptitude</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Time, Speed & <span class="text-gradient">Distance</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin-bottom:20px">Trains, boats, streams, relative speed, average speed — master the core TSD triangle for CSAT.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-blue">🔢 Quantitative</span><span class="badge badge-green">⭐ PYQ Included</span><span class="badge badge-amber">📝 6 Practice Qs</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#formula" class="sidebar-link"><span class="dot"></span>Formulas</a>
+    <a href="#example" class="sidebar-link"><span class="dot"></span>Solved Example</a>
+    <a href="#tricks" class="sidebar-link"><span class="dot"></span>Tricks</a>
+    <a href="#practice" class="sidebar-link"><span class="dot"></span>Practice Questions</a>
+    <a href="#pyq" class="sidebar-link"><span class="dot"></span>PYQ</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem" onclick="ProgressTracker.markComplete('time-speed-distance')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <a href="time-work.html" class="sidebar-link"><span class="dot"></span>← Time & Work</a>
+    <a href="interest.html" class="sidebar-link"><span class="dot"></span>Next: Interest →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title"><div class="content-block-icon icon-blue">💡</div>Concept Overview</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px">The fundamental relationship: <strong>Distance = Speed × Time</strong>. Rearrange any way needed. CSAT tests trains crossing, meeting points, boats in streams, and average speed across a journey.</p>
+      <div class="grid-2" style="gap:12px">
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:8px">Trains</div>
+          <ul style="color:var(--text-secondary);font-size:.88rem;line-height:2;padding-left:16px;list-style:disc">
+            <li>Train crosses a pole: T = L/S</li>
+            <li>Crosses platform: T = (L+P)/S</li>
+            <li>Same direction: relative speed = S₁−S₂</li>
+            <li>Opposite direction: relative speed = S₁+S₂</li>
+          </ul>
+        </div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:8px">Boats & Streams</div>
+          <ul style="color:var(--text-secondary);font-size:.88rem;line-height:2;padding-left:16px;list-style:disc">
+            <li>Downstream = B + W</li>
+            <li>Upstream = B − W</li>
+            <li>B = (D+U)/2</li>
+            <li>W = (D−U)/2</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="formula">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">📐</div>Key Formulas</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="formula-box"><strong>D = S × T &nbsp;|&nbsp; S = D/T &nbsp;|&nbsp; T = D/S</strong></div>
+        <div class="formula-box"><strong>Unit conversion:</strong><br/>km/h to m/s: multiply by 5/18<br/>m/s to km/h: multiply by 18/5</div>
+        <div class="formula-box"><strong>Average speed (same distance, two speeds):</strong><br/>Avg Speed = 2ab/(a+b) &nbsp;[a,b are the two speeds]</div>
+        <div class="formula-box"><strong>Meeting point:</strong><br/>If A and B start from opposite ends, they meet when combined distance = total distance.<br/>Time = D/(S_A + S_B)</div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="example">
+      <div class="content-block-title"><div class="content-block-icon icon-green">📋</div>Solved Example</div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);margin-bottom:16px">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>A train 300m long passes a 200m-long platform in 25 seconds. What is train's speed in km/h?</em></p>
+        <div class="step-box"><strong>Total distance</strong> = 300 + 200 = 500m</div>
+        <div class="step-box"><strong>Speed = 500/25 = 20 m/s</strong></div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>In km/h = 20 × 18/5 = 72 km/h</strong></div>
+      </div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border)">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>A boat goes 12 km downstream in 2h and 8 km upstream in 2h. Speed of boat?</em></p>
+        <div class="step-box">Downstream speed = 12/2 = 6 km/h; Upstream = 8/2 = 4 km/h</div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>Boat speed = (6+4)/2 = 5 km/h; Stream = (6−4)/2 = 1 km/h</strong></div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="tricks">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">⚡</div>Tricks & Shortcuts</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Average speed shortcut:</strong> Never just average two speeds for same distance. Always use 2ab/(a+b).</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Two trains approach:</strong> Time to meet = D / (S₁+S₂). Time to overtake = D / |S₁−S₂|</div>
+      <div class="trick-box"><strong>🚀 km/h ↔ m/s memorize:</strong> ×5/18 or ÷3.6 to get m/s. ×18/5 or ×3.6 for km/h.</div>
+    </div>
+
+    <div class="content-block fade-up" id="practice">
+      <div class="content-block-title"><div class="content-block-icon icon-cyan">📝</div>Practice Questions<span class="badge badge-blue" style="margin-left:auto">6 Questions</span></div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>A car travels at 60 km/h for 2h and 80 km/h for 3h. Average speed?<button class="bookmark-btn" data-bm="tsd-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 72 km/h</button><button class="pq-opt" data-opt="B">B) 70 km/h</button><button class="pq-opt" data-opt="C">C) 68 km/h</button><button class="pq-opt" data-opt="D">D) 74 km/h</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 72 km/h</strong><br/>Total distance = 120+240 = 360km. Total time=5h. Avg = 360/5 = 72 km/h</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>Train 150m long crosses a pole in 15 sec. Speed in km/h?<button class="bookmark-btn" data-bm="tsd-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 36 km/h</button><button class="pq-opt" data-opt="B">B) 40 km/h</button><button class="pq-opt" data-opt="C">C) 30 km/h</button><button class="pq-opt" data-opt="D">D) 54 km/h</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 36 km/h</strong><br/>Speed = 150/15 = 10 m/s = 10 × 18/5 = 36 km/h</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>A travels half distance at 40 km/h, rest at 60 km/h. Average speed?<button class="bookmark-btn" data-bm="tsd-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 50 km/h</button><button class="pq-opt" data-opt="B">B) 48 km/h</button><button class="pq-opt" data-opt="C">C) 52 km/h</button><button class="pq-opt" data-opt="D">D) 45 km/h</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 48 km/h</strong><br/>Avg = 2×40×60/(40+60) = 4800/100 = 48 km/h</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>A and B start walking towards each other from 120 km apart. A's speed = 40 km/h, B = 20 km/h. When do they meet?<button class="bookmark-btn" data-bm="tsd-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 2 hrs</button><button class="pq-opt" data-opt="B">B) 3 hrs</button><button class="pq-opt" data-opt="C">C) 2.5 hrs</button><button class="pq-opt" data-opt="D">D) 4 hrs</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 2 hours</strong><br/>Time = 120/(40+20) = 120/60 = 2 hours</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>Boat speed = 8 km/h, stream = 2 km/h. Time to go 30 km upstream?<button class="bookmark-btn" data-bm="tsd-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 4 hr</button><button class="pq-opt" data-opt="B">B) 5 hr</button><button class="pq-opt" data-opt="C">C) 6 hr</button><button class="pq-opt" data-opt="D">D) 3 hr</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 5 hours</strong><br/>Upstream speed = 8−2 = 6 km/h. Time = 30/6 = 5 hours</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">6</span>Two trains 200m and 300m long run in opposite directions at 50 and 40 km/h. Time to cross?<button class="bookmark-btn" data-bm="tsd-6" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 18 sec</button><button class="pq-opt" data-opt="B">B) 20 sec</button><button class="pq-opt" data-opt="C">C) 16 sec</button><button class="pq-opt" data-opt="D">D) 24 sec</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 18 sec</strong><br/>Relative speed = 90 km/h = 25 m/s. Total length = 500m. Time = 500/25 = 20 sec. Answer B)</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="pyq">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🏛️</div>Previous Year Question</div>
+      <div class="pyq-box">
+        <span class="badge badge-amber">UPSC CSAT 2021</span>
+        <p style="font-weight:600;margin:12px 0">❓ A man walks at 5 km/h. After every km, he rests 5 min. How long to cover 10 km?</p>
+        <div class="pq-options"><button class="pq-opt" data-opt="A">A) 2h 45min</button><button class="pq-opt" data-opt="B">B) 3h</button><button class="pq-opt" data-opt="C">C) 2h 35min</button><button class="pq-opt" data-opt="D">D) 3h 15min</button></div>
+        <div class="pq-answer" data-correct="A" style="display:block;margin-top:12px"><strong>A) 2h 45min</strong><br/>Walking time = 10/5 = 2 hrs. Rest after each km (9 breaks, not after last) = 9×5 = 45 min. Total = 2h 45min.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="time-work.html" class="btn-secondary">← Time & Work</a>
+      <a href="interest.html" class="btn-primary">Next: Simple & Compound Interest →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

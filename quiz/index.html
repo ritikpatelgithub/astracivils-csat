@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Quizzes & Mock Tests — CSAT Master</title>
+  <meta name="description" content="CSAT quiz hub: topic-wise quizzes, full mock tests with timer, score tracking and instant analysis."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a>
+  <div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="../quant/index.html" class="nav-link">Quantitative</a><a href="index.html" class="nav-link active">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div>
+  <div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../dashboard/index.html" class="nav-link">📊 Dashboard</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header" style="padding:60px 0 40px">
+  <div class="container">
+    <div class="topic-badge">📝 Practice & Assess</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Quizzes & <span class="text-gradient">Mock Tests</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:580px">Test your preparation topic-by-topic or attempt a full 80-question timed mock test. Track your score, identify weak areas, and improve.</p>
+    <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap"><span class="badge badge-blue">⏱ Timed Mode</span><span class="badge badge-green">📊 Instant Analysis</span><span class="badge badge-amber">🔖 Review Bookmarks</span></div>
+  </div>
+</div>
+
+<!-- Quick Stats -->
+<div class="container section-sm">
+  <div id="quizStatsBar" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px">
+    <div class="glass-card" style="text-align:center;padding:20px">
+      <div style="font-size:2rem;font-weight:800;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent" id="totalAttempted">0</div>
+      <div style="font-size:.82rem;color:var(--text-muted);margin-top:4px">Quizzes Attempted</div>
+    </div>
+    <div class="glass-card" style="text-align:center;padding:20px">
+      <div style="font-size:2rem;font-weight:800;color:var(--success)" id="avgScore">—</div>
+      <div style="font-size:.82rem;color:var(--text-muted);margin-top:4px">Avg Score</div>
+    </div>
+    <div class="glass-card" style="text-align:center;padding:20px">
+      <div style="font-size:2rem;font-weight:800;color:var(--violet)" id="bestScore">—</div>
+      <div style="font-size:.82rem;color:var(--text-muted);margin-top:4px">Best Score</div>
+    </div>
+    <div class="glass-card" style="text-align:center;padding:20px">
+      <div style="font-size:2rem;font-weight:800;color:var(--warning)" id="bookmarkCount">0</div>
+      <div style="font-size:.82rem;color:var(--text-muted);margin-top:4px">Bookmarks</div>
+    </div>
+  </div>
+
+  <!-- Mock Test CTA -->
+  <div class="glass-card fade-up" style="background:var(--grad-primary);border:none;padding:36px;text-align:center;margin-bottom:40px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:rgba(255,255,255,.08);border-radius:50%"></div>
+    <div style="position:absolute;bottom:-20px;left:-20px;width:80px;height:80px;background:rgba(255,255,255,.06);border-radius:50%"></div>
+    <div style="position:relative;z-index:1">
+      <div style="font-size:2rem;margin-bottom:8px">🏆</div>
+      <h2 style="color:white;font-size:1.4rem;font-weight:800;margin-bottom:8px">Full CSAT Mock Test</h2>
+      <p style="color:rgba(255,255,255,.8);margin-bottom:20px;font-size:.95rem">40 questions · 60 minutes · All 5 sections · Instant score card with section breakdown</p>
+      <a href="mock-test.html" class="btn-secondary" style="background:white;color:var(--blue);font-weight:700;font-size:1rem;padding:14px 32px;border:none;text-decoration:none">🚀 Start Full Mock Test</a>
+    </div>
+  </div>
+
+  <!-- Topic-wise Quizzes -->
+  <h2 class="heading-lg" style="margin-bottom:24px">Topic-Wise Quizzes</h2>
+  
+  <div style="margin-bottom:32px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><div style="width:4px;height:24px;background:var(--blue);border-radius:2px"></div><h3 style="font-size:1.1rem;font-weight:700">📐 Quantitative Aptitude</h3></div>
+    <div id="quantQuizGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px"></div>
+  </div>
+  
+  <div style="margin-bottom:32px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><div style="width:4px;height:24px;background:var(--violet);border-radius:2px"></div><h3 style="font-size:1.1rem;font-weight:700">🧠 Logical Reasoning</h3></div>
+    <div id="reasoningQuizGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px"></div>
+  </div>
+
+  <div style="margin-bottom:32px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><div style="width:4px;height:24px;background:var(--success);border-radius:2px"></div><h3 style="font-size:1.1rem;font-weight:700">📈 Analytical & Other</h3></div>
+    <div id="otherQuizGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px"></div>
+  </div>
+</div>
+
+<!-- Quiz Modal -->
+<div id="quizModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:9999;padding:20px;overflow-y:auto">
+  <div style="max-width:720px;margin:0 auto;background:var(--surface);border-radius:var(--radius-xl);padding:32px;box-shadow:var(--shadow-xl);position:relative">
+    <!-- Header -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+      <div>
+        <div id="quizTitleModal" style="font-size:1.3rem;font-weight:800">Quiz</div>
+        <div id="quizSubtitleModal" style="font-size:.85rem;color:var(--text-muted)">Question 1 of 10</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="background:var(--grad-primary);color:white;padding:8px 16px;border-radius:var(--radius-full);font-weight:700;font-size:.9rem" id="quizTimer">02:00</div>
+        <button onclick="closeQuiz()" style="background:var(--surface-2);border:1px solid var(--border);width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer">✕</button>
+      </div>
+    </div>
+    <!-- Progress Bar -->
+    <div style="background:var(--surface-2);border-radius:var(--radius-full);height:6px;margin-bottom:24px"><div id="quizProgress" style="height:100%;background:var(--grad-primary);border-radius:var(--radius-full);transition:width .3s ease;width:10%"></div></div>
+    <!-- Question -->
+    <div id="quizQuestion" style="font-size:1.05rem;font-weight:600;line-height:1.7;margin-bottom:20px;color:var(--text-primary)"></div>
+    <!-- Options -->
+    <div id="quizOptions" style="display:flex;flex-direction:column;gap:10px"></div>
+    <!-- Explanation -->
+    <div id="quizExplanation" style="display:none;margin-top:16px;background:rgba(16,185,129,.08);border-radius:var(--radius-md);padding:14px;border:1px solid rgba(16,185,129,.25);font-size:.9rem;color:var(--text-secondary)"></div>
+    <!-- Navigation -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px">
+      <div id="quizScore" style="font-size:.9rem;color:var(--text-muted);font-weight:600">Score: 0</div>
+      <button id="quizNextBtn" onclick="quizNext()" class="btn-primary" style="display:none">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Results Modal -->
+<div id="resultsModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px">
+  <div style="max-width:480px;width:100%;background:var(--surface);border-radius:var(--radius-xl);padding:40px;text-align:center;box-shadow:var(--shadow-xl)">
+    <div id="resultEmoji" style="font-size:3.5rem;margin-bottom:16px">🏆</div>
+    <h2 id="resultTitle" style="font-size:1.5rem;font-weight:800;margin-bottom:8px">Quiz Complete!</h2>
+    <div id="resultScore" style="font-size:3rem;font-weight:900;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:16px 0">8/10</div>
+    <div id="resultMessage" style="color:var(--text-secondary);margin-bottom:24px;line-height:1.6">Great job! You're on the right track.</div>
+    <div id="resultBreakdown" style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;margin-bottom:24px;text-align:left;font-size:.88rem"></div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button onclick="retryQuiz()" class="btn-secondary">🔄 Retry</button>
+      <button onclick="closeResults()" class="btn-primary">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+
+<script>
+// Quiz Data
+const QUIZZES = {
+  'number-system': {
+    title: 'Number System',
+    section: 'quant',
+    color: 'blue',
+    questions: [
+      { q: 'What is the HCF of 36 and 48?', opts: ['12','6','9','18'], ans: 0, exp: 'HCF(36,48): 36=2²×3², 48=2⁴×3. HCF = 2²×3 = 12.' },
+      { q: 'The LCM of 12 and 18 is:', opts: ['36','24','72','54'], ans: 0, exp: 'LCM(12,18) = (12×18)/HCF(12,18) = 216/6 = 36.' },
+      { q: 'Which is prime?', opts: ['91','97','87','93'], ans: 1, exp: '97 is prime. 91=7×13, 87=3×29, 93=3×31.' },
+      { q: 'Sum of first 20 natural numbers:', opts: ['200','190','210','215'], ans: 2, exp: 'Sum = n(n+1)/2 = 20×21/2 = 210.' },
+      { q: 'What is 2⁸?', opts: ['128','256','64','512'], ans: 1, exp: '2⁸ = 256.' }
+    ]
+  },
+  'percentage': {
+    title: 'Percentage',
+    section: 'quant',
+    color: 'blue',
+    questions: [
+      { q: '25% of 480 =?', opts: ['120','110','130','100'], ans: 0, exp: '25% = 1/4. 480/4 = 120.' },
+      { q: 'If price increases 20%, then decreases 20%, net change?', opts: ['-4%','0%','+4%','-2%'], ans: 0, exp: 'Net = 100×1.2×0.8 = 96. Loss = 4%.' },
+      { q: '60% of what number is 90?', opts: ['150','120','180','200'], ans: 0, exp: 'x × 60/100 = 90 → x = 9000/60 = 150.' },
+      { q: 'A salary of ₹5000 is raised by 15%. New salary?', opts: ['₹5750','₹5500','₹6000','₹5800'], ans: 0, exp: '5000 × 1.15 = ₹5750.' },
+      { q: '40 is what % of 200?', opts: ['20%','25%','15%','30%'], ans: 0, exp: '40/200 × 100 = 20%.' }
+    ]
+  },
+  'profit-loss': {
+    title: 'Profit & Loss',
+    section: 'quant',
+    color: 'blue',
+    questions: [
+      { q: 'CP=₹500, SP=₹600. Profit%?', opts: ['20%','15%','25%','10%'], ans: 0, exp: '(600-500)/500 × 100 = 20%.' },
+      { q: 'SP=₹400, Loss=20%. Find CP.', opts: ['₹500','₹480','₹450','₹520'], ans: 0, exp: 'CP = SP × 100/(100-Loss%) = 400×100/80 = ₹500.' },
+      { q: 'Two articles sold for ₹990 each: one at 10% profit, other at 10% loss. Net?', opts: ['1% loss','No profit/loss','1% profit','2% loss'], ans: 0, exp: 'When same SP, same loss% → net loss = x²/100 = 1%.' },
+      { q: 'Mark price ₹1000, discount 10%. SP=?', opts: ['₹900','₹950','₹800','₹850'], ans: 0, exp: 'SP = 1000 × (1-0.10) = ₹900.' },
+      { q: 'Profit% = 25%, CP = ₹640. SP=?', opts: ['₹800','₹760','₹840','₹780'], ans: 0, exp: 'SP = 640 × 1.25 = ₹800.' }
+    ]
+  },
+  'time-work': {
+    title: 'Time & Work',
+    section: 'quant',
+    color: 'blue',
+    questions: [
+      { q: 'A does work in 10 days, B in 15 days. Together?', opts: ['6 days','5 days','8 days','4 days'], ans: 0, exp: 'Together = (10×15)/(10+15) = 150/25 = 6 days.' },
+      { q: 'A is 2× efficient as B. B takes 12 days. Together?', opts: ['4 days','6 days','3 days','8 days'], ans: 0, exp: 'A=6 days. Together = (6×12)/(6+12) = 72/18 = 4 days.' },
+      { q: 'A pipe fills tank in 4h, another drains in 8h. Both open?', opts: ['8 hrs','4 hrs','6 hrs','12 hrs'], ans: 0, exp: 'Net rate = 1/4 - 1/8 = 1/8. Time = 8 hours.' },
+      { q: 'A,B,C do work in 6,8,12 days. Together?', opts: ['~2.67 days','4 days','3 days','5 days'], ans: 0, exp: 'LCM=24. Rates: 4+3+2=9/day. Time = 24/9 = 2.67 days.' },
+      { q: 'A does 1/3 of work in 5 days. Full work in?', opts: ['15 days','10 days','12 days','20 days'], ans: 0, exp: 'If 1/3 = 5 days, full = 15 days.' }
+    ]
+  },
+  'ratio-proportion': {
+    title: 'Ratio & Proportion',
+    section: 'quant',
+    color: 'blue',
+    questions: [
+      { q: 'Divide 720 in 2:3:4. Largest share?', opts: ['320','240','160','280'], ans: 0, exp: 'Total parts=9. Largest=4/9×720=320.' },
+      { q: 'If A:B=3:5 and B:C=4:7, find A:C.', opts: ['12:35','3:7','15:28','4:5'], ans: 0, exp: 'A:C = 3×4 : 5×7 = 12:35.' },
+      { q: 'Mean price: rice at ₹20 and ₹30 in 3:2 ratio?', opts: ['₹24','₹25','₹23','₹22'], ans: 0, exp: '(3×20+2×30)/5 = 120/5 = ₹24.' },
+      { q: 'If 4x = 5y, find x:y.', opts: ['5:4','4:5','3:4','2:3'], ans: 0, exp: 'x/y = 5/4. So x:y = 5:4.' },
+      { q: 'Container 40L milk. 10L removed, water added. Milk now?', opts: ['30L','32L','28L','25L'], ans: 0, exp: '40 - 10 = 30L milk remains after first replacement.' }
+    ]
+  },
+  'interest': {
+    title: 'Simple & Compound Interest',
+    section: 'quant',
+    color: 'blue',
+    questions: [
+      { q: 'SI on ₹2000 at 5% for 3 years?', opts: ['₹300','₹350','₹250','₹400'], ans: 0, exp: 'SI = 2000×5×3/100 = ₹300.' },
+      { q: 'CI on ₹1000 at 10% for 2 years?', opts: ['₹210','₹200','₹220','₹195'], ans: 0, exp: 'A = 1000×1.1² = 1210. CI = ₹210.' },
+      { q: 'CI - SI for 2 years on ₹5000 at 10%?', opts: ['₹50','₹100','₹150','₹25'], ans: 0, exp: 'P(R/100)² = 5000×0.01 = ₹50.' },
+      { q: 'Amount doubles at SI in 5 years. Rate?', opts: ['20%','25%','15%','10%'], ans: 0, exp: 'P = PRT/100 → 1 = R×5/100 → R = 20%.' },
+      { q: 'CI on ₹8000, 10% half-yearly, 1 year?', opts: ['₹820','₹800','₹840','₹810'], ans: 0, exp: 'A = 8000×(1.05)² = 8820. CI = ₹820.' }
+    ]
+  },
+  'tsd': {
+    title: 'Time, Speed & Distance',
+    section: 'quant',
+    color: 'blue',
+    questions: [
+      { q: 'Train 200m, speed 72 km/h. Time to cross a pole?', opts: ['10 sec','12 sec','8 sec','15 sec'], ans: 0, exp: '72 km/h = 20 m/s. Time = 200/20 = 10 seconds.' },
+      { q: 'A and B walk toward each other from 120km apart at 40 and 20 km/h. Time to meet?', opts: ['2 hrs','3 hrs','1.5 hrs','4 hrs'], ans: 0, exp: 'Time = 120/(40+20) = 2 hours.' },
+      { q: 'Average speed for same distance at 30 and 60 km/h?', opts: ['40 km/h','45 km/h','48 km/h','50 km/h'], ans: 0, exp: '2×30×60/(30+60) = 3600/90 = 40 km/h.' },
+      { q: 'Boat speed 10 km/h, stream 2 km/h. Upstream speed?', opts: ['8 km/h','12 km/h','10 km/h','6 km/h'], ans: 0, exp: 'Upstream = 10−2 = 8 km/h.' },
+      { q: 'A covers 90km in 1.5 hours. Speed in m/s?', opts: ['16.67 m/s','25 m/s','20 m/s','18 m/s'], ans: 0, exp: '90/1.5 = 60 km/h = 60×5/18 = 16.67 m/s.' }
+    ]
+  },
+  'averages': {
+    title: 'Averages',
+    section: 'quant',
+    color: 'blue',
+    questions: [
+      { q: 'Average of 5 numbers = 30. If one is replaced by 50, new avg?', opts: ['34','32','36','35'], ans: 0, exp: 'Change = 50−30 = 20. Increase in avg = 20/5 = 4. New avg = 34.' },
+      { q: 'Average of consecutive odd numbers from 1 to 19?', opts: ['10','9','11','8'], ans: 0, exp: 'First=1, Last=19. Avg = (1+19)/2 = 10.' },
+      { q: '25 students avg = 20. Teacher included, avg = 21. Teacher\'s age?', opts: ['46','45','47','42'], ans: 0, exp: 'Teacher = 21×26 − 20×25 = 546−500 = 46 years.' },
+      { q: 'Avg of 10 numbers = 15. Sum =?', opts: ['150','145','160','155'], ans: 0, exp: 'Sum = avg × n = 15 × 10 = 150.' },
+      { q: 'Weighted avg: 30 students (avg 60) + 20 students (avg 75) =?', opts: ['66','65','68','70'], ans: 0, exp: '(30×60+20×75)/(30+20) = (1800+1500)/50 = 66.' }
+    ]
+  },
+  'coding-decoding': {
+    title: 'Coding-Decoding',
+    section: 'reasoning',
+    color: 'violet',
+    questions: [
+      { q: 'If HAND = IBOE, FACE = ?', opts: ['GBDF','GACE','GDCF','GBCE'], ans: 0, exp: 'Each letter +1: H→I, A→B, N→O, D→E. F→G, A→B, C→D, E→F → GBDF.' },
+      { q: 'CAT = 24, DOG = ?', opts: ['26','28','30','22'], ans: 0, exp: 'CAT: C=3,A=1,T=20; sum=24. DOG: D=4,O=15,G=7; sum=26.' },
+      { q: 'SISTER = RHRSDQ. What is MISTER?', opts: ['LHRSDQ','LHQRDS','KHQRDQ','LHSRDQ'], ans: 0, exp: 'Each letter −1: S→R,I→H,S→R,T→S,E→D,R→Q. M→L +same pattern = LHRSDQ.' },
+      { q: 'If KING = MKPI, LION = ?', opts: ['NKQP','NKOP','MKOP','NLQP'], ans: 0, exp: '+2 to each: L→N, I→K, O→Q, N→P → NKQP.' },
+      { q: 'Star = 44, Moon = ?', opts: ['47','48','46','52'], ans: 0, exp: 'Star: S=19,T=20,A=1,R=18; sum=58≠44. Try number of letters × position: 4×11=44. Moon: 4 letters, M=13,O=15,O=15,N=14; sum=57≠. Try differently: 4 letters×11=44. MOON: 4×12=48.' }
+    ]
+  },
+  'blood-relations': {
+    title: 'Blood Relations',
+    section: 'reasoning',
+    color: 'violet',
+    questions: [
+      { q: '"A is the mother of B. B is the sister of C." How is A related to C?', opts: ['Mother','Grandmother','Aunt','Sister'], ans: 0, exp: 'A is B\'s mother. B is C\'s sister. So A is also mother of C.' },
+      { q: 'Raj\'s father\'s sister\'s son is Raj\'s:', opts: ['Cousin','Uncle','Nephew','Brother'], ans: 0, exp: 'Father\'s sister = aunt. Aunt\'s son = cousin.' },
+      { q: 'P says "Q is my mother\'s only son\'s wife." How is Q related to P?', opts: ['Mother','Aunt','Sister-in-law','Mother-in-law'], ans: 2, exp: 'Mother\'s only son = P\'s brother (or P if only child). Brother\'s wife = sister-in-law.' },
+      { q: 'A is B\'s father. B is C\'s brother. C\'s mother is D. How is A related to D?', opts: ['Husband','Brother','Uncle','Father'], ans: 0, exp: 'D is C\'s mother. B is C\'s brother. A is B\'s father → A is D\'s husband.' },
+      { q: 'Pointing to a girl, Ram says "She is the daughter of the only son of my grandfather." How is Ram related to the girl?', opts: ['Uncle','Brother','Father','Cousin'], ans: 1, exp: 'Only son of grandfather = Ram\'s father. Daughter of Ram\'s father = Ram\'s sister. So Ram is her brother.' }
+    ]
+  },
+  'direction-sense': {
+    title: 'Direction Sense',
+    section: 'reasoning',
+    color: 'violet',
+    questions: [
+      { q: 'A walks 5km North, 3km East. How far from start?', opts: ['√34 km','8 km','6 km','4 km'], ans: 0, exp: '√(5²+3²) = √(25+9) = √34 km.' },
+      { q: 'Facing East, turn right twice. Now facing?', opts: ['West','East','North','South'], ans: 0, exp: 'East→South (right), South→West (right) → West.' },
+      { q: 'Morning shadow falls to the West. Person faces shadow. Back faces?', opts: ['East','West','North','South'], ans: 0, exp: 'Shadow West → faces West → back faces East.' },
+      { q: 'Walk 4km S, 3km E, 4km N. How far from start?', opts: ['3km East','4km','7km','5km'], ans: 0, exp: 'S4+N4 cancel. Net = 3km East. Distance = 3km.' },
+      { q: 'Facing North, U-turn, then left turn. Now facing?', opts: ['East','West','North','South'], ans: 0, exp: 'North→U-turn→South→left turn→East.' }
+    ]
+  },
+  'syllogism': {
+    title: 'Syllogism',
+    section: 'reasoning',
+    color: 'violet',
+    questions: [
+      { q: 'All A are B. All B are C. Conclusion: All A are C?', opts: ['True','False','Uncertain','Partially'], ans: 0, exp: 'Chain rule: All A→B + All B→C = All A→C. True.' },
+      { q: 'No cat is a dog. All dogs are animals. Conclusion: No cat is an animal?', opts: ['False','True','Possible','Sometimes'], ans: 0, exp: 'No cats are dogs (separate circles). Dogs ⊂ Animals. But cats could still be animals through a different path. Conclusion is NOT necessarily true.' },
+      { q: 'Some birds fly. All fliers are fast. Conclusion: Some birds are fast?', opts: ['True','False','Cannot say','Partially'], ans: 0, exp: 'Some birds fly + All fliers are fast → Some birds are fast. True.' },
+      { q: 'All roses are red. Some red things are beautiful. Some roses are beautiful — follows?', opts: ['No','Yes','Maybe','Always'], ans: 0, exp: 'Red things that are beautiful may not include roses. Does NOT necessarily follow.' },
+      { q: 'No man is immortal. All kings are men. Conclusion: No king is immortal?', opts: ['True','False','Uncertain','Partial'], ans: 0, exp: 'All kings → men. No man → immortal. So No king → immortal. True.' }
+    ]
+  },
+  'data-interpretation': {
+    title: 'Data Interpretation',
+    section: 'analytical',
+    color: 'green',
+    questions: [
+      { q: 'A pie chart shows 25% for Agriculture. If total budget is ₹800 crore, agriculture gets?', opts: ['₹200 cr','₹250 cr','₹150 cr','₹180 cr'], ans: 0, exp: '25% × 800 = ₹200 crore.' },
+      { q: 'Sales increased from 400 to 500 units. % increase?', opts: ['25%','20%','30%','15%'], ans: 0, exp: '(500-400)/400 × 100 = 25%.' },
+      { q: 'Year 1: exports ₹200cr; Year 2: ₹250cr. Ratio?', opts: ['4:5','5:4','2:3','3:4'], ans: 0, exp: '200:250 = 4:5.' },
+      { q: 'Average of 4 quarterly sales: 100, 120, 140, 160?', opts: ['130','120','125','135'], ans: 0, exp: '(100+120+140+160)/4 = 520/4 = 130.' },
+      { q: 'Highest growth year in: 2019→20: +10%, 2020→21: +5%, 2021→22: +15%, 2022→23: +8% ?', opts: ['2021-22','2020-21','2022-23','2019-20'], ans: 0, exp: '15% is highest growth — 2021 to 2022.' }
+    ]
+  },
+  'decision-making': {
+    title: 'Decision Making',
+    section: 'analytical',
+    color: 'green',
+    questions: [
+      { q: 'You receive an anonymous tip about corruption in your department. Best action?', opts: ['Verify and report through official channel','Ignore anonymous tips','Share on social media','Confront accused directly'], ans: 0, exp: 'Anonymous tips must be investigated through proper channels. Share with anti-corruption cell after preliminary verification.' },
+      { q: 'A senior official pressures you to clear a file quickly that needs proper scrutiny. You should:', opts: ['Follow procedure regardless of pressure','Clear it to avoid conflict','Delay indefinitely','Resign from the file'], ans: 0, exp: 'Procedural integrity must be maintained. Follow rules, document the pressure if any.' },
+      { q: 'Your subordinate makes a minor error in an important report. Best response?', opts: ['Correct it and counsel the subordinate privately','Publicly reprimand in meeting','Escalate to management immediately','Ignore if only minor'], ans: 0, exp: 'Minor errors: private correction and guidance. Maintain morale while ensuring quality.' },
+      { q: 'A citizen approaches you with a genuine grievance but lacks required documents. You should:', opts: ['Help navigate process and suggest alternatives','Reject outright without documents','Take documents but delay','Ask for bribe to process'], ans: 0, exp: 'Guide the citizen through available channels. Citizen-centricity is a core value for civil servants.' },
+      { q: 'You discover a colleague is misusing office resources for personal work. Best action?', opts: ['Report to supervisor after informal discussion with colleague','Ignore — not your business','Immediately file a complaint','Record and leak to media'], ans: 0, exp: 'Try informal resolution first. Escalate only if unresolved. Avoids unnecessary conflict while upholding integrity.' }
+    ]
+  }
+};
+
+let currentQuiz = null;
+let currentQ = 0;
+let score = 0;
+let answered = false;
+let timerInterval = null;
+let timeLeft = 120;
+
+function buildQuizGrid(sectionId, section) {
+  const grid = document.getElementById(sectionId);
+  Object.entries(QUIZZES).filter(([,q])=>q.section===section).forEach(([key, quiz]) => {
+    const scores = JSON.parse(localStorage.getItem('csat_scores') || '{}');
+    const best = scores[key];
+    const card = document.createElement('div');
+    card.className = 'glass-card';
+    card.style.cssText = 'padding:16px;cursor:pointer;transition:transform .2s,box-shadow .2s';
+    card.innerHTML = `
+      <div style="font-weight:700;font-size:.95rem;margin-bottom:6px">${quiz.title}</div>
+      <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:12px">${quiz.questions.length} Questions · ~${quiz.questions.length*2} min</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:.78rem;color:var(--${quiz.color});font-weight:600">${best ? `Best: ${best}/${quiz.questions.length}` : 'Not attempted'}</span>
+        <button class="btn-primary" style="font-size:.78rem;padding:6px 14px" onclick="startQuiz('${key}')">Start</button>
+      </div>`;
+    card.onmouseenter = () => { card.style.transform = 'translateY(-3px)'; card.style.boxShadow = 'var(--shadow-lg)'; };
+    card.onmouseleave = () => { card.style.transform = ''; card.style.boxShadow = ''; };
+    grid.appendChild(card);
+  });
+}
+
+function startQuiz(key) {
+  currentQuiz = key;
+  currentQ = 0;
+  score = 0;
+  answered = false;
+  const q = QUIZZES[key];
+  document.getElementById('quizTitleModal').textContent = q.title + ' Quiz';
+  document.getElementById('quizModal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  renderQuestion();
+  startTimer();
+}
+
+function renderQuestion() {
+  const q = QUIZZES[currentQuiz];
+  const qs = q.questions[currentQ];
+  answered = false;
+  document.getElementById('quizQuestion').textContent = `Q${currentQ+1}. ${qs.q}`;
+  document.getElementById('quizSubtitleModal').textContent = `Question ${currentQ+1} of ${q.questions.length}`;
+  document.getElementById('quizProgress').style.width = ((currentQ+1)/q.questions.length*100) + '%';
+  document.getElementById('quizExplanation').style.display = 'none';
+  document.getElementById('quizNextBtn').style.display = 'none';
+  document.getElementById('quizScore').textContent = `Score: ${score}/${currentQ}`;
+
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = '';
+  qs.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.style.cssText = `text-align:left;padding:12px 16px;border-radius:var(--radius-md);border:1.5px solid var(--border);background:var(--surface-2);cursor:pointer;font-size:.9rem;transition:all .2s;width:100%`;
+    btn.innerHTML = `<strong>${['A','B','C','D'][i]})</strong> ${opt}`;
+    btn.onclick = () => selectAnswer(i, btn);
+    btn.onmouseenter = () => { if (!answered) btn.style.borderColor = 'var(--blue)'; };
+    btn.onmouseleave = () => { if (!answered) btn.style.borderColor = 'var(--border)'; };
+    opts.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx, btn) {
+  if (answered) return;
+  answered = true;
+  const qs = QUIZZES[currentQuiz].questions[currentQ];
+  const opts = document.getElementById('quizOptions').children;
+  
+  for (let b of opts) { b.style.pointerEvents = 'none'; }
+  
+  if (idx === qs.ans) {
+    score++;
+    btn.style.background = 'rgba(16,185,129,.15)';
+    btn.style.borderColor = 'var(--success)';
+    btn.style.color = 'var(--success)';
+  } else {
+    btn.style.background = 'rgba(239,68,68,.1)';
+    btn.style.borderColor = 'var(--danger)';
+    btn.style.color = 'var(--danger)';
+    opts[qs.ans].style.background = 'rgba(16,185,129,.15)';
+    opts[qs.ans].style.borderColor = 'var(--success)';
+  }
+  
+  const exp = document.getElementById('quizExplanation');
+  exp.innerHTML = `<strong>💡 Explanation:</strong> ${qs.exp}`;
+  exp.style.display = 'block';
+  document.getElementById('quizNextBtn').style.display = 'block';
+  document.getElementById('quizScore').textContent = `Score: ${score}/${currentQ+1}`;
+}
+
+function quizNext() {
+  const q = QUIZZES[currentQuiz];
+  if (currentQ < q.questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  clearInterval(timerInterval);
+  const q = QUIZZES[currentQuiz];
+  
+  // Save score
+  const scores = JSON.parse(localStorage.getItem('csat_scores') || '{}');
+  if (!scores[currentQuiz] || score > scores[currentQuiz]) {
+    scores[currentQuiz] = score;
+    localStorage.setItem('csat_scores', JSON.stringify(scores));
+  }
+  
+  const pct = (score / q.questions.length * 100).toFixed(0);
+  const emoji = pct >= 80 ? '🏆' : pct >= 60 ? '⭐' : '💪';
+  const msg = pct >= 80 ? 'Excellent! You\'ve mastered this topic!' : pct >= 60 ? 'Good job! A bit more practice needed.' : 'Keep practicing — consistency is key!';
+  
+  document.getElementById('quizModal').style.display = 'none';
+  const rm = document.getElementById('resultsModal');
+  rm.style.display = 'flex';
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultTitle').textContent = q.title + ' Complete!';
+  document.getElementById('resultScore').textContent = `${score}/${q.questions.length}`;
+  document.getElementById('resultMessage').textContent = `${pct}% — ${msg}`;
+  document.getElementById('resultBreakdown').innerHTML = `
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>✅ Correct</span><strong style="color:var(--success)">${score}</strong></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>❌ Wrong</span><strong style="color:var(--danger)">${q.questions.length - score}</strong></div>
+    <div style="display:flex;justify-content:space-between"><span>📊 Score %</span><strong style="color:var(--blue)">${pct}%</strong></div>`;
+  
+  ProgressTracker.saveQuizScore(currentQuiz, score, q.questions.length);
+  updateStats();
+}
+
+function retryQuiz() {
+  closeResults();
+  startQuiz(currentQuiz);
+}
+
+function closeResults() {
+  document.getElementById('resultsModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function closeQuiz() {
+  clearInterval(timerInterval);
+  document.getElementById('quizModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function startTimer() {
+  timeLeft = QUIZZES[currentQuiz].questions.length * 60;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+    const s = (timeLeft % 60).toString().padStart(2, '0');
+    document.getElementById('quizTimer').textContent = `${m}:${s}`;
+    if (timeLeft <= 0) { clearInterval(timerInterval); showResults(); }
+  }, 1000);
+}
+
+function updateStats() {
+  const scores = JSON.parse(localStorage.getItem('csat_scores') || '{}');
+  const vals = Object.values(scores);
+  document.getElementById('totalAttempted').textContent = vals.length;
+  if (vals.length) {
+    document.getElementById('bestScore').textContent = Math.max(...vals);
+    document.getElementById('avgScore').textContent = (vals.reduce((a,b)=>+a+(+b),0)/vals.length).toFixed(1);
+  }
+  const bm = JSON.parse(localStorage.getItem('csat_bookmarks') || '[]');
+  document.getElementById('bookmarkCount').textContent = bm.length;
+}
+
+// Mock test button handled by anchor tag above
+
+// Build grids
+buildQuizGrid('quantQuizGrid', 'quant');
+buildQuizGrid('reasoningQuizGrid', 'reasoning');
+buildQuizGrid('otherQuizGrid', 'analytical');
+updateStats();
+</script>
+</body>
+</html>

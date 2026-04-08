@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>RC Techniques & Advanced Strategies — CSAT Master</title>
+  <meta name="description" content="Advanced Reading Comprehension techniques for CSAT UPSC: skimming, scanning, SQ3R, tone detection, inference questions with practice passages."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a>
+  <div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">RC</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div>
+  <div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span style="color:var(--text-muted)">›</span>
+      <a href="index.html" style="color:var(--text-muted);font-size:.875rem">Reading Comprehension</a><span style="color:var(--text-muted)">›</span>
+      <span style="color:var(--danger);font-size:.875rem;font-weight:600">Advanced Techniques</span>
+    </div>
+    <div class="topic-badge" style="background:rgba(239,68,68,.12);color:var(--danger)">📖 Reading Comprehension</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Advanced RC <span class="text-gradient">Techniques</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:600px;margin-bottom:20px">Skimming, scanning, active annotation, tone detection, inference handling — master every question type with 4 full UPSC-style passages.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge" style="background:rgba(239,68,68,.12);color:var(--danger)">📖 RC Section</span><span class="badge badge-green">4 Full Passages</span><span class="badge badge-amber">📝 12 Questions</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#techniques" class="sidebar-link active"><span class="dot"></span>Core Techniques</a>
+    <a href="#skimming" class="sidebar-link"><span class="dot"></span>Skimming vs Scanning</a>
+    <a href="#inference" class="sidebar-link"><span class="dot"></span>Inference Questions</a>
+    <a href="#tone" class="sidebar-link"><span class="dot"></span>Tone & Attitude</a>
+    <a href="#vocab" class="sidebar-link"><span class="dot"></span>Vocabulary in Context</a>
+    <a href="#passage3" class="sidebar-link"><span class="dot"></span>Passage 3 (Science)</a>
+    <a href="#passage4" class="sidebar-link"><span class="dot"></span>Passage 4 (Philosophy)</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem;background:var(--danger)" onclick="ProgressTracker.markComplete('rc-techniques')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <a href="index.html" class="sidebar-link"><span class="dot"></span>← RC Overview</a>
+    <a href="../decision/index.html" class="sidebar-link"><span class="dot"></span>Next: Decision Making →</a>
+  </aside>
+
+  <main>
+
+    <!-- Core Techniques -->
+    <div class="content-block fade-up" id="techniques">
+      <div class="content-block-title"><div class="content-block-icon" style="background:rgba(239,68,68,.15);color:var(--danger)">🔑</div>Core Reading Techniques</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div style="background:rgba(79,110,247,.06);border-radius:var(--radius-md);padding:16px;border:1px solid rgba(79,110,247,.2)">
+          <div style="font-weight:700;color:var(--blue);margin-bottom:8px;font-size:.95rem">📖 Active Reading</div>
+          <ul style="font-size:.85rem;color:var(--text-secondary);padding-left:16px;line-height:2;list-style:disc">
+            <li>Read questions BEFORE the passage</li>
+            <li>Underline keywords mentally</li>
+            <li>Note the shift in argument ("however", "but", "yet")</li>
+            <li>Identify the author's stance in the first/last paragraph</li>
+          </ul>
+        </div>
+        <div style="background:rgba(124,58,237,.06);border-radius:var(--radius-md);padding:16px;border:1px solid rgba(124,58,237,.2)">
+          <div style="font-weight:700;color:var(--violet);margin-bottom:8px;font-size:.95rem">⚡ Speed Reading</div>
+          <ul style="font-size:.85rem;color:var(--text-secondary);padding-left:16px;line-height:2;list-style:disc">
+            <li>Do NOT sub-vocalize (say words in head)</li>
+            <li>Expand visual span — read chunks, not words</li>
+            <li>Skip filler words: "the", "a", "and"</li>
+            <li>Aim for 200–250 words/minute for CSAT passages</li>
+          </ul>
+        </div>
+        <div style="background:rgba(16,185,129,.06);border-radius:var(--radius-md);padding:16px;border:1px solid rgba(16,185,129,.2)">
+          <div style="font-weight:700;color:var(--success);margin-bottom:8px;font-size:.95rem">🎯 Answer Mapping</div>
+          <ul style="font-size:.85rem;color:var(--text-secondary);padding-left:16px;line-height:2;list-style:disc">
+            <li>Each question maps to a specific paragraph</li>
+            <li>Main idea → entire passage</li>
+            <li>Detail questions → specific line</li>
+            <li>Inference → logical next step beyond text</li>
+          </ul>
+        </div>
+        <div style="background:rgba(245,158,11,.06);border-radius:var(--radius-md);padding:16px;border:1px solid rgba(245,158,11,.2)">
+          <div style="font-weight:700;color:var(--warning);margin-bottom:8px;font-size:.95rem">⛔ Eliminate First</div>
+          <ul style="font-size:.85rem;color:var(--text-secondary);padding-left:16px;line-height:2;list-style:disc">
+            <li>Reject options with extreme language first</li>
+            <li>Reject answers requiring outside knowledge</li>
+            <li>Reject "half-right" answers (2nd clause wrong)</li>
+            <li>Pick the most moderate, passage-supported option</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skimming vs Scanning -->
+    <div class="content-block fade-up" id="skimming">
+      <div class="content-block-title"><div class="content-block-icon" style="background:rgba(239,68,68,.15);color:var(--danger)">👁️</div>Skimming vs Scanning</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:18px;border:2px solid rgba(79,110,247,.3)">
+          <div style="font-size:1.1rem;font-weight:800;color:var(--blue);margin-bottom:10px">Skimming</div>
+          <div style="font-size:.88rem;color:var(--text-secondary);line-height:1.9">
+            <strong>Purpose:</strong> Get the gist/overview quickly<br/>
+            <strong>When:</strong> First pass through a new passage<br/>
+            <strong>How:</strong> Read first sentence of each paragraph, note headings, bold words<br/>
+            <strong>Speed:</strong> ~400–600 wpm<br/>
+            <strong>CSAT Use:</strong> Survey the passage in 30 seconds before answering
+          </div>
+        </div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:18px;border:2px solid rgba(124,58,237,.3)">
+          <div style="font-size:1.1rem;font-weight:800;color:var(--violet);margin-bottom:10px">Scanning</div>
+          <div style="font-size:.88rem;color:var(--text-secondary);line-height:1.9">
+            <strong>Purpose:</strong> Find a specific fact/number/name<br/>
+            <strong>When:</strong> After reading the question — locate the answer<br/>
+            <strong>How:</strong> Run eyes down the passage looking for keywords from the question<br/>
+            <strong>Speed:</strong> Very fast (don't read, just look)<br/>
+            <strong>CSAT Use:</strong> "According to the passage, when did X…?" questions
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--grad-subtle);border-radius:var(--radius-md);padding:14px;margin-top:12px;border:1px solid var(--border);font-size:.88rem;color:var(--text-secondary)">
+        <strong>🎯 CSAT Strategy:</strong> Skim the passage (30s) → Read all questions (20s) → Scan for each answer (30–45s per question). Total time per passage set: ~3 minutes.
+      </div>
+    </div>
+
+    <!-- Inference Questions -->
+    <div class="content-block fade-up" id="inference">
+      <div class="content-block-title"><div class="content-block-icon" style="background:rgba(239,68,68,.15);color:var(--danger)">🧠</div>Mastering Inference Questions</div>
+      <p style="color:var(--text-secondary);margin-bottom:16px;line-height:1.8">Inference questions ask you to go <em>slightly beyond</em> the text — not leaps, just logical next steps. The correct inference is always the one that <strong>must be true</strong> based on the passage, not merely <em>could be true</em>.</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="trick-box"><strong>✅ Valid Inference test:</strong> "If everything in the passage is true, does this conclusion NECESSARILY follow?" If any scenario makes it false, it's NOT valid.</div>
+        <div class="trick-box"><strong>⚠️ Beware of:</strong> Options that are true in real life but NOT supported by the passage. CSAT RC is passage-closed. Only the passage counts.</div>
+        <div class="trick-box"><strong>🚀 UPSC Pattern:</strong> The correct answer is usually the most conservative/minimal inference — not the most sweeping one.</div>
+      </div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:18px;border:1px solid var(--border);margin-top:16px">
+        <div style="font-weight:700;margin-bottom:10px">❓ Mini-drill: What can be inferred?</div>
+        <div style="font-size:.9rem;color:var(--text-secondary);line-height:1.8;margin-bottom:14px;font-style:italic">"The city's air quality index routinely exceeds 300 in winter. Hospitals report 40% higher respiratory admissions during this period."</div>
+        <div class="pq-list" style="margin:0">
+          <div class="pq-item" style="background:transparent;border:none;padding:0">
+            <div class="pq-q" style="font-size:.88rem;font-weight:600">Which can be inferred?</div>
+            <div class="pq-options">
+              <button class="pq-opt" data-opt="A">A) All respiratory diseases are caused by air pollution</button>
+              <button class="pq-opt" data-opt="B">B) Poor air quality likely contributes to increased respiratory illness in winter</button>
+              <button class="pq-opt" data-opt="C">C) Respiratory illness only rises in cities</button>
+              <button class="pq-opt" data-opt="D">D) Hospitals are inadequate</button>
+            </div>
+            <div class="pq-answer" data-correct="B"><strong>B)</strong> — The passage shows correlation between high AQI and hospital admissions. "Likely contributes" is the minimally supported inference. A) says "all" — too strong. C) not supported. D) not in passage.</div>
+            <button class="show-ans-btn">Show Answer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tone & Attitude -->
+    <div class="content-block fade-up" id="tone">
+      <div class="content-block-title"><div class="content-block-icon" style="background:rgba(239,68,68,.15);color:var(--danger)">🎭</div>Identifying Author Tone & Attitude</div>
+      <p style="color:var(--text-secondary);margin-bottom:16px;line-height:1.8">Tone questions ask: <em>How does the author feel about the subject?</em> Look for emotionally-charged adjectives, verbs, and adverbs throughout the passage.</p>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:.85rem">
+          <tr style="background:var(--grad-primary);color:white">
+            <th style="padding:10px 14px;text-align:left;border-radius:8px 0 0 0">Tone</th>
+            <th style="padding:10px 14px;text-align:left">Signal Words</th>
+            <th style="padding:10px 14px;text-align:left;border-radius:0 8px 0 0">Example in UPSC RC</th>
+          </tr>
+          <tr style="background:var(--surface-2)"><td style="padding:9px 14px;border-bottom:1px solid var(--border)"><strong>Objective/Neutral</strong></td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">"studies show", "data indicates"</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">Scientific/policy analysis passages</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--border)"><strong>Critical</strong></td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">"fails to", "neglects", "ignores"</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">Author disagrees with a policy</td></tr>
+          <tr style="background:var(--surface-2)"><td style="padding:9px 14px;border-bottom:1px solid var(--border)"><strong>Appreciative</strong></td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">"commendable", "remarkable", "exemplary"</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">Praise for a social program</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--border)"><strong>Concerned/Alarmed</strong></td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">"alarmingly", "dangerously", "urgently"</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">Environmental or health passages</td></tr>
+          <tr style="background:var(--surface-2)"><td style="padding:9px 14px;border-bottom:1px solid var(--border)"><strong>Sarcastic</strong></td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">"presumably", "apparently" (used ironically)</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">Rare in CSAT; usually in social commentary</td></tr>
+          <tr><td style="padding:9px 14px"><strong>Optimistic</strong></td><td style="padding:9px 14px">"promising", "hopeful", "transformative"</td><td style="padding:9px 14px">Technology/development passages</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Vocabulary in Context -->
+    <div class="content-block fade-up" id="vocab">
+      <div class="content-block-title"><div class="content-block-icon" style="background:rgba(239,68,68,.15);color:var(--danger)">📚</div>Vocabulary in Context</div>
+      <p style="color:var(--text-secondary);margin-bottom:16px;line-height:1.8">CSAT sometimes asks the meaning of a word <em>as used in the passage</em>. The correct answer preserves the sentence's meaning — not necessarily the dictionary meaning of the word.</p>
+      <div class="formula-box"><strong>Method:</strong> Remove the word from the sentence. Substitute each option. Choose the one that best maintains the sentence's original meaning and fits the author's tone.</div>
+      <div style="margin-top:16px;background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+        <div style="font-size:.88rem;color:var(--text-secondary);font-style:italic;margin-bottom:10px">"The government's <strong>cavalier</strong> attitude towards environmental regulations has drawn sharp criticism from experts."</div>
+        <div style="font-size:.88rem;font-weight:600;margin-bottom:8px">What does "cavalier" mean here?</div>
+        <div class="pq-list" style="margin:0">
+          <div class="pq-item" style="background:transparent;border:none;padding:0">
+            <div class="pq-options">
+              <button class="pq-opt" data-opt="A">A) Knight-like</button>
+              <button class="pq-opt" data-opt="B">B) Casual and dismissive</button>
+              <button class="pq-opt" data-opt="C">C) Cautious</button>
+              <button class="pq-opt" data-opt="D">D) Aggressive</button>
+            </div>
+            <div class="pq-answer" data-correct="B"><strong>B) Casual and dismissive</strong> — "Cavalier attitude" in this context means treating something serious with careless disregard — evident from "sharp criticism" that follows.</div>
+            <button class="show-ans-btn">Show Answer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Passage 3 — Science -->
+    <div class="content-block fade-up" id="passage3">
+      <div class="content-block-title"><div class="content-block-icon" style="background:rgba(239,68,68,.15);color:var(--danger)">📄</div>Passage 3 — Science & Technology (UPSC-style)</div>
+      <div style="background:var(--grad-subtle);border-radius:var(--radius-md);padding:22px;border:1px solid var(--border);margin-bottom:16px">
+        <p style="font-size:.92rem;line-height:1.95;color:var(--text-secondary)">Artificial intelligence is increasingly being integrated into medical diagnostics, promising unprecedented accuracy in detecting diseases like cancer far earlier than human specialists. Machine learning models trained on vast datasets of medical images have demonstrated the ability to identify patterns imperceptible to even the most experienced radiologists. Yet significant concerns persist. These systems are trained predominantly on data from developed countries, raising questions about their efficacy in diverse clinical contexts across the developing world. Moreover, as algorithms become more complex, the reasoning behind their conclusions becomes increasingly opaque — a phenomenon known as the "black box problem." Regulatory frameworks globally are still struggling to keep pace with the technology, and questions of liability in cases of misdiagnosis remain unresolved. Despite its immense potential, AI in medicine requires careful governance to ensure it supplements — rather than supplants — human clinical judgment.</p>
+      </div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>According to the passage, what is the "black box problem"?<button class="bookmark-btn" data-bm="rct-p3-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) AI systems are physically black boxes</button><button class="pq-opt" data-opt="B">B) AI decisions cannot be satisfactorily explained</button><button class="pq-opt" data-opt="C">C) The data used in AI is secret</button><button class="pq-opt" data-opt="D">D) AI makes incorrect diagnoses</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B)</strong> — The passage states: "algorithms become more complex, the reasoning behind their conclusions becomes increasingly opaque" — meaning decisions can't be explained. This = black box problem.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>What concern does the author raise about AI medical data?<button class="bookmark-btn" data-bm="rct-p3-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) The data is insufficient in size</button><button class="pq-opt" data-opt="B">B) The data is mostly from developed nations and may not generalize globally</button><button class="pq-opt" data-opt="C">C) The data is being sold to private companies</button><button class="pq-opt" data-opt="D">D) Developing countries don't need AI diagnosis</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B)</strong> — Directly stated: "trained predominantly on data from developed countries, raising questions about their efficacy… across the developing world."</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>The author's view on AI in medicine is best described as:<button class="bookmark-btn" data-bm="rct-p3-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Strongly supportive without reservations</button><button class="pq-opt" data-opt="B">B) Completely opposed</button><button class="pq-opt" data-opt="C">C) Cautiously optimistic with clear concerns</button><button class="pq-opt" data-opt="D">D) Indifferent</button></div>
+          <div class="pq-answer" data-correct="C"><strong>C) Cautiously optimistic with clear concerns</strong> — The author acknowledges "immense potential" but also lists concerns (black box, data bias, liability, regulation). Balanced, not extreme.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Passage 4 — Philosophy/Governance -->
+    <div class="content-block fade-up" id="passage4">
+      <div class="content-block-title"><div class="content-block-icon" style="background:rgba(239,68,68,.15);color:var(--danger)">📄</div>Passage 4 — Governance & Society (UPSC-style)</div>
+      <div style="background:var(--grad-subtle);border-radius:var(--radius-md);padding:22px;border:1px solid var(--border);margin-bottom:16px">
+        <p style="font-size:.92rem;line-height:1.95;color:var(--text-secondary)">Decentralisation of governance, widely heralded as a cornerstone of democratic deepening, has in practice produced mixed outcomes. Where local institutions are robust, accountable, and adequately resourced, decentralisation has demonstrably improved service delivery, citizen participation, and equity in resource allocation. However, where local political economies are captured by dominant interest groups, decentralisation has merely shifted the locus of corruption downward rather than eliminating it. The success of decentralisation, therefore, is not intrinsic to the policy itself but is contingent upon the institutional environment in which it operates — the quality of local leadership, the strength of civil society, and the robustness of accountability mechanisms. A uniform prescription of decentralisation, applied without sensitivity to local conditions, risks entrenching existing inequalities under a veneer of democratic legitimacy.</p>
+      </div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>According to the passage, what is the primary determinant of decentralisation's success?<button class="bookmark-btn" data-bm="rct-p4-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) The scale of devolution of funds</button><button class="pq-opt" data-opt="B">B) The institutional context and quality of local governance</button><button class="pq-opt" data-opt="C">C) National government oversight</button><button class="pq-opt" data-opt="D">D) Size of the decentralised unit</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B)</strong> — The passage explicitly states: "contingent upon the institutional environment… quality of local leadership, strength of civil society, and… accountability mechanisms."</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>What does the phrase "shifted the locus of corruption downward" mean?<button class="bookmark-btn" data-bm="rct-p4-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Corruption has decreased at national level</button><button class="pq-opt" data-opt="B">B) Corruption has moved from national level to local level without being solved</button><button class="pq-opt" data-opt="C">C) Local officials are more corrupt than national ones</button><button class="pq-opt" data-opt="D">D) Decentralisation increases overall corruption</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B)</strong> — "Shifted locus" = moved the location. "Downward" = from centre to local. The passage says this happened "rather than eliminating it" — corruption wasn't removed, just relocated.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">6</span>What can be inferred from the passage about a uniform decentralisation policy?<button class="bookmark-btn" data-bm="rct-p4-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) It always improves democratic outcomes</button><button class="pq-opt" data-opt="B">B) It may worsen inequalities if applied without context-sensitivity</button><button class="pq-opt" data-opt="C">C) It should never be implemented</button><button class="pq-opt" data-opt="D">D) It works best in large states</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B)</strong> — The passage concludes: "A uniform prescription… risks entrenching existing inequalities." This directly supports B). A) contradicts the passage. C) is too extreme. D) is not mentioned.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PYQ Tip Box -->
+    <div class="content-block fade-up">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🏛️</div>UPSC CSAT RC — PYQ Pattern Notes</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:14px;border:1px solid var(--border);font-size:.88rem"><strong>2019–2023 Observation:</strong> CSAT RC passages are from: <em>Economic & Political Weekly, The Hindu editorial, science journals, philosophical texts, governance reports.</em> Reading EPW and The Hindu op-eds regularly improves familiarity with UPSC RC style.</div>
+        <div style="background:rgba(79,110,247,.06);border-radius:var(--radius-md);padding:14px;border:1px solid rgba(79,110,247,.2);font-size:.88rem"><strong>Number of RC questions:</strong> Typically 18–25 out of 80 total CSAT questions. This is the single largest section — worth up to 31% of your score.</div>
+        <div style="background:rgba(16,185,129,.06);border-radius:var(--radius-md);padding:14px;border:1px solid rgba(16,185,129,.2);font-size:.88rem"><strong>Strategy:</strong> If a passage is very complex (legal/scientific jargon), skip it and return. Answer easier passages first. Never leave any question — there is <strong>no negative marking after 2019</strong> in CSAT.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="index.html" class="btn-secondary">← RC Overview</a>
+      <a href="../decision/index.html" class="btn-primary">Next: Decision Making →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

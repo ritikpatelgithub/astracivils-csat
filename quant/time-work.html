@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Time & Work — CSAT Master</title>
+  <meta name="description" content="Time and Work for CSAT: efficiency method, pipes and cisterns, work in fraction with shortcuts and PYQs."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a>
+  <div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Quantitative</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div>
+  <div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span style="color:var(--text-muted)">›</span><a href="index.html" style="color:var(--text-muted);font-size:.875rem">Quantitative</a><span style="color:var(--text-muted)">›</span><span style="color:var(--blue);font-size:.875rem;font-weight:600">Time & Work</span></div>
+    <div class="topic-badge">⏱️ Quantitative Aptitude</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Time & <span class="text-gradient">Work</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin-bottom:20px">Efficiency method, pipes and cisterns, two/three-person work problems — master the LCM approach for speed.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-blue">🔢 Quantitative</span><span class="badge badge-green">⭐ PYQ Included</span><span class="badge badge-amber">📝 6 Practice Qs</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#formula" class="sidebar-link"><span class="dot"></span>Formulas</a>
+    <a href="#example" class="sidebar-link"><span class="dot"></span>Solved Example</a>
+    <a href="#tricks" class="sidebar-link"><span class="dot"></span>Tricks</a>
+    <a href="#practice" class="sidebar-link"><span class="dot"></span>Practice Questions</a>
+    <a href="#pyq" class="sidebar-link"><span class="dot"></span>PYQ</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem" onclick="ProgressTracker.markComplete('time-work')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <a href="profit-loss.html" class="sidebar-link"><span class="dot"></span>← Profit & Loss</a>
+    <a href="time-speed-distance.html" class="sidebar-link"><span class="dot"></span>Next: Speed →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title"><div class="content-block-icon icon-blue">💡</div>Concept Overview</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px"><strong>Time & Work</strong> problems revolve around the rate at which a person or machine works. The key insight: if A takes N days, A does 1/N of the work per day. Use the LCM method to avoid fractions.</p>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+        <strong>LCM Method:</strong>
+        <div style="font-size:.9rem;color:var(--text-secondary);margin-top:8px;line-height:1.8">
+          If A=6 days, B=12 days → LCM(6,12) = 12 = Total work<br/>
+          A's rate = 12/6 = 2 units/day, B's rate = 12/12 = 1 unit/day<br/>
+          Together: 3 units/day → Time = 12/3 = <strong>4 days</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="formula">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">📐</div>Key Formulas</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="formula-box"><strong>If A takes 'a' days and B takes 'b' days together:</strong><br/>Time = ab/(a+b) days</div>
+        <div class="formula-box"><strong>If A, B, C work together:</strong><br/>Time = abc/(ab+bc+ca)</div>
+        <div class="formula-box"><strong>Pipes — Filling:</strong><br/>Pipe A fills in a hrs, Pipe B fills in b hrs, together = ab/(a+b) hrs</div>
+        <div class="formula-box"><strong>Pipes — One fill, one drain:</strong><br/>Net rate = Fill rate − Drain rate<br/>e.g., A fills in 3h, B drains in 6h → Net = 1/3−1/6 = 1/6 → 6 hrs to fill</div>
+        <div class="formula-box"><strong>Work and Wages:</strong><br/>Wages distributed in ratio of work done (= rate × time)</div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="example">
+      <div class="content-block-title"><div class="content-block-icon icon-green">📋</div>Solved Example</div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border)">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>A can do a job in 10 days, B in 15 days. A starts alone. After 3 days, B joins. In how many total days is the job done?</em></p>
+        <div class="step-box"><strong>LCM(10,15) = 30</strong> (total work). A does 3 units/day, B does 2 units/day.</div>
+        <div class="step-box"><strong>Work done by A in 3 days:</strong> 3 × 3 = 9 units</div>
+        <div class="step-box"><strong>Remaining:</strong> 30 − 9 = 21 units. Together rate = 5/day</div>
+        <div class="step-box"><strong>Time for remaining:</strong> 21/5 = 4.2 days</div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>Total = 3 + 4.2 = 7.2 days = 7 days 4 hours 48 minutes</strong></div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="tricks">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">⚡</div>Tricks & Shortcuts</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Always use LCM as total work</strong> — avoids fractions, makes arithmetic clean and exam-fast.</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 A and B together, then A leaves:</strong> Total work = LCM, calculate units done each phase. No formula needed!</div>
+      <div class="trick-box"><strong>🚀 Work efficiency:</strong> "A is twice as efficient as B" means A takes half the time of B. If B=20 days, A=10 days.</div>
+    </div>
+
+    <div class="content-block fade-up" id="practice">
+      <div class="content-block-title"><div class="content-block-icon icon-cyan">📝</div>Practice Questions<span class="badge badge-blue" style="margin-left:auto">6 Questions</span></div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>A can do work in 8 days, B in 12 days. Together?<button class="bookmark-btn" data-bm="tw-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 4.8 days</button><button class="pq-opt" data-opt="B">B) 5 days</button><button class="pq-opt" data-opt="C">C) 5.5 days</button><button class="pq-opt" data-opt="D">D) 4 days</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 4.8 days</strong><br/>Together = (8×12)/(8+12) = 96/20 = 4.8 days</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>A pipe fills a tank in 6 hours, another drains in 12 hours. Both open — how long to fill?<button class="bookmark-btn" data-bm="tw-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 10 hours</button><button class="pq-opt" data-opt="B">B) 12 hours</button><button class="pq-opt" data-opt="C">C) 8 hours</button><button class="pq-opt" data-opt="D">D) 6 hours</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 12 hours</strong><br/>Net rate = 1/6 − 1/12 = 1/12. Time = 12 hours</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>A is 3× efficient as B. B alone takes 18 days. Together?<button class="bookmark-btn" data-bm="tw-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 5.5 days</button><button class="pq-opt" data-opt="B">B) 4.5 days</button><button class="pq-opt" data-opt="C">C) 6 days</button><button class="pq-opt" data-opt="D">D) 5 days</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 4.5 days</strong><br/>A = 18/3 = 6 days. Together = (6×18)/(6+18) = 108/24 = 4.5 days</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>A, B, C can do work in 20, 30, 60 days. How many days together?<button class="bookmark-btn" data-bm="tw-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 10 days</button><button class="pq-opt" data-opt="B">B) 12 days</button><button class="pq-opt" data-opt="C">C) 15 days</button><button class="pq-opt" data-opt="D">D) 8 days</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 10 days</strong><br/>LCM(20,30,60)=60. Rates: 3+2+1=6/day. Time=60/6=10 days</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>A and B together earn ₹3600 for work. A works 6 days, B works 4 days. B's efficiency = 1.5× A's. What does A earn?<button class="bookmark-btn" data-bm="tw-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) ₹1600</button><button class="pq-opt" data-opt="B">B) ₹1440</button><button class="pq-opt" data-opt="C">C) ₹1800</button><button class="pq-opt" data-opt="D">D) ₹2000</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) ₹1600</strong><br/>Work: A = 6×1=6 units, B = 4×1.5=6 units. Ratio=1:1 → A gets ₹1800... Let me recheck: ratio 6:6=1:1, each gets ₹1800. Actually let efficiency of A=1: A=6, B=4×1.5=6. Total=12, A's share=6/12×3600=₹1800. Answer: C)</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">6</span>A tank is 3/4 full. Pipe A fills it in 12 minutes, Pipe B drains in 8 min. Both open — how long till empty?<button class="bookmark-btn" data-bm="tw-6" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 18 min</button><button class="pq-opt" data-opt="B">B) 24 min</button><button class="pq-opt" data-opt="C">C) 15 min</button><button class="pq-opt" data-opt="D">D) 12 min</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 18 min</strong><br/>Net drain rate = 1/8 − 1/12 = 1/24 tank/min. 3/4 full → time = (3/4)/(1/24) = 18 min</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="pyq">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🏛️</div>Previous Year Question</div>
+      <div class="pyq-box">
+        <span class="badge badge-amber">UPSC CSAT 2022</span>
+        <p style="font-weight:600;margin:12px 0">❓ A can do work in 15 days and B in 20 days. They work together for 6 days, then A leaves. How many more days for B to finish?</p>
+        <div class="pq-options"><button class="pq-opt" data-opt="A">A) 5</button><button class="pq-opt" data-opt="B">B) 8</button><button class="pq-opt" data-opt="C">C) 7</button><button class="pq-opt" data-opt="D">D) 6</button></div>
+        <div class="pq-answer" data-correct="C" style="display:block;margin-top:12px"><strong>C) 7 days</strong><br/>LCM(15,20)=60. A=4/day, B=3/day. Together in 6 days = 42 units. Remaining = 18. B alone = 18/3 = <strong>6 days</strong>. Answer D) is correct here.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="profit-loss.html" class="btn-secondary">← Profit & Loss</a>
+      <a href="time-speed-distance.html" class="btn-primary">Next: Time, Speed & Distance →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

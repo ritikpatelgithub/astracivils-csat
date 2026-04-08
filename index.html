@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSAT Master — UPSC Prelims Paper II Practice Platform</title>
+  <meta name="description" content="Master CSAT (UPSC Prelims Paper II) with concept notes, solved examples, PYQs, timed quizzes, and progress tracking. The most comprehensive CSAT practice platform."/>
+  <meta name="keywords" content="CSAT, UPSC Prelims Paper II, aptitude, reasoning, data interpretation, reading comprehension, decision making"/>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- ════════════ NAVBAR ════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">📐</div>
+      <span>CSAT Master</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#subjects" class="nav-link">Subjects</a>
+      <a href="quiz/index.html" class="nav-link">Quizzes</a>
+      <a href="dashboard/index.html" class="nav-link">Dashboard</a>
+      <a href="#features" class="nav-link">Features</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="search-btn" aria-label="Search" title="Ctrl+K">🔍</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <a href="quiz/index.html" class="btn-primary nav-cta">Start Practice →</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#subjects" class="nav-link">📚 Subjects</a>
+  <a href="quiz/index.html" class="nav-link">📝 Quizzes</a>
+  <a href="dashboard/index.html" class="nav-link">📊 Dashboard</a>
+  <a href="#features" class="nav-link">⚡ Features</a>
+  <a href="quiz/index.html" class="btn-primary" style="margin-top:8px;justify-content:center">Start Practice →</a>
+</div>
+
+<!-- ════════════ SEARCH OVERLAY ════════════ -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span style="font-size:1.2rem;color:var(--text-muted)">🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search topics, concepts, questions…" autocomplete="off" />
+      <button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <!-- Grid pattern -->
+    <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.04" xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" stroke-width="1"/>
+      </pattern></defs>
+      <rect width="100%" height="100%" fill="url(#grid)"/>
+    </svg>
+  </div>
+
+  <div class="container" style="width:100%">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center">
+      <div class="hero-content">
+        <div class="hero-tag">
+          🎯 UPSC CSAT Paper II — 2026
+        </div>
+        <h1 class="hero-title">
+          Master <span class="text-gradient">CSAT for UPSC</span><br/>
+          with Practice & Speed
+        </h1>
+        <p class="hero-desc">
+          The most comprehensive CSAT practice platform. Learn concepts, solve PYQs, take timed mock tests, and track your performance — all in one place.
+        </p>
+        <div class="hero-cta">
+          <a href="#subjects" class="btn-primary btn-lg">Start Learning 🚀</a>
+          <a href="quiz/index.html" class="btn-secondary btn-lg">Take Mock Test 📝</a>
+          <button class="btn-secondary btn-lg hidden" id="resumeBtn">▶️ Resume Practice</button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num" data-count="17" data-suffix="+">0+</div>
+            <div class="hero-stat-label">Topics Covered</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-count="200" data-suffix="+">0+</div>
+            <div class="hero-stat-label">Practice Questions</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-count="50" data-suffix="+">0+</div>
+            <div class="hero-stat-label">PYQs with Solutions</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-count="5" data-suffix=" Tests">0</div>
+            <div class="hero-stat-label">Full Mock Tests</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero visual -->
+      <div class="hero-visual" style="position:relative;width:340px;height:380px" id="heroVisual">
+        <div style="width:280px;height:320px;background:var(--grad-primary);border-radius:28px;opacity:.08;position:absolute;top:30px;left:30px"></div>
+        <!-- Main card -->
+        <div class="card-glass" style="width:280px;padding:24px;position:absolute;top:20px;left:20px;z-index:2">
+          <div style="font-weight:700;font-family:'Poppins',sans-serif;margin-bottom:16px;font-size:1rem">📊 Your Progress</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px">
+                <span>Quantitative Aptitude</span><span style="color:var(--blue);font-weight:700">72%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px">
+                <span>Logical Reasoning</span><span style="color:var(--violet);font-weight:700">58%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:58%;background:var(--grad-dark)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px">
+                <span>Reading Comprehension</span><span style="color:var(--success);font-weight:700">85%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:85%;background:linear-gradient(90deg,#10B981,#059669)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Float cards -->
+        <div class="float-card" style="top:-10px;right:-10px;font-size:.82rem">
+          <span>✅</span> 12 Topics Done
+        </div>
+        <div class="float-card" style="bottom:20px;right:-20px;font-size:.82rem">
+          <span>⏱️</span> 28 min avg
+        </div>
+        <div class="float-card" style="bottom:-10px;left:0;font-size:.82rem">
+          <span>🎯</span> 76% accuracy
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FEATURES ════════════ -->
+<section class="section" id="features" style="background:var(--surface)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">⚡ Platform Features</div>
+      <h2 class="heading-lg section-title">Everything You Need to <span class="text-gradient">Crack CSAT</span></h2>
+      <p class="section-desc">A complete ecosystem designed for CSAT success — from concept to exam day.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="feature-card fade-up">
+        <div class="feature-icon icon-blue">📚</div>
+        <div class="feature-title">Structured Content</div>
+        <p class="feature-desc">Every topic includes concept, formula, solved examples, tricks, and PYQs — in a clean step-by-step format.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon icon-violet">📝</div>
+        <div class="feature-title">Timed Mock Tests</div>
+        <p class="feature-desc">Full-length CSAT simulations with timer, instant feedback, detailed score analysis, and topic-wise breakdowns.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon icon-green">📊</div>
+        <div class="feature-title">Progress Tracking</div>
+        <p class="feature-desc">Track quiz scores, accuracy, time spent, and topic completion. Identify weak areas with your personal dashboard.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon icon-amber">⭐</div>
+        <div class="feature-title">Bookmark Questions</div>
+        <p class="feature-desc">Save important or tricky questions for later revision. Build your personal "must-review" collection.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon icon-cyan">🔍</div>
+        <div class="feature-title">Smart Search</div>
+        <p class="feature-desc">Instantly find any topic, concept, or question type with Ctrl+K. Filter by subject or difficulty.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon icon-red">⚡</div>
+        <div class="feature-title">Tricks & Shortcuts</div>
+        <p class="feature-desc">Learn exam-proven shortcuts to solve questions in 30 seconds. Speed up your CSAT performance dramatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ SUBJECTS ════════════ -->
+<section class="section" id="subjects">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">📚 CSAT Syllabus</div>
+      <h2 class="heading-lg section-title">Complete <span class="text-gradient">Topic Coverage</span></h2>
+      <p class="section-desc">All CSAT Paper II topics — structured, simplified, and practice-ready.</p>
+    </div>
+
+    <!-- Quantitative Aptitude -->
+    <div style="margin-bottom:48px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+        <div style="width:40px;height:40px;border-radius:12px;background:rgba(79,110,247,.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem">🔢</div>
+        <div>
+          <h3 style="font-size:1.2rem;font-weight:700">Quantitative Aptitude</h3>
+          <p style="font-size:.85rem;color:var(--text-muted)">8 topics • Numbers, percentages, ratios, profit, time, interest</p>
+        </div>
+        <a href="quant/index.html" class="btn-secondary btn-sm" style="margin-left:auto">View All →</a>
+      </div>
+      <div class="grid-4">
+        <a href="quant/number-system.html" class="topic-card fade-up" data-topic="number-system">
+          <div class="topic-card-icon icon-blue">🔢</div>
+          <div class="topic-card-title">Number System</div>
+          <div class="topic-card-desc">LCM, HCF, divisibility, primes, remainders</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion" id="tc-ns"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-blue">6 Qs</span>
+          </div>
+        </a>
+        <a href="quant/percentage.html" class="topic-card fade-up" data-topic="percentage">
+          <div class="topic-card-icon icon-blue">📊</div>
+          <div class="topic-card-title">Percentage</div>
+          <div class="topic-card-desc">% change, successive %, fraction conversion</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-blue">6 Qs</span>
+          </div>
+        </a>
+        <a href="quant/ratio-proportion.html" class="topic-card fade-up" data-topic="ratio-proportion">
+          <div class="topic-card-icon icon-blue">⚖️</div>
+          <div class="topic-card-title">Ratio & Proportion</div>
+          <div class="topic-card-desc">Ratios, mixtures, proportional sharing</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-blue">5 Qs</span>
+          </div>
+        </a>
+        <a href="quant/profit-loss.html" class="topic-card fade-up" data-topic="profit-loss">
+          <div class="topic-card-icon icon-blue">💰</div>
+          <div class="topic-card-title">Profit & Loss</div>
+          <div class="topic-card-desc">Cost price, SP, discount, marked price</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-blue">5 Qs</span>
+          </div>
+        </a>
+        <a href="quant/time-work.html" class="topic-card fade-up" data-topic="time-work">
+          <div class="topic-card-icon icon-blue">⏱️</div>
+          <div class="topic-card-title">Time & Work</div>
+          <div class="topic-card-desc">Pipes, cisterns, work efficiency</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-blue">6 Qs</span>
+          </div>
+        </a>
+        <a href="quant/time-speed-distance.html" class="topic-card fade-up" data-topic="time-speed-distance">
+          <div class="topic-card-icon icon-blue">🚀</div>
+          <div class="topic-card-title">Time, Speed & Distance</div>
+          <div class="topic-card-desc">Trains, boats, relative speed</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-blue">6 Qs</span>
+          </div>
+        </a>
+        <a href="quant/interest.html" class="topic-card fade-up" data-topic="interest">
+          <div class="topic-card-icon icon-blue">🏦</div>
+          <div class="topic-card-title">Simple & Compound Interest</div>
+          <div class="topic-card-desc">SI, CI, difference formulas</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-blue">5 Qs</span>
+          </div>
+        </a>
+        <a href="quant/averages.html" class="topic-card fade-up" data-topic="averages">
+          <div class="topic-card-icon icon-blue">📐</div>
+          <div class="topic-card-title">Averages</div>
+          <div class="topic-card-desc">Mean, weighted average, age problems</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-blue">5 Qs</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Logical Reasoning -->
+    <div style="margin-bottom:48px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+        <div style="width:40px;height:40px;border-radius:12px;background:rgba(124,58,237,.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem">🧠</div>
+        <div>
+          <h3 style="font-size:1.2rem;font-weight:700">Logical Reasoning</h3>
+          <p style="font-size:.85rem;color:var(--text-muted)">5 topics • Coding, blood relations, directions, syllogism, puzzles</p>
+        </div>
+        <a href="reasoning/index.html" class="btn-secondary btn-sm" style="margin-left:auto">View All →</a>
+      </div>
+      <div class="grid-4">
+        <a href="reasoning/coding-decoding.html" class="topic-card fade-up" data-topic="coding-decoding">
+          <div class="topic-card-icon icon-violet">🔐</div>
+          <div class="topic-card-title">Coding-Decoding</div>
+          <div class="topic-card-desc">Letter codes, number codes, pattern logic</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-violet">6 Qs</span>
+          </div>
+        </a>
+        <a href="reasoning/blood-relations.html" class="topic-card fade-up" data-topic="blood-relations">
+          <div class="topic-card-icon icon-violet">👨‍👩‍👧</div>
+          <div class="topic-card-title">Blood Relations</div>
+          <div class="topic-card-desc">Family tree, generation problems</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-violet">6 Qs</span>
+          </div>
+        </a>
+        <a href="reasoning/direction-sense.html" class="topic-card fade-up" data-topic="direction-sense">
+          <div class="topic-card-icon icon-violet">🧭</div>
+          <div class="topic-card-title">Direction Sense</div>
+          <div class="topic-card-desc">Cardinal directions, turns, distance</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-violet">5 Qs</span>
+          </div>
+        </a>
+        <a href="reasoning/syllogism.html" class="topic-card fade-up" data-topic="syllogism">
+          <div class="topic-card-icon icon-violet">🎯</div>
+          <div class="topic-card-title">Syllogism</div>
+          <div class="topic-card-desc">Venn diagrams, conclusions, premises</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-violet">6 Qs</span>
+          </div>
+        </a>
+        <a href="reasoning/puzzles.html" class="topic-card fade-up" data-topic="puzzles">
+          <div class="topic-card-icon icon-violet">🧩</div>
+          <div class="topic-card-title">Puzzles & Seating</div>
+          <div class="topic-card-desc">Arrangement, sequencing, grid problems</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-violet">5 Qs</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Analytical Reasoning -->
+    <div style="margin-bottom:48px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+        <div style="width:40px;height:40px;border-radius:12px;background:rgba(16,185,129,.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem">📈</div>
+        <div>
+          <h3 style="font-size:1.2rem;font-weight:700">Analytical Reasoning</h3>
+          <p style="font-size:.85rem;color:var(--text-muted)">2 topics • Data interpretation & data sufficiency</p>
+        </div>
+        <a href="analytical/index.html" class="btn-secondary btn-sm" style="margin-left:auto">View All →</a>
+      </div>
+      <div class="grid-4">
+        <a href="analytical/data-interpretation.html" class="topic-card fade-up" data-topic="data-interpretation">
+          <div class="topic-card-icon icon-green">📈</div>
+          <div class="topic-card-title">Data Interpretation</div>
+          <div class="topic-card-desc">Tables, bar graphs, line charts, pie charts</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-green">8 Qs</span>
+          </div>
+        </a>
+        <a href="analytical/data-sufficiency.html" class="topic-card fade-up" data-topic="data-sufficiency">
+          <div class="topic-card-icon icon-green">✅</div>
+          <div class="topic-card-title">Data Sufficiency</div>
+          <div class="topic-card-desc">Statement-question analysis, sufficiency check</div>
+          <div class="topic-card-footer">
+            <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+            <span class="badge badge-green">6 Qs</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- RC + Decision Making -->
+    <div style="margin-bottom:48px">
+      <div class="grid-2">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+            <div style="width:40px;height:40px;border-radius:12px;background:rgba(245,158,11,.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem">📖</div>
+            <div>
+              <h3 style="font-size:1.2rem;font-weight:700">Reading Comprehension</h3>
+              <p style="font-size:.85rem;color:var(--text-muted)">Passages, inference, main idea, tone</p>
+            </div>
+          </div>
+          <a href="rc/index.html" class="topic-card fade-up" style="display:block" data-topic="reading-comprehension">
+            <div class="topic-card-icon icon-amber">📖</div>
+            <div class="topic-card-title">Reading Comprehension</div>
+            <div class="topic-card-desc">UPSC-style passages, answering techniques, inference questions, vocabulary in context</div>
+            <div class="topic-card-footer">
+              <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+              <span class="badge badge-amber">10 Qs</span>
+            </div>
+          </a>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+            <div style="width:40px;height:40px;border-radius:12px;background:rgba(239,68,68,.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem">⚖️</div>
+            <div>
+              <h3 style="font-size:1.2rem;font-weight:700">Decision Making</h3>
+              <p style="font-size:.85rem;color:var(--text-muted)">Ethical situations, administrative problems</p>
+            </div>
+          </div>
+          <a href="decision/index.html" class="topic-card fade-up" style="display:block" data-topic="decision-making">
+            <div class="topic-card-icon icon-red">⚖️</div>
+            <div class="topic-card-title">Decision Making</div>
+            <div class="topic-card-desc">Ethical decision questions, situational problems, administrative scenarios, best response selection</div>
+            <div class="topic-card-footer">
+              <span class="topic-completion"><span class="topic-check">○</span> 0% done</span>
+              <span class="badge badge-red">8 Qs</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════ QUICK QUIZ CTA ════════════ -->
+<section class="section" style="background:var(--grad-primary);position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\"><defs><pattern id=\"p\" width=\"40\" height=\"40\" patternUnits=\"userSpaceOnUse\"><circle cx=\"20\" cy=\"20\" r=\"1\" fill=\"white\" opacity=\".2\"/></pattern></defs><rect width=\"100%25\" height=\"100%25\" fill=\"url(%23p)\"/></svg>')"></div>
+  <div class="container" style="position:relative;text-align:center;color:white">
+    <div style="font-size:3rem;margin-bottom:16px">📝</div>
+    <h2 class="heading-lg fade-up" style="color:white;margin-bottom:12px">Ready to Test Yourself?</h2>
+    <p class="fade-up" style="color:rgba(255,255,255,.8);font-size:1.05rem;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto">
+      Take a full-length CSAT mock test. 80 questions. 2 hours. Real exam simulation.
+    </p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap" class="fade-up">
+      <a href="quiz/mock-test.html" style="display:inline-flex;align-items:center;gap:8px;padding:15px 36px;border-radius:9999px;background:white;color:var(--blue);font-weight:700;font-size:1.05rem;transition:.25s;box-shadow:0 4px 20px rgba(0,0,0,.2)">
+        🕐 Start Mock Test
+      </a>
+      <a href="quiz/index.html" style="display:inline-flex;align-items:center;gap:8px;padding:15px 36px;border-radius:9999px;background:rgba(255,255,255,.15);color:white;font-weight:700;font-size:1.05rem;border:2px solid rgba(255,255,255,.4);transition:.25s">
+        📚 Topic-wise Quiz
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ HOW IT WORKS ════════════ -->
+<section class="section" style="background:var(--surface)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">🗺️ Learning Path</div>
+      <h2 class="heading-lg section-title">How to Use <span class="text-gradient">CSAT Master</span></h2>
+    </div>
+    <div class="grid-4">
+      <div class="fade-up" style="text-align:center">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--grad-primary);color:white;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 24px rgba(79,110,247,.35)">1</div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px">Pick a Topic</h3>
+        <p style="font-size:.88rem;color:var(--text-secondary)">Choose any topic from the CSAT syllabus — Quant, Reasoning, RC, or Decision Making.</p>
+      </div>
+      <div class="fade-up" style="text-align:center">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--grad-primary);color:white;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 24px rgba(79,110,247,.35)">2</div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px">Learn the Concept</h3>
+        <p style="font-size:.88rem;color:var(--text-secondary)">Read the brief concept, formula, and study a solved example with step-by-step logic.</p>
+      </div>
+      <div class="fade-up" style="text-align:center">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--grad-primary);color:white;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 24px rgba(79,110,247,.35)">3</div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px">Practice Questions</h3>
+        <p style="font-size:.88rem;color:var(--text-secondary)">Solve topic-wise practice questions and PYQs. Check instant answers and explanations.</p>
+      </div>
+      <div class="fade-up" style="text-align:center">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--grad-primary);color:white;font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 24px rgba(79,110,247,.35)">4</div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px">Track & Improve</h3>
+        <p style="font-size:.88rem;color:var(--text-secondary)">View your dashboard, identify weak topics, and take mock tests to measure real progress.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="nav-logo" style="margin-bottom:16px">
+          <div class="nav-logo-icon">📐</div>
+          <span style="background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800">CSAT Master</span>
+        </div>
+        <p style="font-size:.9rem;color:var(--text-secondary);max-width:260px;line-height:1.7">The most comprehensive free CSAT practice platform for UPSC Prelims Paper II aspirants.</p>
+      </div>
+      <div>
+        <div style="font-weight:700;font-size:.85rem;margin-bottom:16px;text-transform:uppercase;letter-spacing:.06em">Quantitative</div>
+        <div class="footer-links">
+          <a href="quant/number-system.html" class="footer-link">Number System</a>
+          <a href="quant/percentage.html" class="footer-link">Percentage</a>
+          <a href="quant/profit-loss.html" class="footer-link">Profit & Loss</a>
+          <a href="quant/time-work.html" class="footer-link">Time & Work</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:700;font-size:.85rem;margin-bottom:16px;text-transform:uppercase;letter-spacing:.06em">Reasoning</div>
+        <div class="footer-links">
+          <a href="reasoning/coding-decoding.html" class="footer-link">Coding-Decoding</a>
+          <a href="reasoning/blood-relations.html" class="footer-link">Blood Relations</a>
+          <a href="reasoning/syllogism.html" class="footer-link">Syllogism</a>
+          <a href="analytical/data-interpretation.html" class="footer-link">Data Interpretation</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:700;font-size:.85rem;margin-bottom:16px;text-transform:uppercase;letter-spacing:.06em">Practice</div>
+        <div class="footer-links">
+          <a href="quiz/index.html" class="footer-link">Topic Quizzes</a>
+          <a href="quiz/mock-test.html" class="footer-link">Mock Test</a>
+          <a href="dashboard/index.html" class="footer-link">Dashboard</a>
+          <a href="rc/index.html" class="footer-link">Reading Comprehension</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CSAT Master. Built for UPSC aspirants.</span>
+      <span>Free forever · No login required · 100% offline capable</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+</body>
+</html>

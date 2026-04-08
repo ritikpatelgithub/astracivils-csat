@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number System — CSAT Master</title>
+  <meta name="description" content="Number System for CSAT UPSC: LCM, HCF, divisibility, remainders, prime numbers with shortcuts, solved examples, and practice questions."/>
+  <link rel="stylesheet" href="../style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="index.html" class="nav-link active">Quantitative</a>
+      <a href="../quiz/index.html" class="nav-link">Quizzes</a>
+      <a href="../dashboard/index.html" class="nav-link">Dashboard</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-btn">🔍</button>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+      <a href="../quiz/index.html" class="btn-primary nav-cta">Start Practice →</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html" class="nav-link">🏠 Home</a>
+  <a href="index.html" class="nav-link">🔢 Quantitative</a>
+  <a href="../quiz/index.html" class="nav-link">📝 Quizzes</a>
+  <a href="../dashboard/index.html" class="nav-link">📊 Dashboard</a>
+</div>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search topics…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div>
+</div>
+
+<!-- TOPIC HEADER -->
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a>
+      <span style="color:var(--text-muted)">›</span>
+      <a href="index.html" style="color:var(--text-muted);font-size:.875rem">Quantitative Aptitude</a>
+      <span style="color:var(--text-muted)">›</span>
+      <span style="color:var(--blue);font-size:.875rem;font-weight:600">Number System</span>
+    </div>
+    <div class="topic-badge">🔢 Quantitative Aptitude</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Number <span class="text-gradient">System</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin-bottom:20px">LCM, HCF, divisibility rules, prime factorization, remainders, and unit digit — the mathematical backbone of CSAT.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <span class="badge badge-blue">🔢 Quantitative</span>
+      <span class="badge badge-green">⭐ PYQ Included</span>
+      <span class="badge badge-violet">⚡ Shortcuts</span>
+      <span class="badge badge-amber">📝 6 Practice Qs</span>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="container topic-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#formula" class="sidebar-link"><span class="dot"></span>Formulas</a>
+    <a href="#example" class="sidebar-link"><span class="dot"></span>Solved Example</a>
+    <a href="#tricks" class="sidebar-link"><span class="dot"></span>Tricks & Shortcuts</a>
+    <a href="#practice" class="sidebar-link"><span class="dot"></span>Practice Questions</a>
+    <a href="#pyq" class="sidebar-link"><span class="dot"></span>Previous Year Q</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem" data-topic="number-system" onclick="ProgressTracker.markComplete('number-system')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html?topic=number-system" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <div style="font-size:.82rem;color:var(--text-muted)">Navigate Topics</div>
+    <a href="percentage.html" class="sidebar-link" style="margin-top:4px"><span class="dot"></span>Next: Percentage →</a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- 1. CONCEPT -->
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title">
+        <div class="content-block-icon icon-blue">💡</div>
+        Concept Overview
+      </div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px">
+        The <strong>Number System</strong> deals with the classification, properties, and relationships between numbers. In CSAT, questions test your understanding of LCM, HCF, divisibility rules, remainders, and properties of primes.
+      </p>
+      <div class="grid-2" style="gap:12px">
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:8px;font-size:.9rem">Types of Numbers</div>
+          <ul style="color:var(--text-secondary);font-size:.88rem;line-height:2;padding-left:16px;list-style:disc">
+            <li><strong>Natural:</strong> 1, 2, 3, …</li>
+            <li><strong>Whole:</strong> 0, 1, 2, 3, …</li>
+            <li><strong>Integer:</strong> …−2, −1, 0, 1, 2, …</li>
+            <li><strong>Rational:</strong> p/q, q ≠ 0</li>
+            <li><strong>Prime:</strong> Divisible only by 1 and itself</li>
+          </ul>
+        </div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:8px;font-size:.9rem">Divisibility Rules</div>
+          <ul style="color:var(--text-secondary);font-size:.88rem;line-height:2;padding-left:16px;list-style:disc">
+            <li><strong>÷2:</strong> Last digit even</li>
+            <li><strong>÷3:</strong> Sum of digits ÷ 3</li>
+            <li><strong>÷4:</strong> Last 2 digits ÷ 4</li>
+            <li><strong>÷5:</strong> Ends in 0 or 5</li>
+            <li><strong>÷9:</strong> Sum of digits ÷ 9</li>
+            <li><strong>÷11:</strong> Alternate digit sum difference ÷ 11</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. FORMULAS -->
+    <div class="content-block fade-up" id="formula">
+      <div class="content-block-title">
+        <div class="content-block-icon icon-violet">📐</div>
+        Key Formulas
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="formula-box">
+          <strong>LCM × HCF = Product of two numbers</strong><br/>
+          LCM(a,b) × HCF(a,b) = a × b
+        </div>
+        <div class="formula-box">
+          <strong>HCF by Euclidean Algorithm:</strong><br/>
+          HCF(a, b) = HCF(b, a mod b) → until remainder = 0
+        </div>
+        <div class="formula-box">
+          <strong>Number of factors of N = a<sup>p</sup> × b<sup>q</sup> × …</strong><br/>
+          Total factors = (p+1)(q+1)…
+        </div>
+        <div class="formula-box">
+          <strong>Sum of factors = [(a<sup>p+1</sup>−1)/(a−1)] × [(b<sup>q+1</sup>−1)/(b−1)]</strong>
+        </div>
+        <div class="formula-box">
+          <strong>Remainder Theorem (Fermat's):</strong><br/>
+          For prime p, aᵖ ≡ a (mod p)
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. SOLVED EXAMPLE -->
+    <div class="content-block fade-up" id="example">
+      <div class="content-block-title">
+        <div class="content-block-icon icon-green">📋</div>
+        Solved Example
+      </div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);margin-bottom:16px">
+        <p style="font-weight:600;margin-bottom:16px">❓ <em>Find the LCM and HCF of 36 and 48.</em></p>
+        <div class="step-box"><strong>Step 1 — Prime factorization:</strong><br/>36 = 2² × 3² &nbsp;&nbsp; 48 = 2⁴ × 3</div>
+        <div class="step-box"><strong>Step 2 — HCF</strong> (lowest powers of common primes):<br/>HCF = 2² × 3¹ = 4 × 3 = <strong>12</strong></div>
+        <div class="step-box"><strong>Step 3 — LCM</strong> (highest powers of all primes):<br/>LCM = 2⁴ × 3² = 16 × 9 = <strong>144</strong></div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>Verification:</strong> LCM × HCF = 144 × 12 = 1728 = 36 × 48 ✅</div>
+      </div>
+
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border)">
+        <p style="font-weight:600;margin-bottom:16px">❓ <em>What is the remainder when 2¹⁰⁰ is divided by 7?</em></p>
+        <div class="step-box"><strong>Step 1 — Pattern of powers of 2 mod 7:</strong><br/>2¹=2, 2²=4, 2³=1 (mod 7) → cycle of 3</div>
+        <div class="step-box"><strong>Step 2:</strong> 100 = 33×3 + 1, so 2¹⁰⁰ ≡ 2¹ ≡ <strong>2</strong> (mod 7)</div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>Answer: Remainder = 2</strong></div>
+      </div>
+    </div>
+
+    <!-- 4. TRICKS -->
+    <div class="content-block fade-up" id="tricks">
+      <div class="content-block-title">
+        <div class="content-block-icon icon-amber">⚡</div>
+        Tricks & Shortcuts
+      </div>
+      <div class="trick-box" style="margin-bottom:12px">
+        <strong>🚀 Shortcut 1 — Unit digit of powers:</strong><br/>
+        Unit digit of 7ⁿ cycles as: 7, 9, 3, 1 (cycle=4). Find n mod 4, map to cycle.
+      </div>
+      <div class="trick-box" style="margin-bottom:12px">
+        <strong>🚀 Shortcut 2 — Sum of first n natural numbers:</strong><br/>
+        Sum = n(n+1)/2 &nbsp;&nbsp; Sum of squares = n(n+1)(2n+1)/6 &nbsp;&nbsp; Sum of cubes = [n(n+1)/2]²
+      </div>
+      <div class="trick-box" style="margin-bottom:12px">
+        <strong>🚀 Shortcut 3 — Quick HCF for 2 numbers:</strong><br/>
+        Subtract smaller from larger repeatedly, OR use: HCF(a,b) = HCF(a−b, b)
+      </div>
+      <div class="trick-box">
+        <strong>🚀 Shortcut 4 — Divisibility by 11:</strong><br/>
+        (sum of odd-placed digits) − (sum of even-placed digits) divisible by 11.<br/>
+        E.g., 918082: (9+8+8)−(1+0+2) = 25−3 = 22 ✓ divisible by 11
+      </div>
+    </div>
+
+    <!-- 5. PRACTICE QUESTIONS -->
+    <div class="content-block fade-up" id="practice">
+      <div class="content-block-title">
+        <div class="content-block-icon icon-cyan">📝</div>
+        Practice Questions
+        <span class="badge badge-blue" style="margin-left:auto">6 Questions</span>
+      </div>
+      <div class="pq-list">
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>What is the LCM of 12, 15, and 20?
+            <button class="bookmark-btn" data-bm="ns-1" style="margin-left:auto">🔖</button>
+          </div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) 50</button>
+            <button class="pq-opt" data-opt="B">B) 60</button>
+            <button class="pq-opt" data-opt="C">C) 120</button>
+            <button class="pq-opt" data-opt="D">D) 180</button>
+          </div>
+          <div class="pq-answer" data-correct="B"><strong>Answer: B) 60</strong><br/>12=2²×3, 15=3×5, 20=2²×5. LCM = 2²×3×5 = 60</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>The HCF of two numbers is 11 and their LCM is 385. If one number is 55, find the other.
+            <button class="bookmark-btn" data-bm="ns-2" style="margin-left:auto">🔖</button>
+          </div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) 7</button>
+            <button class="pq-opt" data-opt="B">B) 77</button>
+            <button class="pq-opt" data-opt="C">C) 70</button>
+            <button class="pq-opt" data-opt="D">D) 44</button>
+          </div>
+          <div class="pq-answer" data-correct="B"><strong>Answer: B) 77</strong><br/>Other number = (HCF × LCM) / given = (11 × 385) / 55 = 4235/55 = 77</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>What is the unit digit of 7⁵³?
+            <button class="bookmark-btn" data-bm="ns-3" style="margin-left:auto">🔖</button>
+          </div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) 1</button>
+            <button class="pq-opt" data-opt="B">B) 3</button>
+            <button class="pq-opt" data-opt="C">C) 7</button>
+            <button class="pq-opt" data-opt="D">D) 9</button>
+          </div>
+          <div class="pq-answer" data-correct="C"><strong>Answer: C) 7</strong><br/>Unit digit of 7ⁿ cycles: 7,9,3,1 (period 4). 53÷4 = rem 1 → unit digit = 7</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>Find the remainder when 17 × 18 × 19 × 20 is divided by 17.
+            <button class="bookmark-btn" data-bm="ns-4" style="margin-left:auto">🔖</button>
+          </div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) 0</button>
+            <button class="pq-opt" data-opt="B">B) 1</button>
+            <button class="pq-opt" data-opt="C">C) 16</button>
+            <button class="pq-opt" data-opt="D">D) 13</button>
+          </div>
+          <div class="pq-answer" data-correct="A"><strong>Answer: A) 0</strong><br/>17 is a factor of the product (17×18×19×20), so remainder = 0</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>How many factors does 360 have?
+            <button class="bookmark-btn" data-bm="ns-5" style="margin-left:auto">🔖</button>
+          </div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) 20</button>
+            <button class="pq-opt" data-opt="B">B) 24</button>
+            <button class="pq-opt" data-opt="C">C) 18</button>
+            <button class="pq-opt" data-opt="D">D) 30</button>
+          </div>
+          <div class="pq-answer" data-correct="B"><strong>Answer: B) 24</strong><br/>360 = 2³ × 3² × 5¹. Factors = (3+1)(2+1)(1+1) = 4×3×2 = 24</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">6</span>Is 1001 divisible by 7?
+            <button class="bookmark-btn" data-bm="ns-6" style="margin-left:auto">🔖</button>
+          </div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Yes</button>
+            <button class="pq-opt" data-opt="B">B) No</button>
+            <button class="pq-opt" data-opt="C">C) Yes, also by 11</button>
+            <button class="pq-opt" data-opt="D">D) Yes, also by 13</button>
+          </div>
+          <div class="pq-answer" data-correct="D"><strong>Answer: D) Yes, also by 13</strong><br/>1001 = 7 × 11 × 13. So divisible by 7, 11, and 13.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 6. PYQ -->
+    <div class="content-block fade-up" id="pyq">
+      <div class="content-block-title">
+        <div class="content-block-icon icon-amber">🏛️</div>
+        Previous Year Questions (UPSC CSAT)
+      </div>
+
+      <div class="pyq-box" style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span class="badge badge-amber">UPSC CSAT 2023</span>
+          <button class="bookmark-btn" data-bm="pyq-ns-1">🔖</button>
+        </div>
+        <p style="font-weight:600;margin-bottom:12px">❓ The sum of all integers from 1 to 100 that are divisible by 3 or 5, but not by both, is:</p>
+        <div class="pq-options">
+          <button class="pq-opt" data-opt="A">A) 2318</button>
+          <button class="pq-opt" data-opt="B">B) 2468</button>
+          <button class="pq-opt" data-opt="C">C) 2418</button>
+          <button class="pq-opt" data-opt="D">D) 2348</button>
+        </div>
+        <div class="pq-answer" data-correct="C" style="display:block;margin-top:12px">
+          <strong>Answer: C) 2418</strong><br/>
+          <strong>Explanation:</strong> Sum divisible by 3 (1 to 100) = 3+6+…+99 = 3×(1+2+…+33) = 3×561 = 1683.<br/>
+          Sum divisible by 5 = 5+10+…+100 = 5×(1+2+…+20) = 5×210 = 1050.<br/>
+          Sum divisible by 15 = 15+30+…+90 = 15×(1+2+…+6) = 15×21 = 315.<br/>
+          Answer = 1683 + 1050 − 2×315 = 2733 − 630 = 2418 ✓
+        </div>
+      </div>
+
+      <div class="pyq-box">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span class="badge badge-amber">UPSC CSAT 2022</span>
+          <button class="bookmark-btn" data-bm="pyq-ns-2">🔖</button>
+        </div>
+        <p style="font-weight:600;margin-bottom:12px">❓ A number when divided by 6, 7, 8, 9, 10 leaves remainder 1 each time. The smallest such number is:</p>
+        <div class="pq-options">
+          <button class="pq-opt" data-opt="A">A) 2521</button>
+          <button class="pq-opt" data-opt="B">B) 2521</button>
+          <button class="pq-opt" data-opt="C">C) 5041</button>
+          <button class="pq-opt" data-opt="D">D) 1261</button>
+        </div>
+        <div class="pq-answer" data-correct="A" style="display:block;margin-top:12px">
+          <strong>Answer: A) 2521</strong><br/>
+          <strong>Explanation:</strong> Required number = LCM(6,7,8,9,10) + 1.<br/>
+          LCM(6,7,8,9,10) = 2520. So number = 2520 + 1 = <strong>2521</strong>.
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="index.html" class="btn-secondary">← Back to Quantitative</a>
+      <a href="percentage.html" class="btn-primary">Next: Percentage →</a>
+    </div>
+
+  </main>
+</div>
+
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Back to Home</a></div></div></footer>
+</body>
+</html>

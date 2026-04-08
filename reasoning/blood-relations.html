@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Blood Relations — CSAT Master</title>
+  <meta name="description" content="Blood Relations for CSAT UPSC: family tree method, generational relationships, maternal vs paternal with PYQs."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner"><a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a><div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Reasoning</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div><div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span>›</span><a href="index.html" style="color:var(--text-muted);font-size:.875rem">Logical Reasoning</a><span>›</span><span style="color:var(--violet);font-size:.875rem;font-weight:600">Blood Relations</span></div>
+    <div class="topic-badge" style="background:rgba(124,58,237,.12);color:var(--violet)">👨‍👩‍👧 Logical Reasoning</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Blood <span class="text-gradient">Relations</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin-bottom:20px">Family trees, generational depth, coded relations — draw a diagram first, always! That's the secret.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-violet">🧠 Logical</span><span class="badge badge-green">⭐ PYQ Included</span><span class="badge badge-amber">📝 6 Practice Qs</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#tree" class="sidebar-link"><span class="dot"></span>Family Tree Chart</a>
+    <a href="#example" class="sidebar-link"><span class="dot"></span>Solved Example</a>
+    <a href="#tricks" class="sidebar-link"><span class="dot"></span>Tricks</a>
+    <a href="#practice" class="sidebar-link"><span class="dot"></span>Practice Questions</a>
+    <a href="#pyq" class="sidebar-link"><span class="dot"></span>PYQ</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem;background:var(--violet)" onclick="ProgressTracker.markComplete('blood-relations')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <a href="coding-decoding.html" class="sidebar-link"><span class="dot"></span>← Coding-Decoding</a>
+    <a href="direction-sense.html" class="sidebar-link"><span class="dot"></span>Next: Direction →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">💡</div>Concept Overview</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px"><strong>Blood Relations</strong> tests your ability to establish the familial relationship between two people based on given clues. Always start by drawing a family tree — it makes complex clues visual and easy to trace.</p>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+        <strong style="display:block;margin-bottom:10px">Important Relationship Terms:</strong>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.88rem;color:var(--text-secondary)">
+          <span>Father's/Mother's son = Brother</span><span>Father's/Mother's daughter = Sister</span>
+          <span>Father's father = Grandfather</span><span>Mother's father = Maternal grandfather</span>
+          <span>Brother's son = Nephew</span><span>Brother's daughter = Niece</span>
+          <span>Sister's husband = Brother-in-law</span><span>Wife's/Husband's sister = Sister-in-law</span>
+          <span>Son's wife = Daughter-in-law</span><span>Daughter's husband = Son-in-law</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="tree">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">🌳</div>Family Tree Method</div>
+      <p style="color:var(--text-secondary);margin-bottom:16px">Always draw the family tree before solving. Use these symbols:</p>
+      <div style="background:var(--grad-subtle);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);font-family:'Courier New',monospace;font-size:.9rem">
+        <div style="text-align:center;line-height:2">
+          <div>Grandfather — Grandmother</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|</div>
+          <div>&nbsp;&nbsp;Father □ ——— Mother ○</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|</div>
+          <div>&nbsp;&nbsp;&nbsp;Son □&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Daughter ○</div>
+          <div style="margin-top:12px;font-family:'Inter',sans-serif;font-size:.82rem;color:var(--text-muted)">□ = Male &nbsp;&nbsp;&nbsp; ○ = Female &nbsp;&nbsp;&nbsp; — = Married &nbsp;&nbsp;&nbsp; | = Child</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="example">
+      <div class="content-block-title"><div class="content-block-icon icon-green">📋</div>Solved Example</div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border)">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>"A is the mother of B. B is the brother of C. D is the husband of C. How is A related to D?"</em></p>
+        <div class="step-box"><strong>Build tree:</strong> A (mother) → B (son), C (daughter). D is C's husband.</div>
+        <div class="step-box"><strong>Relationship:</strong> A is C's mother. D is C's husband. So A is D's <strong>mother-in-law</strong>.</div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>Answer: A is Mother-in-Law of D</strong></div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="tricks">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">⚡</div>Tricks</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Always draw the tree!</strong> Even if it takes 30 seconds, it prevents errors on complex multi-generation problems.</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Only son of X = X's son (X has one son)</strong>. "Only child" often signals generation tracing.</div>
+      <div class="trick-box"><strong>🚀 "A introduces B as the son of the daughter of my father":</strong> Daughter of my father = my sister. Son of my sister = my nephew. So B = A's nephew.</div>
+    </div>
+
+    <div class="content-block fade-up" id="practice">
+      <div class="content-block-title"><div class="content-block-icon icon-cyan">📝</div>Practice Questions<span class="badge badge-violet" style="margin-left:auto">6 Questions</span></div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>Pointing to a person, a man says "He is the son of the only son of my grandfather." How is that person related to the man?<button class="bookmark-btn" data-bm="br-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Brother</button><button class="pq-opt" data-opt="B">B) Uncle</button><button class="pq-opt" data-opt="C">C) Nephew</button><button class="pq-opt" data-opt="D">D) Cousin</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) Brother</strong><br/>Only son of grandfather = the man's father. Son of the man's father = brother.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>A woman says "This girl's mother is the only daughter of my mother." How is the girl related to the woman?<button class="bookmark-btn" data-bm="br-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Niece</button><button class="pq-opt" data-opt="B">B) Daughter</button><button class="pq-opt" data-opt="C">C) Sister</button><button class="pq-opt" data-opt="D">D) Granddaughter</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) Daughter</strong><br/>Only daughter of my mother = me (the woman). Girl's mother = the woman herself. So the girl is the woman's daughter.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>If A is B's sister, C is B's mother, D is C's father, E is D's mother — How is A related to D?<button class="bookmark-btn" data-bm="br-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Great-granddaughter</button><button class="pq-opt" data-opt="B">B) Granddaughter</button><button class="pq-opt" data-opt="C">C) Daughter</button><button class="pq-opt" data-opt="D">D) Grandniece</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) Granddaughter</strong><br/>D is C's father. C is B's mother. A is B's sister → A and B are children of C → A is C's daughter → A is D's granddaughter.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>X says to Y "Your mother's husband's sister is my mother." How is X related to Y?<button class="bookmark-btn" data-bm="br-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Cousin</button><button class="pq-opt" data-opt="B">B) Nephew</button><button class="pq-opt" data-opt="C">C) Brother</button><button class="pq-opt" data-opt="D">D) Uncle</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) Cousin</strong><br/>Y's mother's husband = Y's father. Y's father's sister = Y's aunt. Y's aunt is X's mother → X is Y's cousin (aunt's child).</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>In a photo, a man says "That is my son's wife's daughter's father." Who is the man pointing to?<button class="bookmark-btn" data-bm="br-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Son-in-law</button><button class="pq-opt" data-opt="B">B) Son</button><button class="pq-opt" data-opt="C">C) Brother</button><button class="pq-opt" data-opt="D">D) Grandson</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) Son</strong><br/>Son's wife's daughter = granddaughter. Granddaughter's father = son. So man is pointing to his own son.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">6</span>P is Q's brother. R is Q's mother. S is R's father. T is S's mother. How is P related to T?<button class="bookmark-btn" data-bm="br-6" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) Great-grandson</button><button class="pq-opt" data-opt="B">B) Grandson</button><button class="pq-opt" data-opt="C">C) Great-great-grandson</button><button class="pq-opt" data-opt="D">D) Son</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) Great-grandson</strong><br/>T→S (great-grandparent→great-grandchild chain): T is S's mother, S is R's father (so S is T's son), R is Q's mother (R is S's child), P is Q's brother (same generation as Q) → P is T's great-grandson.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="pyq">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🏛️</div>Previous Year Question</div>
+      <div class="pyq-box">
+        <span class="badge badge-amber">UPSC CSAT 2022</span>
+        <p style="font-weight:600;margin:12px 0">❓ Amit's father-in-law's only son's wife is Jaya. How is Jaya related to Amit?</p>
+        <div class="pq-options"><button class="pq-opt" data-opt="A">A) Sister</button><button class="pq-opt" data-opt="B">B) Sister-in-law</button><button class="pq-opt" data-opt="C">C) Brother's wife</button><button class="pq-opt" data-opt="D">D) Aunt</button></div>
+        <div class="pq-answer" data-correct="B" style="display:block;margin-top:12px"><strong>B) Sister-in-law</strong><br/>Amit's father-in-law = wife's father. Wife's father's only son = wife's brother (Amit's brother-in-law). His wife = Jaya = Amit's sister-in-law.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="coding-decoding.html" class="btn-secondary">← Coding-Decoding</a>
+      <a href="direction-sense.html" class="btn-primary">Next: Direction Sense →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

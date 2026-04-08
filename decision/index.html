@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Decision Making — CSAT Master</title>
+  <meta name="description" content="Decision Making for CSAT UPSC: ethical dilemmas, administrative scenarios, balanced decision framework with practice questions."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner"><a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a><div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Decision Making</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div><div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div class="topic-badge" style="background:rgba(245,158,11,.12);color:var(--warning)">⚖️ Decision Making</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Decision <span class="text-gradient">Making</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:600px;margin-bottom:20px">Ethical dilemmas, administrative scenarios, welfare vs. procedure — choose the most balanced, lawful, and humane option that addresses the core problem without exceeding authority.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-amber">⚖️ Decision Making</span><span class="badge badge-green">⭐ PYQ Style</span><span class="badge badge-amber">📝 6 Scenarios</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#framework" class="sidebar-link"><span class="dot"></span>Decision Framework</a>
+    <a href="#principles" class="sidebar-link"><span class="dot"></span>Key Principles</a>
+    <a href="#scenarios" class="sidebar-link"><span class="dot"></span>Practice Scenarios</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem" onclick="ProgressTracker.markComplete('decision-making')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Mock Test</a>
+    <div class="divider"></div>
+    <a href="../rc/index.html" class="sidebar-link"><span class="dot"></span>← Reading Comprehension</a>
+    <a href="../quiz/index.html" class="sidebar-link"><span class="dot"></span>Next: Full Mock Test →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">💡</div>Concept Overview</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px"><strong>Decision Making</strong> in CSAT tests your ability as a civil servant to handle real-world situations involving competing priorities: legal compliance, public welfare, official rules, interpersonal sensitivity, and organizational integrity. These are NOT ethics questions — they are practical administrative judgment questions.</p>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+        <strong>UPSC CSAT Decision-Making Scenario Format:</strong>
+        <ul style="padding-left:20px;font-size:.88rem;color:var(--text-secondary);line-height:2;list-style:disc;margin-top:8px">
+          <li>A problem statement describing a real situation</li>
+          <li>The role you play (officer, administrator, subordinate)</li>
+          <li>4 options — ranging from extreme to moderate</li>
+          <li>Choose the <strong>most appropriate, balanced, and practical</strong> action</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="framework">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🔑</div>The 5-Point Decision Framework</div>
+      <div class="step-box"><strong>1. Legality:</strong> Does the option follow the law and official procedure? Eliminate clearly illegal actions first.</div>
+      <div class="step-box"><strong>2. Public Interest:</strong> Does it serve the welfare of the people or the government? Public interest often outweighs procedural rigidity in UPSC scenarios.</div>
+      <div class="step-box"><strong>3. Authority:</strong> Is this within your scope of authority? Avoid options that exceed or bypass your position.</div>
+      <div class="step-box"><strong>4. Balance:</strong> Does it balance competing interests? E.g., compassion for individual + integrity of process.</div>
+      <div class="step-box"><strong>5. Proportionality:</strong> Is the response proportionate to the problem? Avoid extreme actions when moderate ones will work.</div>
+    </div>
+
+    <div class="content-block fade-up" id="principles">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">📐</div>Key Principles to Remember</div>
+      <div class="grid-2" style="gap:12px">
+        <div class="trick-box"><strong>✅ Always prefer:</strong><br/>• Consulting superiors when unsure<br/>• Transparent, documented actions<br/>• Immediate relief for urgent issues<br/>• Following due process</div>
+        <div class="trick-box"><strong>❌ Always avoid:</strong><br/>• Vigilante action (bypassing rules)<br/>• Inaction when lives are at risk<br/>• Corruption, even under pressure<br/>• Publicly embarrassing colleagues</div>
+        <div class="trick-box"><strong>⚖️ Golden Rule:</strong><br/>When two correct options exist, pick the one that is <em>least disruptive</em> yet <em>most effective</em>.</div>
+        <div class="trick-box"><strong>🚀 Exam Tip:</strong><br/>Eliminate options that involve: ignoring the problem, immediate punishment without inquiry, taking unilateral extreme action.</div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="scenarios">
+      <div class="content-block-title"><div class="content-block-icon icon-cyan">⚖️</div>Practice Scenarios<span class="badge badge-amber" style="margin-left:auto">6 Scenarios</span></div>
+      <div class="pq-list">
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>You are a district officer. A subordinate informs you that a contractor has submitted inflated bills. Your supervisor seems aware but hasn't acted. What do you do?<button class="bookmark-btn" data-bm="dm-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Immediately write a letter to the Anti-Corruption Bureau and media</button>
+            <button class="pq-opt" data-opt="B">B) Confront the contractor directly and demand he withdraw the bills</button>
+            <button class="pq-opt" data-opt="C">C) Make a written note of findings and report to a higher authority above your supervisor</button>
+            <button class="pq-opt" data-opt="D">D) Ignore the matter, as it is your supervisor's responsibility</button>
+          </div>
+          <div class="pq-answer" data-correct="C"><strong>C) Report to higher authority in writing</strong><br/>This is proportionate, legal, documented, and within your authority. A) is extreme and premature. B) bypasses procedure. D) is inaction, unacceptable.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>A poor family is facing eviction from government land. They claim ignorance of the order. The legal process is complete. As the executing officer, what should you do?<button class="bookmark-btn" data-bm="dm-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Ignore the order, as the family is poor</button>
+            <button class="pq-opt" data-opt="B">B) Execute the order immediately without any assistance to the family</button>
+            <button class="pq-opt" data-opt="C">C) Execute the order, but simultaneously apply for emergency shelter assistance for the family</button>
+            <button class="pq-opt" data-opt="D">D) Stop the order and start a fresh legal process</button>
+          </div>
+          <div class="pq-answer" data-correct="C"><strong>C) Execute order + seek relief for family</strong><br/>Law must be followed, but human dignity is also protected. C balances both. A ignores law. B lacks compassion. D stalls a completed process unnecessarily.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>You are an IAS officer. A politician calls asking you to approve a file that is pending for technical reasons. He hints at consequences if you delay. What should you do?<button class="bookmark-btn" data-bm="dm-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Approve the file to avoid conflict</button>
+            <button class="pq-opt" data-opt="B">B) Decline and tell him you will proceed as per rules; document the call</button>
+            <button class="pq-opt" data-opt="C">C) Complain immediately to the police about the threat</button>
+            <button class="pq-opt" data-opt="D">D) Ask for the request in writing, then comply</button>
+          </div>
+          <div class="pq-answer" data-correct="B"><strong>B) Decline politely, follow rules, document everything</strong><br/>This upholds integrity, creates a paper trail, and is within authority. A is corruption. C is extreme before exhausting official channels. D — asking politician for written request could be misused.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>Your subordinate is consistently late but very efficient at work. Other team members are complaining. What is the best approach?<button class="bookmark-btn" data-bm="dm-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Issue a written warning immediately</button>
+            <button class="pq-opt" data-opt="B">B) Ignore the behavior since his work is excellent</button>
+            <button class="pq-opt" data-opt="C">C) Have a private conversation, understand the reason, issue a formal note if it persists</button>
+            <button class="pq-opt" data-opt="D">D) Publicly address the issue to send a message to all staff</button>
+          </div>
+          <div class="pq-answer" data-correct="C"><strong>C) Private conversation first, then formal note if needed</strong><br/>Proportionate, compassionate, and procedurally correct. Maintains office morale. D embarrasses unnecessarily. A is premature. B ignores team concerns.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>You discover that a key infrastructure project in your district is 60% complete but was approved based on a forged environmental clearance. What should you do?<button class="bookmark-btn" data-bm="dm-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Stop the project immediately and report to environment authority</button>
+            <button class="pq-opt" data-opt="B">B) Allow completion, then pursue inquiry since stopping now wastes public funds</button>
+            <button class="pq-opt" data-opt="C">C) Report to superiors and seek legal guidance before taking any action</button>
+            <button class="pq-opt" data-opt="D">D) Issue a show-cause notice to the contractor and stop further work pending inquiry</button>
+          </div>
+          <div class="pq-answer" data-correct="D"><strong>D) Issue show-cause + pause pending inquiry</strong><br/>Stops ongoing harm, follows due process, preserves legal evidence. A is correct in spirit but C/D are more proportionate. B allows a fraud to continue. C is correct but D ensures immediate action too.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">6</span>You come across a distressed accident victim on duty. Stopping to help will delay an important official meeting. What should you do?<button class="bookmark-btn" data-bm="dm-6" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options">
+            <button class="pq-opt" data-opt="A">A) Continue to the meeting — duty first</button>
+            <button class="pq-opt" data-opt="B">B) Stop, call emergency services, wait for help, then proceed to meeting after informing your office</button>
+            <button class="pq-opt" data-opt="C">C) Ask a bystander to help and proceed</button>
+            <button class="pq-opt" data-opt="D">D) Wait with the victim until full recovery</button>
+          </div>
+          <div class="pq-answer" data-correct="B"><strong>B) Stop, call help, inform office, then proceed</strong><br/>Life > meeting. B is the only option that fulfills both humanitarian duty and professional responsibility. A is inhuman. C abdicates responsibility. D is impractical.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="../rc/index.html" class="btn-secondary">← Reading Comprehension</a>
+      <a href="../quiz/index.html" class="btn-primary">Take Full Mock Test →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

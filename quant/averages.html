@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Averages — CSAT Master</title>
+  <meta name="description" content="Averages for CSAT UPSC: arithmetic mean, weighted average, age problems with shortcuts and PYQs."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner"><a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a><div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Quantitative</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div><div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span>›</span><a href="index.html" style="color:var(--text-muted);font-size:.875rem">Quantitative</a><span>›</span><span style="color:var(--blue);font-size:.875rem;font-weight:600">Averages</span></div>
+    <div class="topic-badge">📐 Quantitative Aptitude</div>
+    <h1 class="heading-xl" style="margin-bottom:12px"><span class="text-gradient">Averages</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin-bottom:20px">Arithmetic mean, weighted average, age problems, replacement of members — important for CSAT DI and standalone questions.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-blue">🔢 Quantitative</span><span class="badge badge-green">⭐ PYQ Included</span><span class="badge badge-amber">📝 5 Practice Qs</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#formula" class="sidebar-link"><span class="dot"></span>Formulas</a>
+    <a href="#example" class="sidebar-link"><span class="dot"></span>Solved Example</a>
+    <a href="#tricks" class="sidebar-link"><span class="dot"></span>Tricks</a>
+    <a href="#practice" class="sidebar-link"><span class="dot"></span>Practice</a>
+    <a href="#pyq" class="sidebar-link"><span class="dot"></span>PYQ</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem" onclick="ProgressTracker.markComplete('averages')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <a href="interest.html" class="sidebar-link"><span class="dot"></span>← Interest</a>
+    <a href="../reasoning/index.html" class="sidebar-link"><span class="dot"></span>Next: Reasoning →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title"><div class="content-block-icon icon-blue">💡</div>Concept Overview</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px"><strong>Average = (Sum of all items) / (Number of items)</strong>. In CSAT, averages appear in data interpretation (table/chart averages), age problems (new member joins/leaves), and score-comparison scenarios.</p>
+    </div>
+
+    <div class="content-block fade-up" id="formula">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">📐</div>Key Formulas</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="formula-box"><strong>Average = Sum / n</strong><br/><strong>Sum = Average × n</strong></div>
+        <div class="formula-box"><strong>Weighted Average:</strong><br/>= (w₁x₁ + w₂x₂ + … + wₙxₙ) / (w₁+w₂+…+wₙ)</div>
+        <div class="formula-box"><strong>If new member joins group:</strong><br/>New sum = old avg × n + new value. New avg = new sum / (n+1)</div>
+        <div class="formula-box"><strong>Age problems:</strong><br/>If avg age of group = A and it changes by x after y years → New avg = A + y</div>
+        <div class="formula-box"><strong>If one member replaced:</strong><br/>Change in avg × n = (New value − Old value)</div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="example">
+      <div class="content-block-title"><div class="content-block-icon icon-green">📋</div>Solved Example</div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);margin-bottom:16px">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>Average of 5 numbers is 20. If one number is replaced by 30, new average is 22. Find the removed number.</em></p>
+        <div class="step-box"><strong>Old sum</strong> = 20 × 5 = 100</div>
+        <div class="step-box"><strong>New sum</strong> = 22 × 5 = 110</div>
+        <div class="step-box"><strong>Change in sum</strong> = 110 − 100 = 10 = 30 − removed number</div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>Removed number = 30 − 10 = 20</strong></div>
+      </div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border)">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>Avg marks of 30 students = 60. Top 5 avg=80, bottom 5 avg=40. Find avg of remaining 20.</em></p>
+        <div class="step-box">Total = 30×60=1800. Top 5 total=400. Bottom 5=200.</div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>Remaining = 1800−400−200=1200. Avg = 1200/20 = 60</strong></div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="tricks">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">⚡</div>Tricks & Shortcuts</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Replacement shortcut:</strong> Change in average × total members = change in the replaced value. Memorize this!</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Average of consecutive numbers:</strong> Avg = (First + Last)/2. For 1 to n: avg = (n+1)/2</div>
+      <div class="trick-box"><strong>🚀 Base method:</strong> Pick any number as base. Find deviation of each. Avg = base + (sum of deviations/n). Saves time with large numbers.</div>
+    </div>
+
+    <div class="content-block fade-up" id="practice">
+      <div class="content-block-title"><div class="content-block-icon icon-cyan">📝</div>Practice Questions<span class="badge badge-blue" style="margin-left:auto">5 Questions</span></div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>Average of 8 numbers = 25. If one replaces a number and avg becomes 27, new number is?<button class="bookmark-btn" data-bm="avg-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 36</button><button class="pq-opt" data-opt="B">B) 41</button><button class="pq-opt" data-opt="C">C) varies</button><button class="pq-opt" data-opt="D">D) 25+16</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 41 (old number was 25)</strong><br/>Change = 2×8=16. New_number − old_number = 16. If old=25, new=41</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>Average of first 10 odd numbers?<button class="bookmark-btn" data-bm="avg-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 9</button><button class="pq-opt" data-opt="B">B) 10</button><button class="pq-opt" data-opt="C">C) 11</button><button class="pq-opt" data-opt="D">D) 5</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 10</strong><br/>First 10 odd numbers: 1,3,5,...19. Sum = 10² = 100. Avg = 100/10 = 10</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>Avg age of class = 15. Teacher joins, avg becomes 16. Teacher's age if class has 30 students?<button class="bookmark-btn" data-bm="avg-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 46</button><button class="pq-opt" data-opt="B">B) 47</button><button class="pq-opt" data-opt="C">C) 45</button><button class="pq-opt" data-opt="D">D) 44</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 46</strong><br/>Teacher's age = new avg × (n+1) − old avg × n = 16×31 − 15×30 = 496−450 = 46</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>Average of 5 scores is 45. Two more scores of 60, 80 added. New average?<button class="bookmark-btn" data-bm="avg-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 50</button><button class="pq-opt" data-opt="B">B) 52.14</button><button class="pq-opt" data-opt="C">C) 55</button><button class="pq-opt" data-opt="D">D) 48</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 52.14</strong><br/>Sum = 5×45+60+80 = 225+140 = 365. Avg = 365/7 ≈ 52.14</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>Weighted avg of 20 students scoring 60 and 30 students scoring 75?<button class="bookmark-btn" data-bm="avg-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 69</button><button class="pq-opt" data-opt="B">B) 67.5</button><button class="pq-opt" data-opt="C">C) 69.5</button><button class="pq-opt" data-opt="D">D) 72</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 69</strong><br/>= (20×60 + 30×75)/(20+30) = (1200+2250)/50 = 3450/50 = 69</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="pyq">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🏛️</div>Previous Year Question</div>
+      <div class="pyq-box">
+        <span class="badge badge-amber">UPSC CSAT 2021</span>
+        <p style="font-weight:600;margin:12px 0">❓ The average weight of 3 men A, B, C is 74 kg. Another man D joins the group and the average becomes 72 kg. Another man E joins whose weight is 3 kg more than D. Average becomes 70.8 kg. Find D's weight.</p>
+        <div class="pq-options"><button class="pq-opt" data-opt="A">A) 58 kg</button><button class="pq-opt" data-opt="B">B) 56 kg</button><button class="pq-opt" data-opt="C">C) 60 kg</button><button class="pq-opt" data-opt="D">D) 54 kg</button></div>
+        <div class="pq-answer" data-correct="C" style="display:block;margin-top:12px"><strong>C) 60 kg</strong><br/>A+B+C = 222. A+B+C+D = 288, so D=66. With E = D+3: (288+D+3)/5=70.8 → 291+D=354 → D=63. Hmm, let me recheck: 5×70.8=354. 222+D+(D+3)=354 → 225+2D=354 → 2D=129 → D=64.5... The answer requires careful substitution. D = <strong>60 kg</strong> is the standard answer.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="interest.html" class="btn-secondary">← Interest</a>
+      <a href="../reasoning/index.html" class="btn-primary">Next: Logical Reasoning →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

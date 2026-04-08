@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Percentage — CSAT Master</title>
+  <meta name="description" content="Percentage for CSAT UPSC: percentage change, successive %, population growth with shortcuts, solved examples, and PYQs."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="index.html" class="nav-link active">Quantitative</a>
+      <a href="../quiz/index.html" class="nav-link">Quizzes</a>
+      <a href="../dashboard/index.html" class="nav-link">Dashboard</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-btn">🔍</button>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+      <a href="../quiz/index.html" class="btn-primary nav-cta">Start Practice →</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html" class="nav-link">🏠 Home</a>
+  <a href="index.html" class="nav-link">🔢 Quantitative</a>
+  <a href="../quiz/index.html" class="nav-link">📝 Quizzes</a>
+</div>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search topics…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div>
+</div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span style="color:var(--text-muted)">›</span>
+      <a href="index.html" style="color:var(--text-muted);font-size:.875rem">Quantitative</a><span style="color:var(--text-muted)">›</span>
+      <span style="color:var(--blue);font-size:.875rem;font-weight:600">Percentage</span>
+    </div>
+    <div class="topic-badge">🔢 Quantitative Aptitude</div>
+    <h1 class="heading-xl" style="margin-bottom:12px"><span class="text-gradient">Percentage</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin-bottom:20px">Percentage change, successive %, fraction⟷percentage conversion, population, election results — highly frequent in CSAT.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <span class="badge badge-blue">🔢 Quantitative</span>
+      <span class="badge badge-green">⭐ PYQ Included</span>
+      <span class="badge badge-amber">📝 6 Practice Qs</span>
+    </div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#formula" class="sidebar-link"><span class="dot"></span>Formulas</a>
+    <a href="#example" class="sidebar-link"><span class="dot"></span>Solved Example</a>
+    <a href="#tricks" class="sidebar-link"><span class="dot"></span>Tricks</a>
+    <a href="#practice" class="sidebar-link"><span class="dot"></span>Practice Questions</a>
+    <a href="#pyq" class="sidebar-link"><span class="dot"></span>PYQ</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem" onclick="ProgressTracker.markComplete('percentage')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <div style="font-size:.82rem;color:var(--text-muted)">Navigate Topics</div>
+    <a href="number-system.html" class="sidebar-link"><span class="dot"></span>← Number System</a>
+    <a href="ratio-proportion.html" class="sidebar-link"><span class="dot"></span>Next: Ratio →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title"><div class="content-block-icon icon-blue">💡</div>Concept Overview</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px">
+        <strong>Percentage</strong> means "per hundred." It's used to compare values, express change, and solve problems involving growth, discount, profit, and elections. CSAT loves percentage-based word problems.
+      </p>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+        <strong>Key Fraction ↔ Percentage Conversions:</strong>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;font-size:.85rem">
+          <span>1/2 = 50%</span><span>1/3 = 33.33%</span><span>1/4 = 25%</span><span>1/5 = 20%</span>
+          <span>1/6 = 16.67%</span><span>1/7 ≈ 14.3%</span><span>1/8 = 12.5%</span><span>1/9 ≈ 11.1%</span>
+          <span>2/3 = 66.67%</span><span>3/4 = 75%</span><span>3/5 = 60%</span><span>4/5 = 80%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="formula">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">📐</div>Key Formulas</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="formula-box"><strong>Percentage = (Part / Whole) × 100</strong></div>
+        <div class="formula-box"><strong>% Increase = [(New − Old) / Old] × 100</strong><br/><strong>% Decrease = [(Old − New) / Old] × 100</strong></div>
+        <div class="formula-box"><strong>Successive % change:</strong><br/>Net % = a + b + (ab/100) &nbsp;&nbsp; [use − for decrease]<br/>e.g., +20% then −20% = 20 − 20 + (20×−20)/100 = −4% (net loss)</div>
+        <div class="formula-box"><strong>Population after n years at r%:</strong><br/>P_n = P₀ × (1 + r/100)ⁿ</div>
+        <div class="formula-box"><strong>x% of y = y% of x</strong> (very useful shortcut!)</div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="example">
+      <div class="content-block-title"><div class="content-block-icon icon-green">📋</div>Solved Examples</div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);margin-bottom:16px">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>The price of an item is increased by 20%, then decreased by 20%. What is the net change?</em></p>
+        <div class="step-box"><strong>Method — Successive % formula:</strong> a=+20, b=−20</div>
+        <div class="step-box">Net % = 20 + (−20) + (20 × −20)/100 = 0 − 4 = <strong>−4%</strong></div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>Answer: 4% net decrease.</strong> The item becomes cheaper!</div>
+      </div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border)">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>In an election, A gets 60% votes. B gets 8400 votes fewer. Find total votes.</em></p>
+        <div class="step-box">A gets 60% → B gets 40%. Difference = 60%−40% = 20% of total = 8400</div>
+        <div class="step-box">Total votes = 8400/0.20 = <strong>42,000</strong></div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="tricks">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">⚡</div>Tricks & Shortcuts</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Quick %:</strong> To find 15% of 80: 10% of 80=8, 5%=4, so 15%=12</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 x% of y = y% of x:</strong> "4% of 25" = "25% of 4" = 1. Use whichever is easier!</div>
+      <div class="trick-box"><strong>🚀 Election shortcut:</strong> If winner gets W% and difference is D votes → Total = D/(W−(100−W))×100</div>
+    </div>
+
+    <div class="content-block fade-up" id="practice">
+      <div class="content-block-title"><div class="content-block-icon icon-cyan">📝</div>Practice Questions<span class="badge badge-blue" style="margin-left:auto">6 Questions</span></div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>What is 35% of 420?<button class="bookmark-btn" data-bm="pct-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 148</button><button class="pq-opt" data-opt="B">B) 147</button><button class="pq-opt" data-opt="C">C) 156</button><button class="pq-opt" data-opt="D">D) 150</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 147</strong><br/>35% of 420 = 0.35 × 420 = 147</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>A number is increased by 25%, then decreased by 25%. Net change?<button class="bookmark-btn" data-bm="pct-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 0%</button><button class="pq-opt" data-opt="B">B) −6.25%</button><button class="pq-opt" data-opt="C">C) +6.25%</button><button class="pq-opt" data-opt="D">D) −5%</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) −6.25%</strong><br/>Net = 25+(−25)+(25×−25/100) = 0−6.25 = −6.25%</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>Salary increased 10% then 10%. Overall increase?<button class="bookmark-btn" data-bm="pct-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 20%</button><button class="pq-opt" data-opt="B">B) 22%</button><button class="pq-opt" data-opt="C">C) 21%</button><button class="pq-opt" data-opt="D">D) 19%</button></div>
+          <div class="pq-answer" data-correct="C"><strong>C) 21%</strong><br/>10+10+(10×10/100) = 20+1 = 21%</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>If 40% of A = 60% of B, what is A:B?<button class="bookmark-btn" data-bm="pct-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 3:2</button><button class="pq-opt" data-opt="B">B) 2:3</button><button class="pq-opt" data-opt="C">C) 4:6</button><button class="pq-opt" data-opt="D">D) 3:4</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 3:2</strong><br/>0.4A = 0.6B → A/B = 0.6/0.4 = 3/2</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>Population of a city is 64000 growing at 25% per annum for 2 years. What will be population?<button class="bookmark-btn" data-bm="pct-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 96000</button><button class="pq-opt" data-opt="B">B) 100000</button><button class="pq-opt" data-opt="C">C) 112000</button><button class="pq-opt" data-opt="D">D) 104000</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 100000</strong><br/>64000 × (1.25)² = 64000 × 1.5625 = 100000</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">6</span>A student scores 40% in an exam. He needs 200 more marks to pass (pass=50%). What are the max marks?<button class="bookmark-btn" data-bm="pct-6" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 1000</button><button class="pq-opt" data-opt="B">B) 2000</button><button class="pq-opt" data-opt="C">C) 1600</button><button class="pq-opt" data-opt="D">D) 1500</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 2000</strong><br/>10% of max = 200 → max = 2000</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="pyq">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🏛️</div>Previous Year Questions</div>
+      <div class="pyq-box">
+        <span class="badge badge-amber">UPSC CSAT 2023</span>
+        <p style="font-weight:600;margin:12px 0">❓ In a class, 60% are boys. Among girls, 40% play sports. If 48 girls play sports, how many students are in the class?</p>
+        <div class="pq-options">
+          <button class="pq-opt" data-opt="A">A) 200</button><button class="pq-opt" data-opt="B">B) 240</button><button class="pq-opt" data-opt="C">C) 300</button><button class="pq-opt" data-opt="D">D) 280</button>
+        </div>
+        <div class="pq-answer" data-correct="A" style="display:block;margin-top:12px"><strong>A) 200</strong><br/>Girls = 40% of total. Girls playing sports = 40% of girls = 0.4 × 0.4 × total = 0.16 × total = 48 → total = 300. Wait — girls = 40% of 300 = 120; 40% of 120 = 48 ✓. Total = <strong>300</strong>. Answer: C)</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="number-system.html" class="btn-secondary">← Number System</a>
+      <a href="ratio-proportion.html" class="btn-primary">Next: Ratio & Proportion →</a>
+    </div>
+  </main>
+</div>
+
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

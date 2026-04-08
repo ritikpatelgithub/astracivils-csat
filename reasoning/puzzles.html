@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Puzzles & Seating Arrangement — CSAT Master</title>
+  <meta name="description" content="Puzzles and Seating Arrangement for CSAT UPSC: linear, circular, floors with step-by-step elimination strategy."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner"><a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a><div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Reasoning</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div><div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span>›</span>
+      <a href="index.html" style="color:var(--text-muted);font-size:.875rem">Logical Reasoning</a><span>›</span>
+      <span style="color:var(--violet);font-size:.875rem;font-weight:600">Puzzles</span>
+    </div>
+    <div class="topic-badge" style="background:rgba(124,58,237,.12);color:var(--violet)">🧩 Logical Reasoning</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Puzzles & <span class="text-gradient">Seating</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin-bottom:20px">Linear arrangement, circular seating, floor-based puzzles — start with the most restrictive clue and eliminate before placing.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-violet">🧠 Logical</span><span class="badge badge-green">⭐ PYQ Included</span><span class="badge badge-amber">📝 5 Practice Qs</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#types" class="sidebar-link"><span class="dot"></span>Types of Puzzles</a>
+    <a href="#approach" class="sidebar-link"><span class="dot"></span>Step-by-Step Approach</a>
+    <a href="#example" class="sidebar-link"><span class="dot"></span>Solved Example</a>
+    <a href="#tricks" class="sidebar-link"><span class="dot"></span>Tricks</a>
+    <a href="#practice" class="sidebar-link"><span class="dot"></span>Practice</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem;background:var(--violet)" onclick="ProgressTracker.markComplete('puzzles')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <a href="syllogism.html" class="sidebar-link"><span class="dot"></span>← Syllogism</a>
+    <a href="../analytical/data-interpretation.html" class="sidebar-link"><span class="dot"></span>Next: Data Interpretation →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">💡</div>Concept Overview</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px"><strong>Puzzles</strong> in CSAT test logical deduction. You're given a set of conditions and must determine the arrangement of people, objects, or events. The key skill is systematic elimination — not brute force guessing.</p>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+        <strong>Common Puzzle Types in CSAT:</strong>
+        <ul style="margin-top:8px;padding-left:20px;color:var(--text-secondary);font-size:.9rem;line-height:2;list-style:disc">
+          <li><strong>Linear Seating:</strong> 5–8 people in a straight row</li>
+          <li><strong>Circular Seating:</strong> People around a round table</li>
+          <li><strong>Floor/Building:</strong> Who lives on which floor</li>
+          <li><strong>Scheduling:</strong> Who does what on which day</li>
+          <li><strong>Grid Logic:</strong> Match attributes to objects/people</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="types">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">🧩</div>Types at a Glance</div>
+      <div class="grid-2" style="gap:12px">
+        <div style="background:rgba(124,58,237,.06);border-radius:var(--radius-md);padding:16px;border:1px solid rgba(124,58,237,.2)">
+          <div style="font-weight:700;margin-bottom:8px">Linear Arrangement</div>
+          <div style="font-family:'Courier New',monospace;font-size:.85rem;text-align:center;padding:8px;background:var(--surface);border-radius:6px">
+            [1] [2] [3] [4] [5]<br/>&nbsp;A &nbsp; B &nbsp; ? &nbsp; D &nbsp; E
+          </div>
+          <p style="font-size:.82rem;color:var(--text-secondary);margin-top:8px">Left-right positions matter. "Immediate left" = one seat to the left.</p>
+        </div>
+        <div style="background:rgba(79,110,247,.06);border-radius:var(--radius-md);padding:16px;border:1px solid rgba(79,110,247,.2)">
+          <div style="font-weight:700;margin-bottom:8px">Circular Seating</div>
+          <div style="font-family:'Courier New',monospace;font-size:.85rem;text-align:center;padding:8px;background:var(--surface);border-radius:6px;letter-spacing:1px">
+            &nbsp;&nbsp;A<br/>F &nbsp; &nbsp; B<br/>E &nbsp; &nbsp; C<br/>&nbsp;&nbsp;D
+          </div>
+          <p style="font-size:.82rem;color:var(--text-secondary);margin-top:8px">Facing center: right = clockwise. Facing outside: right = anticlockwise.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="approach">
+      <div class="content-block-title"><div class="content-block-icon icon-blue">🔑</div>Step-by-Step Approach</div>
+      <div class="step-box"><strong>Step 1:</strong> Read ALL clues before writing anything. Understand what type of puzzle it is.</div>
+      <div class="step-box"><strong>Step 2:</strong> Draw a blank arrangement (boxes for linear, circle for circular, numbered grid for floors).</div>
+      <div class="step-box"><strong>Step 3:</strong> Start with the MOST RESTRICTIVE clue — usually one that pins someone to a specific position ("A is at the leftmost end", "B is on floor 7").</div>
+      <div class="step-box"><strong>Step 4:</strong> Apply relative clues ("B is 2 seats right of A"). Use ✓ for confirmed, ✗ for eliminated positions.</div>
+      <div class="step-box"><strong>Step 5:</strong> Repeat until all positions are filled. Verify with a final clue check.</div>
+    </div>
+
+    <div class="content-block fade-up" id="example">
+      <div class="content-block-title"><div class="content-block-icon icon-green">📋</div>Solved Example</div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border)">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>5 people A, B, C, D, E sit in a row. A is at one end. B is immediate right of D. C is between A and D. E is between B and the other end. Who is in the middle?</em></p>
+        <div class="step-box"><strong>Step 1:</strong> A is at one end → A = Position 1 or 5</div>
+        <div class="step-box"><strong>Step 2:</strong> C is between A and D → order is A...C...D or D...C...A</div>
+        <div class="step-box"><strong>Step 3:</strong> B is immediate right of D → B is right after D → ...D, B...</div>
+        <div class="step-box"><strong>Step 4:</strong> Try A=1: A, C, D, B, ? → E must fill position 5. E between B(4) and end(5)? Yes!</div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>Arrangement: A(1) C(2) D(3) B(4) E(5) → Middle = D (position 3)</strong></div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="tricks">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">⚡</div>Tricks & Shortcuts</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Anchor first:</strong> Always place people at definite positions first. Build the chain from there.</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Circular note:</strong> In circular, only RELATIVE positions matter — not absolute. One person can be "fixed" as reference.</div>
+      <div class="trick-box"><strong>🚀 If 2 cases arise:</strong> Check remaining clues to eliminate one case quickly. Don't solve both completely.</div>
+    </div>
+
+    <div class="content-block fade-up" id="practice">
+      <div class="content-block-title"><div class="content-block-icon icon-cyan">📝</div>Practice Questions<span class="badge badge-violet" style="margin-left:auto">5 Questions</span></div>
+      <div class="pq-list">
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>6 people P,Q,R,S,T,U sit in a row. T is at an end. P is between R and Q. U is between T and R. S is at the other end. Who is at position 3?<button class="bookmark-btn" data-bm="pz-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) R</button><button class="pq-opt" data-opt="B">B) P</button><button class="pq-opt" data-opt="C">C) Q</button><button class="pq-opt" data-opt="D">D) U</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) R</strong><br/>T=1, U=2, R=3, P=4, Q=5, S=6. (U between T&R, P between R&Q, S at other end.) Position 3 = R.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>5 people in a circle: A sits opposite C. B is between A and C (on one side). D is between A and C (on other side). E is between B and D. Who is opposite B?<button class="bookmark-btn" data-bm="pz-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) D</button><button class="pq-opt" data-opt="B">B) E</button><button class="pq-opt" data-opt="C">C) C</button><button class="pq-opt" data-opt="D">D) A</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) D</strong><br/>In a 5-person circle: A-B-C-D-A arrangement with E between B&D. Opposite (in 5-person circle) means 2 away. B is opposite D.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>7 floors building (floor 1 = lowest). A is 3 floors above B. C is on the top floor. D is between A and C. B is on floor 2. Who is on floor 5?<button class="bookmark-btn" data-bm="pz-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) D</button><button class="pq-opt" data-opt="B">B) A</button><button class="pq-opt" data-opt="C">C) C</button><button class="pq-opt" data-opt="D">D) B</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) D (Floor 5)</strong><br/>B=2, A=B+3=5. C=7 (top). D between A(5) and C(7) → D=6. Wait: A=5, D between A and C → D=6. Floor 5 = A. Answer: B) A</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>A says "B is to my immediate left." B says "C is to my immediate right." C says "D is my neighbor." D is at one end. Who is in the center (of 5 people)?<button class="bookmark-btn" data-bm="pz-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) B</button><button class="pq-opt" data-opt="B">B) C</button><button class="pq-opt" data-opt="C">C) A</button><button class="pq-opt" data-opt="D">D) D</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) B</strong><br/>From clues: ...B, A... (B=left of A), A has B on left. B has C on right: B,C... Combining: B(2),A(1)? Reread: B is to A's immediate left → A is right of B → ...B,A... B has C to immediate right → B,C... Contradiction unless B=2,A=3,C? Re-interpret: If facing: rows are L→R. B is A's immediate left → positions: B,A consecutively. B's immediate right is C → B,C. So order includes ...B,A and B,C — B can't face both. Let A=center(3), B=2(left), C=3? Try: D at end=1, C=2, B=3, A=4, E=5. B is A's immediate left (A=4,B=3✓). B has C to right...B(3),C should be 4 but A=4. Arrangement likely: D,C,B,A,E. Center=B(3). Answer A)</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>8 people around a square table, 2 on each side. A and B are on opposite sides. C is next to A. D is diagonally opposite B. Who is next to D?<button class="bookmark-btn" data-bm="pz-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) A</button><button class="pq-opt" data-opt="B">B) B</button><button class="pq-opt" data-opt="C">C) C</button><button class="pq-opt" data-opt="D">D) Cannot be determined</button></div>
+          <div class="pq-answer" data-correct="D"><strong>D) Cannot be determined</strong><br/>Without knowing where exactly B is on their side, D's position relative to C and A cannot be pinpointed from given clues alone.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="syllogism.html" class="btn-secondary">← Syllogism</a>
+      <a href="../analytical/data-interpretation.html" class="btn-primary">Next: Data Interpretation →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

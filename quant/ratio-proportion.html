@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Ratio & Proportion — CSAT Master</title>
+  <meta name="description" content="Ratio and Proportion for CSAT: mixture problems, proportional sharing, direct and inverse proportion with solved examples."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a>
+  <div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Quantitative</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div>
+  <div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Start Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span style="color:var(--text-muted)">›</span><a href="index.html" style="color:var(--text-muted);font-size:.875rem">Quantitative</a><span style="color:var(--text-muted)">›</span><span style="color:var(--blue);font-size:.875rem;font-weight:600">Ratio & Proportion</span></div>
+    <div class="topic-badge">🔢 Quantitative Aptitude</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Ratio & <span class="text-gradient">Proportion</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin-bottom:20px">Ratios, mixtures, direct & inverse proportion, and proportional splitting — a common topic in CSAT quantitative section.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-blue">🔢 Quantitative</span><span class="badge badge-green">⭐ PYQ Included</span><span class="badge badge-amber">📝 5 Practice Qs</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#formula" class="sidebar-link"><span class="dot"></span>Formulas</a>
+    <a href="#example" class="sidebar-link"><span class="dot"></span>Solved Example</a>
+    <a href="#tricks" class="sidebar-link"><span class="dot"></span>Tricks</a>
+    <a href="#practice" class="sidebar-link"><span class="dot"></span>Practice Questions</a>
+    <a href="#pyq" class="sidebar-link"><span class="dot"></span>PYQ</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem" onclick="ProgressTracker.markComplete('ratio-proportion')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <div style="font-size:.82rem;color:var(--text-muted)">Navigate</div>
+    <a href="percentage.html" class="sidebar-link"><span class="dot"></span>← Percentage</a>
+    <a href="profit-loss.html" class="sidebar-link"><span class="dot"></span>Next: Profit & Loss →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title"><div class="content-block-icon icon-blue">💡</div>Concept Overview</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px">A <strong>ratio</strong> compares two quantities of the same kind. A <strong>proportion</strong> states that two ratios are equal. <strong>Mixture</strong> problems involve combining two solutions or alloys of different concentrations.</p>
+      <div class="grid-2" style="gap:12px">
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:8px;font-size:.9rem">Ratio Basics</div>
+          <ul style="color:var(--text-secondary);font-size:.88rem;line-height:2;padding-left:16px;list-style:disc">
+            <li>a:b = a/b</li>
+            <li>Duplicate ratio of a:b = a²:b²</li>
+            <li>Sub-duplicate = √a:√b</li>
+            <li>Compound: (a:b) × (c:d) = ac:bd</li>
+            <li>If a:b=3:4 and b:c=5:6, then a:c = 15:24 = 5:8</li>
+          </ul>
+        </div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:8px;font-size:.9rem">Proportion Types</div>
+          <ul style="color:var(--text-secondary);font-size:.88rem;line-height:2;padding-left:16px;list-style:disc">
+            <li><strong>Direct:</strong> y increases as x increases</li>
+            <li><strong>Inverse:</strong> y decreases as x increases</li>
+            <li><strong>Continued:</strong> a:b = b:c → b = √(ac)</li>
+            <li>If a:b:c=2:3:4 and total=90, then a=20,b=30,c=40</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="formula">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">📐</div>Key Formulas</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="formula-box"><strong>Alligation Rule (Mixture):</strong><br/>Cheaper : Costlier = (Mean − Cheaper) : (Costlier − Mean)<br/>→ Ratio of mixing = (d−m) : (m−c) [where c=cheap, d=dear, m=mean]</div>
+        <div class="formula-box"><strong>Proportional Sharing:</strong><br/>If ratio a:b:c, then individual share = (a/(a+b+c)) × Total</div>
+        <div class="formula-box"><strong>If a/b = c/d (proportion):</strong><br/>Then: ad = bc (cross multiplication) and (a+b)/b = (c+d)/d (componendo)</div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="example">
+      <div class="content-block-title"><div class="content-block-icon icon-green">📋</div>Solved Example</div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);margin-bottom:16px">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>A solution of milk and water is in ratio 3:2. If 10 litres of solution is removed and replaced with water, the new ratio is 3:7. Find original quantity.</em></p>
+        <div class="step-box"><strong>Step 1:</strong> Let original total = T litres. Milk = 3T/5, Water = 2T/5</div>
+        <div class="step-box"><strong>Step 2:</strong> Remove 10L → milk removed = 3×10/5 = 6L, water removed = 4L</div>
+        <div class="step-box"><strong>Step 3:</strong> New milk = 3T/5 − 6; New water = 2T/5 − 4 + 10</div>
+        <div class="step-box"><strong>Step 4:</strong> Ratio = 3:7 → (3T/5−6)/(2T/5+6) = 3/7</div>
+        <div class="step-box"><strong>Step 5:</strong> 7(3T/5−6) = 3(2T/5+6) → 21T/5−42 = 6T/5+18 → 15T/5 = 60 → T = <strong>20 litres</strong></div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="tricks">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">⚡</div>Tricks & Shortcuts</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Alligation shortcut:</strong><br/>Quick cross method — draw X, put cheap on top-left, dear on top-right, mean in center. Ratio = differences at bottom.</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Partnership sharing:</strong><br/>If A invests for 12 months and B for 8 months, ratio of profit = (A's capital × 12) : (B's capital × 8)</div>
+      <div class="trick-box"><strong>🚀 Chain ratio:</strong><br/>a:b and b:c → multiply: a:b:c. E.g., A:B=3:4 and B:C=5:6 → A:B:C = 15:20:24</div>
+    </div>
+
+    <div class="content-block fade-up" id="practice">
+      <div class="content-block-title"><div class="content-block-icon icon-cyan">📝</div>Practice Questions<span class="badge badge-blue" style="margin-left:auto">5 Questions</span></div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>Divide ₹1200 among A, B, C in ratio 2:3:5.<button class="bookmark-btn" data-bm="rp-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 240, 360, 600</button><button class="pq-opt" data-opt="B">B) 200, 400, 600</button><button class="pq-opt" data-opt="C">C) 220, 360, 620</button><button class="pq-opt" data-opt="D">D) 240, 400, 560</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 240, 360, 600</strong><br/>Total parts=10. A=2/10×1200=240, B=3/10×1200=360, C=5/10×1200=600</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>A mixture has milk:water = 4:1. How much water must be added to 20L mixture to make it 3:2?<button class="bookmark-btn" data-bm="rp-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 5 L</button><button class="pq-opt" data-opt="B">B) 4 L</button><button class="pq-opt" data-opt="C">C) 6.67 L</button><button class="pq-opt" data-opt="D">D) 8 L</button></div>
+          <div class="pq-answer" data-correct="C"><strong>C) 6.67 L</strong><br/>Milk = 16L, Water = 4L. Need 16/(4+x) = 3/2 → 32 = 12+3x → x = 20/3 ≈ 6.67L</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>If A:B = 3:5 and B:C = 4:7, find A:C.<button class="bookmark-btn" data-bm="rp-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 12:35</button><button class="pq-opt" data-opt="B">B) 3:7</button><button class="pq-opt" data-opt="C">C) 15:28</button><button class="pq-opt" data-opt="D">D) 4:5</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 12:35</strong><br/>A:B=3:5, B:C=4:7 → A:B:C = 3×4 : 5×4 : 5×7 = 12:20:35 → A:C = 12:35</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>Rice costing ₹20/kg is mixed with rice costing ₹30/kg in ratio 3:2. Find cost of mixture.<button class="bookmark-btn" data-bm="rp-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) ₹24</button><button class="pq-opt" data-opt="B">B) ₹25</button><button class="pq-opt" data-opt="C">C) ₹23</button><button class="pq-opt" data-opt="D">D) ₹22</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) ₹24/kg</strong><br/>= (3×20 + 2×30)/(3+2) = (60+60)/5 = 120/5 = ₹24</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>If 3x = 4y = 5z, find x:y:z.<button class="bookmark-btn" data-bm="rp-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 20:15:12</button><button class="pq-opt" data-opt="B">B) 3:4:5</button><button class="pq-opt" data-opt="C">C) 5:4:3</button><button class="pq-opt" data-opt="D">D) 12:15:20</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 20:15:12</strong><br/>Let 3x=4y=5z=k. Then x=k/3,y=k/4,z=k/5. Ratio=1/3:1/4:1/5 = 20:15:12</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="pyq">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🏛️</div>Previous Year Questions</div>
+      <div class="pyq-box">
+        <span class="badge badge-amber">UPSC CSAT 2022</span>
+        <p style="font-weight:600;margin:12px 0">❓ Container has 40L of milk. 4L removed and replaced with water, done 3 times. Milk remaining?</p>
+        <div class="pq-options"><button class="pq-opt" data-opt="A">A) 29.16 L</button><button class="pq-opt" data-opt="B">B) 30 L</button><button class="pq-opt" data-opt="C">C) 29.4 L</button><button class="pq-opt" data-opt="D">D) 28.6 L</button></div>
+        <div class="pq-answer" data-correct="A" style="display:block;margin-top:12px"><strong>A) 29.16 L</strong><br/>Milk = 40 × (1 − 4/40)³ = 40 × (0.9)³ = 40 × 0.729 = 29.16 L</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="percentage.html" class="btn-secondary">← Percentage</a>
+      <a href="profit-loss.html" class="btn-primary">Next: Profit & Loss →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Simple & Compound Interest — CSAT Master</title>
+  <meta name="description" content="Simple and Compound Interest for CSAT UPSC with formulas, shortcuts, SI vs CI difference, and PYQs."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner"><a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a><div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Quantitative</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div><div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span>›</span><a href="index.html" style="color:var(--text-muted);font-size:.875rem">Quantitative</a><span>›</span><span style="color:var(--blue);font-size:.875rem;font-weight:600">Interest</span></div>
+    <div class="topic-badge">🏦 Quantitative Aptitude</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Simple & Compound <span class="text-gradient">Interest</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin-bottom:20px">SI formula, CI formula, difference between SI and CI, compound annually vs half-yearly — quick shortcuts for CSAT.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-blue">🔢 Quantitative</span><span class="badge badge-green">⭐ PYQ Included</span><span class="badge badge-amber">📝 5 Practice Qs</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#formula" class="sidebar-link"><span class="dot"></span>Formulas</a>
+    <a href="#example" class="sidebar-link"><span class="dot"></span>Solved Example</a>
+    <a href="#tricks" class="sidebar-link"><span class="dot"></span>Tricks</a>
+    <a href="#practice" class="sidebar-link"><span class="dot"></span>Practice</a>
+    <a href="#pyq" class="sidebar-link"><span class="dot"></span>PYQ</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem" onclick="ProgressTracker.markComplete('interest')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <a href="time-speed-distance.html" class="sidebar-link"><span class="dot"></span>← Speed & Distance</a>
+    <a href="averages.html" class="sidebar-link"><span class="dot"></span>Next: Averages →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title"><div class="content-block-icon icon-blue">💡</div>Concept Overview</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px"><strong>Simple Interest (SI)</strong> is calculated only on the principal. <strong>Compound Interest (CI)</strong> is calculated on principal + accumulated interest. CI is always greater than or equal to SI for the same rate and time.</p>
+      <div class="grid-2" style="gap:12px">
+        <div style="background:rgba(79,110,247,.06);border-radius:var(--radius-md);padding:16px;border:1px solid rgba(79,110,247,.15)"><div style="font-weight:700;margin-bottom:8px;color:var(--blue)">Simple Interest</div><div style="font-size:.88rem;color:var(--text-secondary);line-height:2">Interest is fixed each year<br/>Interest = Principal × Rate × Time / 100<br/>Amount = P + SI</div></div>
+        <div style="background:rgba(124,58,237,.06);border-radius:var(--radius-md);padding:16px;border:1px solid rgba(124,58,237,.15)"><div style="font-weight:700;margin-bottom:8px;color:var(--violet)">Compound Interest</div><div style="font-size:.88rem;color:var(--text-secondary);line-height:2">Interest is added to principal<br/>Amount = P(1+r/100)ⁿ<br/>CI = Amount − P</div></div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="formula">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">📐</div>Key Formulas</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="formula-box"><strong>SI = P × R × T / 100</strong><br/><strong>Amount (SI) = P + PRT/100 = P(1 + RT/100)</strong></div>
+        <div class="formula-box"><strong>Amount (CI, annually) = P × (1 + R/100)ⁿ</strong><br/><strong>CI = P × [(1+R/100)ⁿ − 1]</strong></div>
+        <div class="formula-box"><strong>Half-yearly compounding:</strong><br/>A = P × (1 + R/200)²ⁿ &nbsp; [R halved, n doubled]</div>
+        <div class="formula-box"><strong>Difference: CI − SI (for 2 years) = P(R/100)²</strong><br/><strong>For 3 years: CI − SI = P(R/100)²(3 + R/100)</strong></div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="example">
+      <div class="content-block-title"><div class="content-block-icon icon-green">📋</div>Solved Example</div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);margin-bottom:16px">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>Find CI on ₹8000 at 10% pa for 2 years, compounded annually. Also find difference between CI and SI.</em></p>
+        <div class="step-box"><strong>SI:</strong> = 8000 × 10 × 2/100 = ₹1600</div>
+        <div class="step-box"><strong>CI:</strong> A = 8000 × (1.1)² = 8000 × 1.21 = ₹9680, so CI = ₹1680</div>
+        <div class="step-box"><strong>Difference:</strong> CI − SI = 1680 − 1600 = ₹80</div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>Shortcut check:</strong> P(R/100)² = 8000 × (0.1)² = 8000 × 0.01 = ₹80 ✅</div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="tricks">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">⚡</div>Tricks & Shortcuts</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Rate shortcut:</strong> At 10% CI, money roughly doubles in ~7.2 years (Rule of 72: 72/r = years to double)</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 CI for 2 years = SI + extra:</strong> Extra = SI² / (200 × Pr). Actually = P(r/100)²</div>
+      <div class="trick-box"><strong>🚀 Quick CI calculation:</strong> Use successive %, e.g., 10% for 2yr: apply +10% then +10% = net +21%</div>
+    </div>
+
+    <div class="content-block fade-up" id="practice">
+      <div class="content-block-title"><div class="content-block-icon icon-cyan">📝</div>Practice Questions<span class="badge badge-blue" style="margin-left:auto">5 Questions</span></div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>SI on ₹5000 at 6% for 3 years?<button class="bookmark-btn" data-bm="int-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) ₹900</button><button class="pq-opt" data-opt="B">B) ₹800</button><button class="pq-opt" data-opt="C">C) ₹1000</button><button class="pq-opt" data-opt="D">D) ₹750</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) ₹900</strong><br/>SI = 5000×6×3/100 = ₹900</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>CI on ₹10000 at 20% pa for 2 years?<button class="bookmark-btn" data-bm="int-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) ₹4000</button><button class="pq-opt" data-opt="B">B) ₹4400</button><button class="pq-opt" data-opt="C">C) ₹3800</button><button class="pq-opt" data-opt="D">D) ₹4200</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) ₹4400</strong><br/>A = 10000×(1.2)² = 14400. CI = 14400−10000 = ₹4400</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>Difference of CI and SI on ₹2000 at 10% for 2 years?<button class="bookmark-btn" data-bm="int-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) ₹20</button><button class="pq-opt" data-opt="B">B) ₹15</button><button class="pq-opt" data-opt="C">C) ₹25</button><button class="pq-opt" data-opt="D">D) ₹18</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) ₹20</strong><br/>P(R/100)² = 2000 × (0.1)² = 2000 × 0.01 = ₹20</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>A sum doubles at SI in 8 years. Rate of interest?<button class="bookmark-btn" data-bm="int-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 10%</button><button class="pq-opt" data-opt="B">B) 12.5%</button><button class="pq-opt" data-opt="C">C) 15%</button><button class="pq-opt" data-opt="D">D) 8%</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 12.5%</strong><br/>SI = P in 8 years → P = P×R×8/100 → R = 100/8 = 12.5%</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>CI on ₹4000 at 10% half-yearly for 1 year?<button class="bookmark-btn" data-bm="int-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) ₹410</button><button class="pq-opt" data-opt="B">B) ₹400</button><button class="pq-opt" data-opt="C">C) ₹420</button><button class="pq-opt" data-opt="D">D) ₹405</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) ₹410</strong><br/>Half-yearly: r=5%, n=2. A = 4000×(1.05)² = 4000×1.1025 = 4410. CI = ₹410</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="pyq">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🏛️</div>Previous Year Question</div>
+      <div class="pyq-box">
+        <span class="badge badge-amber">UPSC CSAT 2022</span>
+        <p style="font-weight:600;margin:12px 0">❓ A certain sum at SI doubles in 5 years. In how many years will it triple?</p>
+        <div class="pq-options"><button class="pq-opt" data-opt="A">A) 10 years</button><button class="pq-opt" data-opt="B">B) 12 years</button><button class="pq-opt" data-opt="C">C) 15 years</button><button class="pq-opt" data-opt="D">D) 7.5 years</button></div>
+        <div class="pq-answer" data-correct="A" style="display:block;margin-top:12px"><strong>A) 10 years</strong><br/>Doubles in 5 yrs → rate = 20%/yr. To triple: 2P = P + PRT/100 → 2P = 20T/100 × P → T = 10 years</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="time-speed-distance.html" class="btn-secondary">← Speed & Distance</a>
+      <a href="averages.html" class="btn-primary">Next: Averages →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

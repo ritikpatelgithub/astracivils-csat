@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Data Sufficiency — CSAT Master</title>
+  <meta name="description" content="Data Sufficiency for CSAT UPSC: Statement I and II analysis with decision framework and PYQs."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner"><a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a><div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Analytical</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div><div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span>›</span><a href="index.html" style="color:var(--text-muted);font-size:.875rem">Analytical</a><span>›</span><span style="color:var(--success);font-size:.875rem;font-weight:600">Data Sufficiency</span></div>
+    <div class="topic-badge" style="background:rgba(16,185,129,.12);color:var(--success)">✅ Analytical Reasoning</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Data <span class="text-gradient">Sufficiency</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin-bottom:20px">Can you answer the question using Statement I alone? Statement II alone? Both together? Or neither? — A systematic 4-step decision framework.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-green">📊 Analytical</span><span class="badge badge-green">⭐ PYQ Included</span><span class="badge badge-amber">📝 6 Practice Qs</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#framework" class="sidebar-link"><span class="dot"></span>Decision Framework</a>
+    <a href="#example" class="sidebar-link"><span class="dot"></span>Solved Example</a>
+    <a href="#practice" class="sidebar-link"><span class="dot"></span>Practice Questions</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem;background:var(--success)" onclick="ProgressTracker.markComplete('data-sufficiency')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <a href="data-interpretation.html" class="sidebar-link"><span class="dot"></span>← Data Interpretation</a>
+    <a href="../rc/index.html" class="sidebar-link"><span class="dot"></span>Next: Reading Comprehension →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title"><div class="content-block-icon icon-green">💡</div>Concept</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px">In a Data Sufficiency question, you are given a question and <strong>two statements</strong>. You must determine whether the given statements, individually or together, are sufficient to answer the question — WITHOUT actually solving it.</p>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+        <strong>Standard answer choices:</strong>
+        <ul style="margin-top:8px;padding-left:16px;font-size:.88rem;color:var(--text-secondary);line-height:2;list-style:disc">
+          <li><strong>A)</strong> Statement I alone is sufficient, not II</li>
+          <li><strong>B)</strong> Statement II alone is sufficient, not I</li>
+          <li><strong>C)</strong> Both together are sufficient, not individually</li>
+          <li><strong>D)</strong> Each alone is sufficient</li>
+          <li><strong>E)</strong> Neither I nor II is sufficient, even together</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="framework">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">🔑</div>Decision Framework (4-Step)</div>
+      <div class="step-box"><strong>Step 1:</strong> Try Statement I alone. Can you uniquely answer the question? → If yes: I is sufficient.</div>
+      <div class="step-box"><strong>Step 2:</strong> Try Statement II alone (ignore I). Can you uniquely answer? → If yes: II is sufficient.</div>
+      <div class="step-box"><strong>Step 3:</strong> Based on Steps 1 & 2, pick: A (only I), B (only II), D (both alone), E (try step 4).</div>
+      <div class="step-box"><strong>Step 4:</strong> Try I + II together. If now answerable → C. If still not → E.</div>
+      <div style="background:rgba(79,110,247,.08);border-radius:var(--radius-md);padding:14px;margin-top:12px;border:1px solid rgba(79,110,247,.2)">
+        <strong>Memory trick — "12 CDE":</strong><br/>
+        <span style="font-size:.88rem;color:var(--text-secondary)">First check 1, then 2, then Combined, then Don't know (E). Never actually solve — just determine IF you CAN solve.</span>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="example">
+      <div class="content-block-title"><div class="content-block-icon icon-green">📋</div>Solved Example</div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border)">
+        <p style="font-weight:600;margin-bottom:16px">❓ <em>What is the value of x?</em><br/>Statement I: x + y = 10<br/>Statement II: x − y = 4</p>
+        <div class="step-box"><strong>Test I alone:</strong> x + y = 10. Unknown: both x and y. Can't uniquely find x. → I alone NOT sufficient.</div>
+        <div class="step-box"><strong>Test II alone:</strong> x − y = 4. Again two unknowns. → II alone NOT sufficient.</div>
+        <div class="step-box"><strong>Both together:</strong> x+y=10 and x−y=4. Two equations, two unknowns → x=7, y=3. Uniquely determined! → Sufficient together.</div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>Answer: C</strong> — Both statements together are sufficient, but neither individually.</div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="practice">
+      <div class="content-block-title"><div class="content-block-icon icon-cyan">📝</div>Practice Questions<span class="badge badge-green" style="margin-left:auto">6 Questions</span></div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>Is x an even number?<br/>I: x is divisible by 4. &nbsp; II: x is divisible by 3.<button class="bookmark-btn" data-bm="ds-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) I alone sufficient</button><button class="pq-opt" data-opt="B">B) II alone sufficient</button><button class="pq-opt" data-opt="C">C) Both together sufficient</button><button class="pq-opt" data-opt="D">D) I alone sufficient; II not</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) Statement I alone is sufficient</strong><br/>If divisible by 4, it's definitely even (4=2×2 → x has factor 2). Statement II: divisible by 3 can be odd (3,9...) or even. So II is NOT sufficient. I alone suffices.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>What is the age of Ravi?<br/>I: Ravi is 5 years older than Suri. &nbsp; II: Suri is 20 years old.<button class="bookmark-btn" data-bm="ds-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) I alone</button><button class="pq-opt" data-opt="B">B) II alone</button><button class="pq-opt" data-opt="C">C) Both together</button><button class="pq-opt" data-opt="D">D) Neither sufficient</button></div>
+          <div class="pq-answer" data-correct="C"><strong>C) Both together</strong><br/>I: Ravi = Suri + 5. Need Suri's age. II: Suri=20. Together: Ravi = 25. Both needed.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>Is the triangle right-angled?<br/>I: Two angles are 45° each. &nbsp; II: The longest side = √2 × shorter side.<button class="bookmark-btn" data-bm="ds-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) I alone</button><button class="pq-opt" data-opt="B">B) II alone</button><button class="pq-opt" data-opt="C">C) Both together</button><button class="pq-opt" data-opt="D">D) Each alone sufficient</button></div>
+          <div class="pq-answer" data-correct="D"><strong>D) Each alone is sufficient</strong><br/>I: Two 45° angles → third = 90° → right angle. ✅ II: hypotenuse = √2 × leg → 45-45-90 triangle → right angle. ✅ Both individually confirm.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>What is 20% of P?<br/>I: P is 50% of 200. &nbsp; II: P + 50 = 150.<button class="bookmark-btn" data-bm="ds-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) I alone</button><button class="pq-opt" data-opt="B">B) II alone</button><button class="pq-opt" data-opt="C">C) Both together</button><button class="pq-opt" data-opt="D">D) Each alone sufficient</button></div>
+          <div class="pq-answer" data-correct="D"><strong>D) Each alone sufficient</strong><br/>I: P=100, 20%=20. ✅ II: P=100, 20%=20. ✅ Both independently give the answer.</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>Is quadrilateral ABCD a square?<br/>I: All sides are equal. &nbsp; II: All angles are 90°.<button class="bookmark-btn" data-bm="ds-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) I alone</button><button class="pq-opt" data-opt="B">B) II alone</button><button class="pq-opt" data-opt="C">C) Both together</button><button class="pq-opt" data-opt="D">D) Neither sufficient</button></div>
+          <div class="pq-answer" data-correct="C"><strong>C) Both together</strong><br/>I alone: equal sides → could be rhombus. II alone: all 90° → could be rectangle. Together: equal sides + all 90° → square. ✅</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">6</span>How many students passed the exam?<br/>I: 40% of 500 students failed. &nbsp; II: 300 students passed.<button class="bookmark-btn" data-bm="ds-6" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) I alone</button><button class="pq-opt" data-opt="B">B) II alone</button><button class="pq-opt" data-opt="C">C) Both together</button><button class="pq-opt" data-opt="D">D) Each alone sufficient</button></div>
+          <div class="pq-answer" data-correct="D"><strong>D) Each alone sufficient</strong><br/>I: 40% failed → 60% passed = 0.6×500 = 300. ✅ II: directly states 300. ✅</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="data-interpretation.html" class="btn-secondary">← Data Interpretation</a>
+      <a href="../rc/index.html" class="btn-primary">Next: Reading Comprehension →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

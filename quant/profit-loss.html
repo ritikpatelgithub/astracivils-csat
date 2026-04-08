@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Profit & Loss — CSAT Master</title>
+  <meta name="description" content="Profit and Loss for CSAT UPSC: cost price, selling price, discount, marked price with shortcuts and PYQs."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="navbar-inner">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">📐</div><span>CSAT Master</span></a>
+  <div class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="index.html" class="nav-link active">Quantitative</a><a href="../quiz/index.html" class="nav-link">Quizzes</a><a href="../dashboard/index.html" class="nav-link">Dashboard</a></div>
+  <div class="nav-actions"><button class="search-btn">🔍</button><button class="theme-toggle" id="themeToggle">🌙</button><a href="../quiz/index.html" class="btn-primary nav-cta">Start Practice →</a><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../index.html" class="nav-link">🏠 Home</a><a href="../quiz/index.html" class="nav-link">📝 Quizzes</a></div>
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div></div>
+
+<div class="topic-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><a href="../index.html" style="color:var(--text-muted);font-size:.875rem">Home</a><span style="color:var(--text-muted)">›</span><a href="index.html" style="color:var(--text-muted);font-size:.875rem">Quantitative</a><span style="color:var(--text-muted)">›</span><span style="color:var(--blue);font-size:.875rem;font-weight:600">Profit & Loss</span></div>
+    <div class="topic-badge">💰 Quantitative Aptitude</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Profit & <span class="text-gradient">Loss</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px;margin-bottom:20px">Cost price, selling price, discount, marked price, successive discounts — a very UPSC-CSAT-friendly topic!</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="badge badge-blue">🔢 Quantitative</span><span class="badge badge-green">⭐ PYQ Included</span><span class="badge badge-amber">📝 5 Practice Qs</span></div>
+  </div>
+</div>
+
+<div class="container topic-layout">
+  <aside class="topic-sidebar">
+    <div class="sidebar-title">On This Page</div>
+    <a href="#concept" class="sidebar-link active"><span class="dot"></span>Concept</a>
+    <a href="#formula" class="sidebar-link"><span class="dot"></span>Formulas</a>
+    <a href="#example" class="sidebar-link"><span class="dot"></span>Solved Example</a>
+    <a href="#tricks" class="sidebar-link"><span class="dot"></span>Tricks</a>
+    <a href="#practice" class="sidebar-link"><span class="dot"></span>Practice Questions</a>
+    <a href="#pyq" class="sidebar-link"><span class="dot"></span>PYQ</a>
+    <div class="divider"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem" onclick="ProgressTracker.markComplete('profit-loss')">✅ Mark as Complete</button>
+    <a href="../quiz/index.html" class="btn-secondary" style="width:100%;justify-content:center;font-size:.85rem;margin-top:8px">📝 Take Quiz</a>
+    <div class="divider"></div>
+    <a href="ratio-proportion.html" class="sidebar-link"><span class="dot"></span>← Ratio & Proportion</a>
+    <a href="time-work.html" class="sidebar-link"><span class="dot"></span>Next: Time & Work →</a>
+  </aside>
+
+  <main>
+    <div class="content-block fade-up" id="concept">
+      <div class="content-block-title"><div class="content-block-icon icon-blue">💡</div>Concept Overview</div>
+      <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px">Profit & Loss deals with the buying and selling of goods. The <strong>Cost Price (CP)</strong> is what you pay; the <strong>Selling Price (SP)</strong> is what you sell for. The <strong>Marked Price (MP)</strong> is the listed price before discount.</p>
+      <div class="grid-2" style="gap:12px">
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:8px">Key Terms</div>
+          <ul style="color:var(--text-secondary);font-size:.88rem;line-height:2;padding-left:16px;list-style:disc">
+            <li>SP > CP → Profit</li>
+            <li>SP < CP → Loss</li>
+            <li>Discount = MP − SP</li>
+            <li>Discount% = (Discount/MP) × 100</li>
+          </ul>
+        </div>
+        <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:16px;border:1px solid var(--border)">
+          <div style="font-weight:700;margin-bottom:8px">Memory Aid</div>
+          <div style="font-size:.88rem;color:var(--text-secondary);line-height:2">
+            <strong>CP → Profit/Loss → SP</strong><br/>
+            If profit = 20% → SP = 1.20 × CP<br/>
+            If loss = 15% → SP = 0.85 × CP<br/>
+            MP with 10% off → SP = 0.90 × MP
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="formula">
+      <div class="content-block-title"><div class="content-block-icon icon-violet">📐</div>Key Formulas</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="formula-box"><strong>Profit% = [(SP − CP)/CP] × 100</strong><br/><strong>Loss% = [(CP − SP)/CP] × 100</strong></div>
+        <div class="formula-box"><strong>SP = CP × (100 + Profit%)/100</strong><br/><strong>SP = CP × (100 − Loss%)/100</strong></div>
+        <div class="formula-box"><strong>CP = SP × 100/(100 + Profit%)</strong> &nbsp;[if profit given]<br/><strong>CP = SP × 100/(100 − Loss%)</strong> &nbsp;[if loss given]</div>
+        <div class="formula-box"><strong>Successive Discount:</strong><br/>Net discount on a & b% = a + b − ab/100<br/>SP = MP × (1 − a/100) × (1 − b/100)</div>
+        <div class="formula-box"><strong>Dishonest shopkeeper uses false weight:</strong><br/>Profit% = [(True weight − False weight)/False weight] × 100</div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="example">
+      <div class="content-block-title"><div class="content-block-icon icon-green">📋</div>Solved Example</div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border);margin-bottom:16px">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>A shopkeeper marks goods 40% above CP and gives a discount of 20%. Find profit%.</em></p>
+        <div class="step-box"><strong>Step 1:</strong> Let CP = 100. MP = 140 (40% above CP)</div>
+        <div class="step-box"><strong>Step 2:</strong> Discount = 20% on MP → SP = 80% of 140 = 112</div>
+        <div class="step-box"><strong>Step 3:</strong> Profit = SP − CP = 112 − 100 = 12</div>
+        <div class="step-box" style="border-left-color:var(--success)"><strong>Profit% = 12/100 × 100 = 12%</strong></div>
+      </div>
+      <div style="background:var(--surface-2);border-radius:var(--radius-md);padding:20px;border:1px solid var(--border)">
+        <p style="font-weight:600;margin-bottom:12px">❓ <em>By selling at ₹540, a trader earns 12.5% profit. Find CP.</em></p>
+        <div class="step-box">CP = SP × 100/(100 + Profit%) = 540 × 100/112.5 = <strong>₹480</strong></div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="tricks">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">⚡</div>Tricks & Shortcuts</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Shortcut — % on multiple items:</strong><br/>2 articles sold at same price, one at x% profit, other at x% loss → Always a loss of x²/100 %</div>
+      <div class="trick-box" style="margin-bottom:12px"><strong>🚀 Quick formula — Profit when buying & selling:</strong><br/>If CP:SP = a:b, then profit% = (b−a)/a × 100</div>
+      <div class="trick-box"><strong>🚀 Net effect of two discounts a% then b%:</strong><br/>Use: net = a + b − ab/100 (same as successive %) — time saver in exams!</div>
+    </div>
+
+    <div class="content-block fade-up" id="practice">
+      <div class="content-block-title"><div class="content-block-icon icon-cyan">📝</div>Practice Questions<span class="badge badge-blue" style="margin-left:auto">5 Questions</span></div>
+      <div class="pq-list">
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">1</span>CP = ₹800, Profit = 25%. Find SP.<button class="bookmark-btn" data-bm="pl-1" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) ₹1000</button><button class="pq-opt" data-opt="B">B) ₹1050</button><button class="pq-opt" data-opt="C">C) ₹950</button><button class="pq-opt" data-opt="D">D) ₹900</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) ₹1000</strong><br/>SP = 800 × 1.25 = ₹1000</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">2</span>Two articles sold at ₹990 each, one at 10% profit, other at 10% loss. Net result?<button class="bookmark-btn" data-bm="pl-2" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) No gain, no loss</button><button class="pq-opt" data-opt="B">B) 1% profit</button><button class="pq-opt" data-opt="C">C) 1% loss</button><button class="pq-opt" data-opt="D">D) 2% loss</button></div>
+          <div class="pq-answer" data-correct="C"><strong>C) 1% loss</strong><br/>Loss = x²/100 = 100/100 = 1% loss (shortcut formula!)</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">3</span>A shopkeeper gives 2 successive discounts of 10% and 20%. Net discount?<button class="bookmark-btn" data-bm="pl-3" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 30%</button><button class="pq-opt" data-opt="B">B) 28%</button><button class="pq-opt" data-opt="C">C) 25%</button><button class="pq-opt" data-opt="D">D) 27%</button></div>
+          <div class="pq-answer" data-correct="B"><strong>B) 28%</strong><br/>Net = 10+20−(10×20/100) = 30−2 = 28%</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">4</span>A trader uses 900g weight for 1kg. His profit%?<button class="bookmark-btn" data-bm="pl-4" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) 11.11%</button><button class="pq-opt" data-opt="B">B) 10%</button><button class="pq-opt" data-opt="C">C) 9%</button><button class="pq-opt" data-opt="D">D) 12.5%</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) 11.11%</strong><br/>Profit% = (1000−900)/900 × 100 = 100/900 × 100 = 11.11%</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+        <div class="pq-item">
+          <div class="pq-q"><span class="pq-num">5</span>By selling at ₹756 a loss of 10% is made. To gain 10%, what should be the SP?<button class="bookmark-btn" data-bm="pl-5" style="margin-left:auto">🔖</button></div>
+          <div class="pq-options"><button class="pq-opt" data-opt="A">A) ₹924</button><button class="pq-opt" data-opt="B">B) ₹900</button><button class="pq-opt" data-opt="C">C) ₹950</button><button class="pq-opt" data-opt="D">D) ₹940</button></div>
+          <div class="pq-answer" data-correct="A"><strong>A) ₹924</strong><br/>CP = 756 × 100/90 = ₹840. SP for 10% gain = 840 × 1.1 = ₹924</div>
+          <button class="show-ans-btn">Show Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block fade-up" id="pyq">
+      <div class="content-block-title"><div class="content-block-icon icon-amber">🏛️</div>Previous Year Questions</div>
+      <div class="pyq-box">
+        <span class="badge badge-amber">UPSC CSAT 2023</span>
+        <p style="font-weight:600;margin:12px 0">❓ A dealer buys an article at 20% discount on list price and sells it at list price. Profit%?</p>
+        <div class="pq-options"><button class="pq-opt" data-opt="A">A) 20%</button><button class="pq-opt" data-opt="B">B) 25%</button><button class="pq-opt" data-opt="C">C) 22%</button><button class="pq-opt" data-opt="D">D) 18%</button></div>
+        <div class="pq-answer" data-correct="B" style="display:block;margin-top:12px"><strong>B) 25%</strong><br/>Let LP = 100. CP = 80 (20% discount). SP = 100. Profit = 20. Profit% = 20/80 × 100 = 25%</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a href="ratio-proportion.html" class="btn-secondary">← Ratio & Proportion</a>
+      <a href="time-work.html" class="btn-primary">Next: Time & Work →</a>
+    </div>
+  </main>
+</div>
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Home</a></div></div></footer>
+</body>
+</html>

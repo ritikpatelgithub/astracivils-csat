@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantitative Aptitude — CSAT Master</title>
+  <meta name="description" content="Complete Quantitative Aptitude guide for CSAT UPSC Prelims. Covers Number System, Percentage, Ratio, Profit & Loss, Time & Work, Speed & Distance, Interest, Averages."/>
+  <link rel="stylesheet" href="../style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon">📐</div>
+      <span>CSAT Master</span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html#subjects" class="nav-link">Subjects</a>
+      <a href="../quiz/index.html" class="nav-link">Quizzes</a>
+      <a href="../dashboard/index.html" class="nav-link">Dashboard</a>
+    </div>
+    <div class="nav-actions">
+      <button class="search-btn" aria-label="Search">🔍</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <a href="../quiz/index.html" class="btn-primary nav-cta">Start Practice →</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html" class="nav-link">🏠 Home</a>
+  <a href="../quiz/index.html" class="nav-link">📝 Quizzes</a>
+  <a href="../dashboard/index.html" class="nav-link">📊 Dashboard</a>
+</div>
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box"><div class="search-input-wrap"><span style="font-size:1.2rem;color:var(--text-muted)">🔍</span><input type="text" class="search-input" id="searchInput" placeholder="Search topics…" autocomplete="off"/><button id="searchClose" style="color:var(--text-muted);font-size:.85rem;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius-sm)">Esc</button></div><div class="search-results" id="searchResults"></div></div>
+</div>
+
+<!-- Header -->
+<div class="topic-header">
+  <div class="container">
+    <div class="topic-badge">🔢 Quantitative Aptitude</div>
+    <h1 class="heading-xl" style="margin-bottom:12px">Quantitative <span class="text-gradient">Aptitude</span></h1>
+    <p style="color:var(--text-secondary);font-size:1.05rem;max-width:560px">Numbers, percentages, ratios, profit & loss, time, interest — the core mathematical skills for CSAT Paper II.</p>
+    <div style="display:flex;gap:16px;margin-top:24px;flex-wrap:wrap">
+      <span class="badge badge-blue">📚 8 Topics</span>
+      <span class="badge badge-green">✅ 44 Questions</span>
+      <span class="badge badge-violet">⭐ PYQs Included</span>
+    </div>
+  </div>
+</div>
+
+<!-- Topic Grid -->
+<div class="container section-sm">
+  <div class="grid-auto">
+    <a href="number-system.html" class="topic-card fade-up" data-topic="number-system">
+      <div class="topic-card-icon icon-blue">🔢</div>
+      <div class="topic-card-title">Number System</div>
+      <div class="topic-card-desc">LCM, HCF, divisibility rules, prime factorization, remainders — the foundation of math.</div>
+      <div class="topic-card-footer"><span class="badge badge-blue">6 Practice Qs</span><span style="font-size:.8rem;color:var(--text-muted)">→</span></div>
+    </a>
+    <a href="percentage.html" class="topic-card fade-up" data-topic="percentage">
+      <div class="topic-card-icon icon-blue">📊</div>
+      <div class="topic-card-title">Percentage</div>
+      <div class="topic-card-desc">Percentage change, successive %, population growth, election results.</div>
+      <div class="topic-card-footer"><span class="badge badge-blue">6 Practice Qs</span><span style="font-size:.8rem;color:var(--text-muted)">→</span></div>
+    </a>
+    <a href="ratio-proportion.html" class="topic-card fade-up" data-topic="ratio-proportion">
+      <div class="topic-card-icon icon-blue">⚖️</div>
+      <div class="topic-card-title">Ratio & Proportion</div>
+      <div class="topic-card-desc">Ratios, mixtures, direct & inverse proportion, proportional splitting.</div>
+      <div class="topic-card-footer"><span class="badge badge-blue">5 Practice Qs</span><span style="font-size:.8rem;color:var(--text-muted)">→</span></div>
+    </a>
+    <a href="profit-loss.html" class="topic-card fade-up" data-topic="profit-loss">
+      <div class="topic-card-icon icon-blue">💰</div>
+      <div class="topic-card-title">Profit & Loss</div>
+      <div class="topic-card-desc">Cost price, selling price, discount, marked price, successive discounts.</div>
+      <div class="topic-card-footer"><span class="badge badge-blue">5 Practice Qs</span><span style="font-size:.8rem;color:var(--text-muted)">→</span></div>
+    </a>
+    <a href="time-work.html" class="topic-card fade-up" data-topic="time-work">
+      <div class="topic-card-icon icon-blue">⏱️</div>
+      <div class="topic-card-title">Time & Work</div>
+      <div class="topic-card-desc">Work efficiency, pipes and cisterns, two/three-person problems.</div>
+      <div class="topic-card-footer"><span class="badge badge-blue">6 Practice Qs</span><span style="font-size:.8rem;color:var(--text-muted)">→</span></div>
+    </a>
+    <a href="time-speed-distance.html" class="topic-card fade-up" data-topic="time-speed-distance">
+      <div class="topic-card-icon icon-blue">🚀</div>
+      <div class="topic-card-title">Time, Speed & Distance</div>
+      <div class="topic-card-desc">Trains, boats, streams, relative velocity, average speed.</div>
+      <div class="topic-card-footer"><span class="badge badge-blue">6 Practice Qs</span><span style="font-size:.8rem;color:var(--text-muted)">→</span></div>
+    </a>
+    <a href="interest.html" class="topic-card fade-up" data-topic="interest">
+      <div class="topic-card-icon icon-blue">🏦</div>
+      <div class="topic-card-title">Simple & Compound Interest</div>
+      <div class="topic-card-desc">SI formula, CI formula, difference between SI and CI, compound annually/half-yearly.</div>
+      <div class="topic-card-footer"><span class="badge badge-blue">5 Practice Qs</span><span style="font-size:.8rem;color:var(--text-muted)">→</span></div>
+    </a>
+    <a href="averages.html" class="topic-card fade-up" data-topic="averages">
+      <div class="topic-card-icon icon-blue">📐</div>
+      <div class="topic-card-title">Averages</div>
+      <div class="topic-card-desc">Arithmetic mean, weighted average, age problems, updated averages.</div>
+      <div class="topic-card-footer"><span class="badge badge-blue">5 Practice Qs</span><span style="font-size:.8rem;color:var(--text-muted)">→</span></div>
+    </a>
+  </div>
+</div>
+
+<button class="back-top" id="backTop">↑</button>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 CSAT Master</span><a href="../index.html" style="color:var(--blue)">← Back to Home</a></div></div></footer>
+</body>
+</html>
